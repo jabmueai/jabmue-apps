@@ -9,9 +9,15 @@ import handler from './api/bus.js';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 const port = Number(process.env.PORT || 3000);
+// ใช้ header ชุดเดียวกับ vercel.json (CSP ฯลฯ) จะได้ทดสอบเหมือนของจริง
+const vcfg = JSON.parse(await fs.readFile(path.join(root, 'vercel.json'), 'utf8'));
+const applyHeaders = (res, p) => {
+  for (const h of vcfg.headers || []) if (new RegExp('^' + h.source.replace('(.*)', '.*') + '$').test(p)) for (const { key, value } of h.headers) if (!/Strict-Transport|upgrade/i.test(key)) res.setHeader(key, value.replace('; upgrade-insecure-requests', ''));
+};
 
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
+  applyHeaders(res, u.pathname);
   if (u.pathname.startsWith('/api/bus')) {
     let raw = '';
     for await (const c of req) raw += c;

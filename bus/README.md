@@ -37,6 +37,10 @@
 cd bus && node dev-server.js   # http://localhost:3000 (เก็บข้อมูลในหน่วยความจำ · ถ้าอยู่หลัง proxy ใส่ NODE_USE_ENV_PROXY=1)
 ```
 
+## ความปลอดภัย
+
+ดู [SECURITY.md](SECURITY.md) (เทียบ OWASP Top 10 / PDPA) และประกาศความเป็นส่วนตัวที่หน้า `/privacy`
+
 ## ทดสอบอัตโนมัติ (QA 54 ข้อ)
 
 ```
