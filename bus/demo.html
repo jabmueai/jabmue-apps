@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ทดลองใช้ · รถมาหรือยัง (โหมดตัวอย่าง)</title>
+<meta name="description" content="ทดลองระบบติดตามรถเมล์/สองแถวแบบสด ด้วยข้อมูลตัวอย่างในฉะเชิงเทรา">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<meta name="theme-color" content="#1e1b4b">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .stats div { background: #fff; border-radius: 16px; padding: 10px 6px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .stats b { display: block; font-size: 30px; line-height: 1.1; }
+  .stats span { font-size: 15px; color: var(--mut); }
+  .roles { display: grid; gap: 10px; }
+  .roles a { display: flex; gap: 14px; align-items: center; text-decoration: none; color: #fff; border-radius: 20px; padding: 16px; font-size: 22px; font-weight: 700; }
+  .roles a span { font-size: 40px; }
+  .roles a small { display: block; font-size: 16px; font-weight: 400; opacity: .95; }
+  .rt { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .rt:first-child { border-top: 0; }
+  .rt .dot { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+  .rt .t { flex: 1; min-width: 0; }
+  .rt .t small { display: block; color: var(--mut); font-size: 15px; }
+  .flow { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .flow div { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 16px; padding: 12px; }
+  .flow div span { font-size: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🚌 ทดลองใช้ "รถมาหรือยัง"</h1>
+  <p class="sub">ระบบดูรถเมล์ / รถสองแถวต่างจังหวัดแบบสด · ตัวอย่างนี้จำลองรถ 4 สายในฉะเชิงเทรา วิ่งอยู่ตอนนี้</p>
+
+  <div class="stats">
+    <div><b id="stRoutes">-</b><span>สายรถ</span></div>
+    <div><b id="stBuses">-</b><span>วิ่งอยู่ตอนนี้</span></div>
+    <div><b id="stStops">-</b><span>ป้ายรถ</span></div>
+  </div>
+
+  <div class="map tall" id="map"></div>
+  <p class="small mut" style="margin:6px 4px 14px">🚌 = รถจำลองที่กำลังวิ่ง (อัปเดตทุก 2 วินาที) · วงกลมมีเลข = ป้ายรถ · แตะรถหรือป้ายเพื่อดูรายละเอียด</p>
+
+  <h2>ลองใช้งานในบทบาทต่าง ๆ</h2>
+  <div class="roles">
+    <a href="/?demo=1" style="background:#e11d48"><span>🙋</span><div>ผู้โดยสาร<small>เลือกสาย → เลือกป้าย → ดูว่ารถอีกกี่นาทีจะถึง</small></div></a>
+    <a href="/driver?demo=1" style="background:#15803d"><span>👨‍✈️</span><div>คนขับ<small>เลือกชื่อ ใส่รหัสอะไรก็ได้ กดเริ่มวิ่ง แล้วดูรถตัวเองวิ่งบนแผนที่</small></div></a>
+    <a href="/admin?demo=1" style="background:#374151"><span>⚙️</span><div>ผู้ดูแล<small>ดูรถทุกคัน แก้สายรถ ปักป้าย เพิ่มคนขับ</small></div></a>
+  </div>
+  <p class="small" style="background:var(--okbg);color:#14532d;border-radius:14px;padding:10px 14px">💡 ลองเปิด "คนขับ" แท็บหนึ่ง กับ "ผู้โดยสาร" อีกแท็บ ในมือถือเครื่องเดียวกัน กดเริ่มวิ่ง แล้วดูว่าเวลาที่ผู้โดยสารเห็นเปลี่ยนตามรถที่คุณขับ (รถที่คุณขับเห็นเฉพาะในเครื่องนี้)</p>
+
+  <div class="card" style="margin-top:14px">
+    <h3>สายรถในตัวอย่าง</h3>
+    <div id="routeList"></div>
+  </div>
+
+  <div class="card">
+    <h3>ระบบทำงานอย่างไร</h3>
+    <div class="flow">
+      <div><span>👨‍✈️</span><div><b>คนขับ</b> กด "เริ่มวิ่ง" มือถือส่งตำแหน่ง GPS ทุก ~10 วินาที</div></div>
+      <div><span>☁️</span><div><b>ระบบ</b> จับตำแหน่งลงเส้นทางตามถนน คำนวณระยะถึงแต่ละป้าย ÷ ความเร็วเฉลี่ย</div></div>
+      <div><span>🙋</span><div><b>ผู้โดยสาร</b> เปิดลิงก์ เห็น "อีกประมาณ X นาที" ไม่ต้องสมัคร ไม่ต้องโหลดแอป</div></div>
+    </div>
+  </div>
+
+  <div class="status warn small">ข้อมูลในตัวอย่างนี้ <b>เป็นข้อมูลสมมติเพื่อสาธิตระบบ</b> ชื่อสถานที่และถนนเป็นของจริงในจังหวัดฉะเชิงเทรา แต่สายรถ ตารางเวลา ค่าโดยสาร ชื่อคนขับ และทะเบียนรถ แต่งขึ้น ไม่ใช่ข้อมูลของผู้ให้บริการรายใด</div>
+
+  <div class="foot"><a href="/help">❓ วิธีใช้</a> · <a href="/?demo=0">ออกจากโหมดตัวอย่าง</a></div>
+</div>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/common.js"></script>
+<script>
+'use strict';
+let cfg, map, busLayer, fitted = false;
+const markers = new Map();
+
+async function boot() {
+  cfg = await api('config');
+  $('#stRoutes').textContent = cfg.routes.length;
+  $('#stStops').textContent = cfg.routes.reduce((n, r) => n + r.stops.length, 0);
+  map = makeMap($('#map'));
+  const all = [];
+  cfg.routes.forEach((r) => {
+    const g = buildRoute(r);
+    L.polyline(g.pts, { color: r.color, weight: 5, opacity: 0.75 }).bindTooltip(r.name, { sticky: true }).addTo(map);
+    all.push(...g.pts);
+    r.stops.forEach((s, i) => L.marker([s.lat, s.lng], { icon: stopIcon(false, i + 1) })
+      .bindPopup(`<b>${esc(s.name)}</b><br>${esc(r.name)}<br><a href="/?demo=1&r=${r.id}&s=${s.id}">ดูว่ารถอีกกี่นาทีจะถึงป้ายนี้ →</a>`).addTo(map));
+  });
+  map.fitBounds(L.latLngBounds(all).pad(0.05));
+  busLayer = L.layerGroup().addTo(map);
+  tick();
+  setInterval(tick, 2000);
+}
+
+async function tick() {
+  if (document.hidden) return;
+  const { buses } = await api('live');
+  const now = Date.now();
+  const fresh = buses.filter((b) => now - b.ts < 150000);
+  $('#stBuses').textContent = fresh.length + ' คัน';
+  const seen = new Set();
+  buses.forEach((b) => {
+    const r = cfg.routes.find((x) => x.id === b.routeId);
+    if (!r) return;
+    seen.add(b.id);
+    const stale = now - b.ts > 150000;
+    const icon = busIcon(stale ? '#9ca3af' : r.color, b.name.split(' ')[0], b.full);
+    const pop = `<b>${esc(b.name)}</b> · ${esc(b.plate)}<br>${esc(r.name)}<br>มุ่งหน้าไป ${esc(headingTo(r, b.dir))}${b.full ? '<br>⚠️ รถเต็ม' : ''}${stale ? '<br>⚠️ สัญญาณหาย ' + fmtAgo(b.ts, now) : ''}`;
+    let m = markers.get(b.id);
+    if (!m) { m = L.marker([b.lat, b.lng], { icon, zIndexOffset: 1000 }).bindPopup(pop).addTo(busLayer); markers.set(b.id, m); }
+    else { m.setLatLng([b.lat, b.lng]); m.setIcon(icon); m.setPopupContent(pop); }
+  });
+  for (const [id, m] of markers) if (!seen.has(id)) { busLayer.removeLayer(m); markers.delete(id); }
+  $('#routeList').innerHTML = cfg.routes.map((r) => {
+    const n = fresh.filter((b) => b.routeId === r.id).length;
+    return `<div class="rt"><span class="dot" style="background:${r.color}"></span><div class="t"><b>${esc(r.name)}</b>
+      <small>${r.stops.length} ป้าย · ${esc(r.stops[0].name)} ↔ ${esc(r.stops[r.stops.length - 1].name)}</small></div>
+      <span class="badge ${n ? '' : 'gray'}">วิ่ง ${n} คัน</span></div>`;
+  }).join('');
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+boot();
+</script>
+</body>
+</html>
