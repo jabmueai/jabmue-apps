@@ -262,6 +262,8 @@ function gpsError(e) {
 }
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+// ปุ่ม "ลองใหม่" (ไม่ใช้ onclick ในหน้า เพื่อให้ CSP บล็อกสคริปต์แปลกปลอมได้)
+document.addEventListener('click', (e) => { if (e.target.closest('[data-reload]')) location.reload(); });
 if (!window.L && document.querySelector('script[src*="leaflet"]')) {
   window.addEventListener('load', () => { if (!window.L) toast('โหลดแผนที่ไม่ได้ ลองปิด VPN หรือรีเฟรชหน้า', 5000); });
 }
