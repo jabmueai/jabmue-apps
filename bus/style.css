@@ -126,3 +126,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid #fda4af; border-c
 
 #toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: #111827; color: #fff; padding: 14px 20px; border-radius: 16px; font-size: 18px; opacity: 0; transition: all .25s; z-index: 2000; max-width: 92vw; text-align: center; pointer-events: none; }
 #toast.show { opacity: .96; transform: translateX(-50%) translateY(0); }
+
+/* แถบโหมดตัวอย่าง */
+.demo-bar { background: #1e1b4b; color: #fff; padding: calc(8px + env(safe-area-inset-top)) 14px 8px; font-size: 16px; line-height: 1.4; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.demo-bar small { opacity: .85; font-size: 14px; }
+.demo-bar .demo-acts { margin-left: auto; display: flex; gap: 12px; }
+.demo-bar a { color: #fde68a; font-weight: 600; }

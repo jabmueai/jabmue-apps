@@ -3,7 +3,16 @@
 
 const API = '/api/bus';
 
+// โหมดตัวอย่าง: เปิดด้วย /demo หรือ ?demo=1 · ปิดด้วย ?demo=0 · ใช้ข้อมูลสมมติในเครื่อง ไม่แตะข้อมูลจริง
+const DEMO = (() => {
+  const q = new URLSearchParams(location.search).get('demo');
+  if (q === '0') sessionStorage.removeItem('bus.demo');
+  else if (q !== null || location.pathname.startsWith('/demo')) sessionStorage.setItem('bus.demo', '1');
+  return sessionStorage.getItem('bus.demo') === '1';
+})();
+
 async function api(action, body, params) {
+  if (DEMO && action !== 'geo' && action !== 'road') return demoApi(action, body || {});
   const opt = body
     ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
     : { cache: 'no-store' };
@@ -21,10 +30,12 @@ async function api(action, body, params) {
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// โหมดตัวอย่างเก็บข้อมูลแยก (ขึ้นต้นด้วย demo:) ไม่ปนกับของจริง
+const SK = (k) => (DEMO ? 'demo:' + k : k);
 const store = {
-  get: (k, d = null) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
-  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
-  del: (k) => localStorage.removeItem(k),
+  get: (k, d = null) => { try { return JSON.parse(localStorage.getItem(SK(k))) ?? d; } catch { return d; } },
+  set: (k, v) => localStorage.setItem(SK(k), JSON.stringify(v)),
+  del: (k) => localStorage.removeItem(SK(k)),
 };
 
 // ---------- ภูมิศาสตร์ ----------
@@ -166,7 +177,10 @@ function toast(msg, ms = 2600) {
   t._h = setTimeout(() => t.classList.remove('show'), ms);
 }
 
+// ลิงก์ที่แชร์จากโหมดตัวอย่าง ต้องเปิดเป็นโหมดตัวอย่างด้วย
+const demoUrl = (url) => (DEMO && !/[?&]demo=/.test(url) ? url + (url.includes('?') ? '&' : '?') + 'demo=1' : url);
 async function shareLink(url, text) {
+  url = demoUrl(url);
   if (navigator.share) {
     try { await navigator.share({ title: document.title, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
@@ -177,7 +191,7 @@ async function shareLink(url, text) {
     prompt('คัดลอกลิงก์นี้', url);
   }
 }
-const lineShare = (url, text) => `https://line.me/R/share?text=${encodeURIComponent(`${text}\n${url}`)}`;
+const lineShare = (url, text) => `https://line.me/R/share?text=${encodeURIComponent(`${text}\n${demoUrl(url)}`)}`;
 
 // ---------- แผนที่ (Leaflet + OpenStreetMap) ----------
 // ภาพแผนที่: ใช้ OpenStreetMap ก่อน ถ้าโหลดไม่ขึ้น (บางเน็ต/VPN/เบราว์เซอร์ในแอป LINE ถูกบล็อก) สลับเจ้าถัดไปอัตโนมัติ
@@ -250,4 +264,152 @@ function gpsError(e) {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 if (!window.L && document.querySelector('script[src*="leaflet"]')) {
   window.addEventListener('load', () => { if (!window.L) toast('โหลดแผนที่ไม่ได้ ลองปิด VPN หรือรีเฟรชหน้า', 5000); });
+}
+
+// =====================================================================
+// โหมดตัวอย่าง (DEMO): สายรถในฉะเชิงเทรา + รถจำลองวิ่งตามเวลาจริง
+// ทุกคนที่เปิดพร้อมกันจะเห็นรถอยู่ตำแหน่งเดียวกัน เพราะคำนวณจากนาฬิกา
+// =====================================================================
+let demoBaseP = null;
+const demoBase = () => (demoBaseP ||= fetch('/demo-data.json').then((r) => r.json()));
+const demoGeoCache = new Map();
+function demoGeo(route) {
+  const k = route.id + ':' + (route.path || []).length + ':' + route.stops.length;
+  if (!demoGeoCache.has(k)) demoGeoCache.set(k, buildRoute(route));
+  return demoGeoCache.get(k);
+}
+function pointAt(g, along) {
+  along = Math.max(0, Math.min(g.len, along));
+  let i = 1;
+  while (i < g.cum.length - 1 && g.cum[i] < along) i++;
+  const a = g.pts[i - 1], b = g.pts[i], seg = g.cum[i] - g.cum[i - 1] || 1, t = (along - g.cum[i - 1]) / seg;
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+const TURN = 180; // วินาทีที่จอดพักปลายสาย
+function demoBuses(cfg, now) {
+  const mine = store.get('mybus');
+  const out = [];
+  const byRoute = {};
+  cfg.drivers.forEach((d) => (byRoute[d.routeId] ||= []).push(d));
+  for (const [rid, ds] of Object.entries(byRoute)) {
+    const route = cfg.routes.find((r) => r.id === rid);
+    if (!route || route.stops.length < 2) continue;
+    const g = demoGeo(route);
+    const v = (route.speed || 30) / 3.6 / g.factor;
+    const T = (2 * g.len) / v + 2 * TURN;
+    ds.forEach((d, k) => {
+      if (mine && mine.id === d.id) return; // คนที่กำลังลองเป็นคนขับคันนี้อยู่
+      if (d.id === 'dd10') return; // ให้มีคนขับที่ไม่ได้ออกรถ 1 คน (ดูในหน้าแอดมิน)
+      // ป้าจันทร์: สัญญาณหายเป็นช่วง ๆ (10 นาทีจากทุก 30 นาที) รถค้างที่ตำแหน่งสุดท้าย ให้เห็นสถานะ "สัญญาณหาย"
+      const lost = d.id === 'dd3' && Math.floor(now / 600000) % 3 === 0;
+      const tNow = lost ? Math.floor(now / 600000) * 600000 : now;
+      const phase = (tNow / 1000 + (k / ds.length) * T + rid.charCodeAt(1) * 97) % T;
+      const go = g.len / v;
+      let along, dir;
+      if (phase < go) { along = phase * v; dir = 1; }
+      else if (phase < go + TURN) { along = g.len; dir = -1; }
+      else if (phase < 2 * go + TURN) { along = g.len - (phase - go - TURN) * v; dir = -1; }
+      else { along = 0; dir = 1; }
+      const [lat, lng] = pointAt(g, along);
+      const slot = Math.floor(now / 240000);
+      out.push({
+        id: d.id, name: d.name, plate: d.plate, routeId: rid, dir, lat, lng, along, off: 0,
+        spd: phase < go || (phase > go + TURN && phase < 2 * go + TURN) ? v : 0,
+        full: (slot + k) % 5 === 0,
+        ts: lost ? tNow : now - Math.floor((now / 1000) % 9) * 1000,
+      });
+    });
+  }
+  if (mine && now - mine.ts < 15 * 60 * 1000) out.push(mine);
+  return out;
+}
+async function demoApi(action, body) {
+  const base = await demoBase();
+  const cfg = store.get('cfg') || structuredClone(base);
+  const now = Date.now();
+  const pub = () => ({ ...cfg, drivers: cfg.drivers.map(({ id, name, plate, routeId }) => ({ id, name, plate, routeId })) });
+  switch (action) {
+    case 'config': return pub();
+    case 'live': return { now, buses: demoBuses(cfg, now) };
+    case 'status': return { db: true, hasAdmin: true, demo: true };
+    case 'setup': case 'admin-login': return { token: 'demo' };
+    case 'admin-config': return cfg;
+    case 'admin-pin': return { ok: true };
+    case 'save-config': {
+      const c = structuredClone(body.config);
+      c.drivers.forEach((d) => { if (d.pin) { d.hasPin = true; delete d.pin; } });
+      store.set('cfg', c);
+      return { ok: true, updated: now };
+    }
+    case 'driver-login':
+      if (!cfg.drivers.some((d) => d.id === body.driverId)) throw Object.assign(new Error('ไม่พบชื่อคนขับ'), { status: 404 });
+      if (!/^\d{4,8}$/.test(String(body.pin || ''))) throw Object.assign(new Error('ใส่ตัวเลขอย่างน้อย 4 ตัว'), { status: 401 });
+      return { token: 'demo-' + body.driverId };
+    case 'ping': {
+      const id = String(body.token || '').replace(/^demo-/, '');
+      const d = cfg.drivers.find((x) => x.id === id);
+      if (!d) throw Object.assign(new Error('กรุณาเข้าสู่ระบบใหม่'), { status: 401 });
+      store.set('mybus', { id, name: d.name, plate: d.plate, routeId: body.routeId, dir: body.dir === -1 ? -1 : 1, lat: body.lat, lng: body.lng, spd: body.spd, full: !!body.full, along: body.along, off: body.off, ts: now });
+      return { ok: true, ts: now };
+    }
+    case 'stop': store.del('mybus'); return { ok: true };
+    default: throw Object.assign(new Error('ไม่รู้จักคำสั่ง'), { status: 404 });
+  }
+}
+
+// GPS จำลอง: ผู้โดยสาร/แอดมิน = ยืนอยู่แถวตลาดบ้านใหม่ · คนขับ = รถวิ่งเองตามเส้นทางที่เลือก (เร็วกว่าจริง 6 เท่า)
+if (DEMO) {
+  const HERE = { latitude: 13.6966, longitude: 101.0899 };
+  const pos = (c) => ({ coords: { accuracy: 8, speed: null, heading: null, altitude: null, ...c }, timestamp: Date.now() });
+  const watches = new Map();
+  let wid = 0;
+  const fake = {
+    getCurrentPosition(ok) { setTimeout(() => ok(pos(HERE)), 400); },
+    watchPosition(ok) {
+      const id = ++wid;
+      let g = null, along = 0, dir = 1;
+      const step = async () => {
+        const run = store.get('bus.run');
+        const cfg = store.get('cfg') || (await demoBase());
+        const route = run && cfg.routes.find((r) => r.id === run.routeId);
+        if (!route) return ok(pos(HERE));
+        if (!g || g.route.id !== route.id) {
+          g = demoGeo(route);
+          dir = run.dir === -1 ? -1 : 1;
+          const saved = store.get('simAlong');
+          along = saved && saved.r === route.id ? saved.a : dir === 1 ? 0 : g.len;
+        }
+        along += dir * ((route.speed || 30) / 3.6) * 2 * 6;
+        if (along >= g.len) { along = g.len; dir = -1; }
+        if (along <= 0) { along = 0; dir = 1; }
+        store.set('simAlong', { r: route.id, a: along });
+        const [latitude, longitude] = pointAt(g, along);
+        ok(pos({ latitude, longitude, speed: ((route.speed || 30) / 3.6) }));
+      };
+      step();
+      watches.set(id, setInterval(step, 2000));
+      return id;
+    },
+    clearWatch(id) { clearInterval(watches.get(id)); watches.delete(id); store.del('simAlong'); },
+  };
+  try { Object.defineProperty(navigator, 'geolocation', { value: fake, configurable: true }); } catch { /* */ }
+
+  // แถบบอกว่าอยู่ในโหมดตัวอย่าง
+  const page = location.pathname.replace(/\.html$/, '');
+  const hint = page.startsWith('/driver') ? 'ใส่รหัสอะไรก็ได้ 4 ตัว · กดเริ่มวิ่งแล้วรถจะวิ่งเอง'
+    : page.startsWith('/admin') ? 'แก้ไขได้ทุกอย่าง แต่เก็บไว้ในเครื่องนี้เท่านั้น'
+    : page.startsWith('/demo') ? '' : 'รถในแผนที่เป็นรถจำลอง วิ่งตามเวลาจริง';
+  if (page.startsWith('/admin') && !store.get('bus.admin')) store.set('bus.admin', 'demo');
+  document.addEventListener('DOMContentLoaded', () => {
+    const b = document.createElement('div');
+    b.className = 'demo-bar';
+    b.innerHTML = `<b>🎬 โหมดตัวอย่าง</b> · ข้อมูลสมมติ ฉะเชิงเทรา${hint ? `<br><small>${hint}</small>` : ''}
+      <span class="demo-acts">${page.startsWith('/demo') ? '' : '<a href="/demo">หน้ารวม</a>'}<a href="#" id="demoReset">เริ่มใหม่</a><a href="/?demo=0">ออก</a></span>`;
+    document.body.prepend(b);
+    b.querySelector('#demoReset').onclick = (e) => {
+      e.preventDefault();
+      Object.keys(localStorage).filter((k) => k.startsWith('demo:')).forEach((k) => localStorage.removeItem(k));
+      location.reload();
+    };
+  });
 }
