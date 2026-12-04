@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-04T17:55:32.791Z",
+ "generated": "2026-12-04T18:04:16.037Z",
  "lib": {
   "version": "ab314e528f09",
   "url": "bundles/lib-ab314e528f09.zip",
@@ -451,10 +451,10 @@
     "#FED7AA"
    ],
    "clip": "https://youtube.com/shorts/tSkIUwSCeZM",
-   "version": "aeb1c3b6746b",
-   "url": "bundles/food-aeb1c3b6746b.zip",
-   "sha256": "aeb1c3b6746bcec4f4ecb3e7f950e90275f0beac2b0e5d6314095b0efeeed98b",
-   "size": 16618,
+   "version": "3414eeefe3f6",
+   "url": "bundles/food-3414eeefe3f6.zip",
+   "sha256": "3414eeefe3f69053a64b9aa5d93f928b4f62099900b6494b8de21aa1ef22fa37",
+   "size": 16959,
    "icon": "icons/food-95229c60.png",
    "added": "2026-12-04",
    "code": "https://github.com/jabmueai/jabmue-apps/blob/main/food/index.html",
