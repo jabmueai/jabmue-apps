@@ -1,0 +1,1077 @@
+<!DOCTYPE html><html lang="th"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>วันนี้กินอะไรดี? 🍲</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit สำหรับภาษาไทยที่อ่านง่าย ชัดเจน สดใส -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Canvas Confetti สำหรับพลุฉลองตอนสุ่มได้เมนู -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" crossorigin="anonymous"></script>
+    <!-- FontAwesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #FFFDF7;
+            color: #1F2937;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+
+        /* เอฟเฟกต์ปุ่มกดเด้งดึ๋งสำหรับมือถือ */
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+
+        /* เข็มชี้วงล้อด้านบน */
+        .wheel-pointer {
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-top: 34px solid #EF4444;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+            z-index: 20;
+            transform-origin: 50% 0%;
+        }
+
+        /* อนิเมชันเข็มกระดิกตอนโดนหมุด */
+        @keyframes tickAnim {
+            0% { transform: rotate(0deg); }
+            30% { transform: rotate(-22deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .pointer-tick {
+            animation: tickAnim 0.1s ease-out;
+        }
+
+        /* ซ่อน Scrollbar แต่ยังเลื่อนได้ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-top-2{top:-0.5rem}.bottom-0{bottom:0px}.left-0{left:0px}.left-1\/2{left:50%}.right-0{right:0px}.top-0{top:0px}.top-20{top:5rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-6{margin-top:1.5rem}.ml-2{margin-left:0.5rem}.flex{display:flex}.hidden{display:none}.aspect-square{aspect-ratio:1 / 1}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-20{height:5rem}.h-full{height:100%}.h-11{height:2.75rem}.h-4{height:1rem}.h-7{height:1.75rem}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-full{width:100%}.w-11{width:2.75rem}.w-4{width:1rem}.w-7{width:1.75rem}.max-w-\[340px\]{max-width:340px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-3\.5{gap:0.875rem}.overflow-x-hidden{overflow-x:hidden}.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.rounded-b-3xl{border-bottom-right-radius:1.5rem;border-bottom-left-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-8{border-width:8px}.border-b-2{border-bottom-width:2px}.border-b-4{border-bottom-width:4px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-orange-100{--tw-border-opacity:1;border-color:rgb(255 237 213 / var(--tw-border-opacity, 1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170 / var(--tw-border-opacity, 1))}.border-orange-300{--tw-border-opacity:1;border-color:rgb(253 186 116 / var(--tw-border-opacity, 1))}.border-orange-400{--tw-border-opacity:1;border-color:rgb(251 146 60 / var(--tw-border-opacity, 1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-rose-800{--tw-border-opacity:1;border-color:rgb(159 18 57 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-t-orange-500{--tw-border-opacity:1;border-top-color:rgb(249 115 22 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\/40{background-color:rgb(255 251 235 / 0.4)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-gray-800\/95{background-color:rgb(31 41 55 / 0.95)}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.bg-orange-500{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.bg-orange-600{--tw-bg-opacity:1;background-color:rgb(234 88 12 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-orange-500{--tw-gradient-from:#f97316 var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-500{--tw-gradient-from:#ef4444 var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 68 68 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-green-600{--tw-gradient-to:#16a34a var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-24{padding-bottom:6rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-orange-100{--tw-text-opacity:1;color:rgb(255 237 213 / var(--tw-text-opacity, 1))}.text-orange-500{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12 / var(--tw-text-opacity, 1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.accent-orange-500{accent-color:#f97316}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_10px_rgba\(0\2c 0\2c 0\2c 0\.04\)\]{--tw-shadow:0 -4px 10px rgba(0,0,0,0.04);--tw-shadow-colored:0 -4px 10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-rose-500\/30{--tw-shadow-color:rgb(244 63 94 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-600:hover{--tw-bg-opacity:1;background-color:rgb(234 88 12 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-700:hover{--tw-bg-opacity:1;background-color:rgb(194 65 12 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/30:hover{background-color:rgb(255 255 255 / 0.3)}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:from-red-600:hover{--tw-gradient-from:#dc2626 var(--tw-gradient-from-position);--tw-gradient-to:rgb(220 38 38 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-rose-700:hover{--tw-gradient-to:#be123c var(--tw-gradient-to-position)}.hover\:text-orange-500:hover{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.focus\:border-orange-500:focus{--tw-border-opacity:1;border-color:rgb(249 115 22 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.disabled\:border-gray-600:disabled{--tw-border-opacity:1;border-color:rgb(75 85 99 / var(--tw-border-opacity, 1))}.disabled\:from-gray-400:disabled{--tw-gradient-from:#9ca3af var(--tw-gradient-from-position);--tw-gradient-to:rgb(156 163 175 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.disabled\:to-gray-500:disabled{--tw-gradient-to:#6b7280 var(--tw-gradient-to-position)}</style></head>
+<body class="min-h-screen flex flex-col max-w-md mx-auto bg-amber-50/40 shadow-xl relative overflow-x-hidden">
+
+    <!-- ========================================== -->
+    <!-- 1. หน้าจอโหลดข้อมูล (Loading Overlay)         -->
+    <!-- ========================================== -->
+    <div id="loadingScreen" class="fixed inset-0 bg-amber-50 z-50 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300 opacity-0 hidden">
+        <div class="w-20 h-20 border-8 border-orange-200 border-t-orange-500 rounded-full animate-spin mb-6"></div>
+        <h2 class="text-2xl font-bold text-orange-600 mb-2">กำลังโหลดข้อมูล...</h2>
+        <p class="text-gray-500 text-lg">กรุณารอสักครู่ กำลังเตรียมความอร่อย</p>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. แถบแจ้งเตือนโหมดตัวอย่าง (Sample Banner)   -->
+    <!-- ========================================== -->
+    <div id="sampleBanner" class="bg-amber-300 border-b-2 border-amber-400 px-4 py-3 shadow-sm sticky top-0 z-30">
+        <div class="flex flex-col gap-2">
+            <div class="flex items-start gap-2 text-amber-950">
+                <i class="fa-solid fa-circle-info text-xl mt-0.5 text-amber-800"></i>
+                <p class="text-base font-semibold leading-snug">
+                    นี่คือข้อมูลตัวอย่าง ยังไม่ใช่ข้อมูลของคุณ
+                </p>
+            </div>
+            <button id="btnStartMyOwn" class="btn-bounce w-full bg-orange-600 hover:bg-orange-700 text-white font-bold text-lg py-2.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                เริ่มใช้งานของฉัน
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. ส่วนหัวแอป (Header)                      -->
+    <!-- ========================================== -->
+    <header class="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-5 py-4 rounded-b-3xl shadow-md flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-wide flex items-center gap-2">
+                <span>🍲 วันนี้กินอะไรดี</span>
+            </h1>
+            <p id="headerSubtitle" class="text-orange-100 text-sm">หมุนวงล้อให้โชคชะตาเลือกมื้ออร่อย</p>
+        </div>
+        <!-- ปุ่มเปิด-ปิดเสียง -->
+        <button id="btnToggleSound" class="btn-bounce w-12 h-12 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-2xl flex items-center justify-center text-white text-xl shadow-inner transition" aria-label="เปิดหรือปิดเสียง">
+            <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+        </button>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 4. พื้นที่แสดงผลหลัก (Main Content Views)    -->
+    <!-- ========================================== -->
+    <main class="flex-1 flex flex-col pb-24">
+
+        <!-- ------------------------------------------ -->
+        <!-- TAB 1: หน้าวงล้อสุ่มอาหาร (Wheel View)      -->
+        <!-- ------------------------------------------ -->
+        <section id="viewWheel" class="flex-1 flex flex-col items-center justify-between p-4">
+            
+            <!-- กล่องแสดงสถานะเมนูที่พร้อมสุ่ม -->
+            <div class="w-full bg-white rounded-2xl p-3 shadow-sm border border-orange-100 flex items-center justify-between mt-1">
+                <span class="text-gray-600 font-medium text-base">
+                    <i class="fa-solid fa-utensils text-orange-500 mr-1.5"></i>เมนูที่เลือกไว้:
+                </span>
+                <span id="activeCountBadge" class="bg-orange-100 text-orange-700 font-bold px-3 py-1 rounded-full text-base">12 เมนู</span>
+            </div>
+
+            <!-- พื้นที่วงล้อ Canvas -->
+            <div id="wheelWrapper" class="relative w-full max-w-[340px] aspect-square my-4 flex items-center justify-center">
+                <!-- เข็มชี้ด้านบน -->
+                <div id="wheelPointer" class="wheel-pointer absolute -top-2 left-1/2 -translate-x-1/2"></div>
+                
+                <!-- วงล้อ Canvas -->
+                <canvas id="wheelCanvas" class="w-full h-full rounded-full shadow-2xl border-8 border-white bg-white" width="592" height="592"></canvas>
+                
+                <!-- ปุ่มตรงกลางวงล้อ -->
+                <div class="absolute w-14 h-14 bg-white rounded-full shadow-lg border-4 border-orange-400 flex items-center justify-center z-10 pointer-events-none">
+                    <span class="text-2xl">😋</span>
+                </div>
+
+                <!-- กรณีไม่มีเมนูให้สุ่ม (Empty State บนวงล้อ) -->
+                <div id="emptyWheelOverlay" class="hidden absolute inset-0 bg-white/95 rounded-full border-4 border-dashed border-orange-300 flex flex-col items-center justify-center p-6 text-center z-20">
+                    <div class="text-5xl mb-3">🍽️</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">ยังไม่มีเมนูในวงล้อ</h3>
+                    <p class="text-gray-600 text-base mb-4">กดปุ่มด้านล่างเพื่อเพิ่มเมนูโปรดของคุณได้เลย!</p>
+                    <button onclick="switchTab('menu')" class="btn-bounce bg-orange-500 text-white font-bold text-base py-2.5 px-5 rounded-xl shadow">
+                        + เพิ่มเมนูแรก
+                    </button>
+                </div>
+            </div>
+
+            <!-- ปุ่มกดหมุนขนาดใหญ่ -->
+            <div class="w-full px-2 mb-2">
+                <button id="btnSpin" class="btn-bounce w-full bg-gradient-to-b from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-bold text-2xl py-4 px-6 rounded-3xl shadow-lg shadow-rose-500/30 border-b-4 border-rose-800 disabled:border-gray-600 flex items-center justify-center gap-3 transition">
+                    <i class="fa-solid fa-rotate text-2xl"></i>
+                    <span>หมุนเลย!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------ -->
+        <!-- TAB 2: หน้าจัดการรายการเมนู (Menu View)    -->
+        <!-- ------------------------------------------ -->
+        <section id="viewMenu" class="hidden flex-1 flex-col p-4">
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-orange-100 mb-4">
+                <h2 class="text-xl font-bold text-gray-800 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-orange-500"></i>
+                    เพิ่มเมนูอาหารใหม่
+                </h2>
+                <form id="addMenuForm" class="flex gap-2">
+                    <input type="text" id="inputNewMenu" placeholder="เช่น ข้าวมันไก่, ส้มตำ..." maxlength="30" required="" class="flex-1 bg-gray-50 border-2 border-gray-200 focus:border-orange-500 focus:bg-white rounded-2xl px-4 py-3.5 text-lg outline-none transition" style="">
+                    <button type="submit" class="btn-bounce bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-5 py-3.5 rounded-2xl shadow-md shrink-0">
+                        เพิ่ม
+                    </button>
+                </form>
+            </div>
+
+            <!-- คำแนะนำการใช้งานติ๊กถูก/ปิด -->
+            <div class="flex items-center justify-between px-1 mb-2">
+                <h3 class="text-lg font-bold text-gray-700">รายการเมนูทั้งหมด (<span id="totalMenuCount">12</span>)</h3>
+                <span class="text-sm text-gray-500">ติ๊กปิดเมนูที่ไม่อยากกิน</span>
+            </div>
+
+            <!-- คำแนะนำเมื่อรายการว่างเปล่า (หลังกดเริ่มใช้งานของฉัน) -->
+            <div id="emptyMenuGuide" class="hidden bg-orange-50 border-2 border-dashed border-orange-300 rounded-3xl p-6 text-center my-2">
+                <div class="text-5xl mb-3">📝</div>
+                <h3 class="text-xl font-bold text-orange-800 mb-2">เริ่มต้นสร้างรายการของฉัน</h3>
+                <p class="text-gray-700 text-base leading-relaxed">
+                    พิมพ์ชื่อเมนูอาหารที่คุณชอบในช่อง <b>"เพิ่มเมนูอาหารใหม่"</b> ด้านบน แล้วกดปุ่ม <b>"เพิ่ม"</b> ได้เลยครับ!
+                </p>
+            </div>
+
+            <!-- รายการเมนู (List) -->
+            <div id="menuListContainer" class="flex flex-col gap-3"><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #FF595E"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            กะเพราหมูสับไข่ดาว
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #FF924C"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            ข้าวมันไก่ต้ม
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #FFCA3A"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            ส้มตำไทย + ไก่ย่าง
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #8AC926"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            ก๋วยเตี๋ยวเรือน้ำตก
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #1982C4"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            ข้าวผัดหมู
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #6A4C93"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            ผัดไทยกุ้งสด
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #FF70A6"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            หมูกระทะ / ชาบู
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #00BBF9"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            ข้าวขาหมู
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #00F5D4"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            ราดหน้าหมี่กรอบ
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #F15BB5"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            ต้มยำกุ้งน้ำข้น
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #9B5DE5"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            ข้าวหมูแดงหมูกรอบ
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div><div class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition bg-white border-gray-100 shadow-xs">
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" checked="" class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0" style="">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #FB5607"></span>
+                        <span class="text-lg font-medium break-all text-gray-800">
+                            สุกี้น้ำรวมมิตร
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                </div></div>
+        </section>
+
+        <!-- ------------------------------------------ -->
+        <!-- TAB 3: หน้าตั้งค่า (Settings View)          -->
+        <!-- ------------------------------------------ -->
+        <section id="viewSettings" class="hidden flex-1 flex-col p-4 gap-4">
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-orange-100">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-orange-500"></i>
+                    จัดการข้อมูลและตั้งค่า
+                </h2>
+
+                <div class="flex flex-col gap-3">
+                    <!-- ปุ่มดูข้อมูลตัวอย่างอีกครั้ง -->
+                    <button id="btnViewSampleAgain" class="btn-bounce w-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-lg py-4 px-5 rounded-2xl flex items-center justify-between transition">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-eye text-xl text-amber-700"></i>
+                            ดูข้อมูลตัวอย่างอีกครั้ง
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-amber-700"></i>
+                    </button>
+
+                    <!-- ปุ่มล้างข้อมูลทั้งหมด -->
+                    <button id="btnClearAllData" class="btn-bounce w-full bg-red-50 hover:bg-red-100 text-red-600 border-2 border-red-200 font-bold text-lg py-4 px-5 rounded-2xl flex items-center justify-between transition">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-trash-can text-xl"></i>
+                            ล้างข้อมูลทั้งหมด
+                        </span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- กล่องแสดงสถานะการซิงค์ข้อมูลส่วนตัว -->
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-orange-100">
+                <h3 class="text-lg font-bold text-gray-800 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-check text-emerald-500"></i>
+                    สถานะการจัดเก็บข้อมูล
+                </h3>
+                <p id="syncStatusText" class="text-gray-600 text-base leading-relaxed">
+                    ข้อมูลเมนูของคุณถูกบันทึกแยกเป็นส่วนตัวอัตโนมัติ เปิดใช้งานบนมือถือเครื่องนี้ได้ตลอดเวลา
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 5. แถบเมนูนำทางด้านล่าง (Bottom Navigation)  -->
+    <!-- ========================================== -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-200 px-2 py-2 flex justify-around items-center z-30 shadow-[0_-4px_10px_rgba(0,0,0,0.04)]">
+        <button id="navWheel" onclick="switchTab('wheel')" class="btn-bounce flex-1 py-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-orange-600 bg-orange-50 font-bold transition">
+            <i class="fa-solid fa-dharmachakra text-2xl"></i>
+            <span class="text-sm">วงล้อสุ่ม</span>
+        </button>
+        <button id="navMenu" onclick="switchTab('menu')" class="btn-bounce flex-1 py-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-orange-500 font-medium transition relative">
+            <i class="fa-solid fa-list-check text-2xl"></i>
+            <span class="text-sm">จัดการเมนู</span>
+        </button>
+        <button id="navSettings" onclick="switchTab('settings')" class="btn-bounce flex-1 py-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-orange-500 font-medium transition">
+            <i class="fa-solid fa-gear text-2xl"></i>
+            <span class="text-sm">ตั้งค่า</span>
+        </button>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- 6. หน้าต่างป๊อปอัปแสดงผลลัพธ์ (Winner Modal)   -->
+    <!-- ========================================== -->
+    <div id="winnerModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-5">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-6 text-center shadow-2xl transform transition-all scale-100 border-4 border-amber-400">
+            <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 text-5xl shadow-inner">
+                🎉
+            </div>
+            <p class="text-lg font-medium text-gray-500 mb-1">มื้อนี้จัดไปเลย!</p>
+            <h2 id="winnerText" class="text-4xl font-extrabold text-orange-600 my-4 break-words leading-tight">
+                กะเพราหมูสับไข่ดาว
+            </h2>
+            <div class="flex flex-col gap-3 mt-6">
+                <button id="btnCloseWinner" class="btn-bounce w-full bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold text-xl py-3.5 rounded-2xl shadow-lg">
+                    ตกลง กินเมนูนี้! 😋
+                </button>
+                <button id="btnSpinAgain" class="btn-bounce w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-lg py-3 rounded-2xl">
+                    หมุนใหม่อีกที 🔄
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 7. หน้าต่างยืนยันการลบข้อมูล (Confirm Modal)  -->
+    <!-- ========================================== -->
+    <div id="confirmModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-5">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-6 text-center shadow-2xl">
+            <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirmTitle" class="text-2xl font-bold text-gray-800 mb-2">ยืนยันการล้างข้อมูล?</h3>
+            <p id="confirmMessage" class="text-gray-600 text-base mb-6">
+                รายการเมนูทั้งหมดของคุณจะถูกลบออกอย่างถาวร ไม่สามารถกู้คืนได้
+            </p>
+            <div class="flex gap-3">
+                <button id="btnConfirmCancel" class="btn-bounce flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-lg py-3.5 rounded-2xl">
+                    ยกเลิก
+                </button>
+                <button id="btnConfirmOk" class="btn-bounce flex-1 bg-red-600 hover:bg-red-700 text-white font-bold text-lg py-3.5 rounded-2xl shadow-md">
+                    ลบทั้งหมด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- กล่องแจ้งเตือนขนาดเล็ก (Toast Notification) -->
+    <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 bg-gray-800/95 text-white px-5 py-3 rounded-full shadow-lg text-base font-medium z-50 whitespace-nowrap transition-opacity">
+        ข้อความแจ้งเตือน
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 8. สคริปต์การทำงานทั้งหมด (Firebase + Logic)  -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // ข้อมูลตั้งต้นและค่าคงที่
+        // ==========================================
+        const SAMPLE_MENUS = [
+            { id: 's1', name: 'กะเพราหมูสับไข่ดาว', enabled: true },
+            { id: 's2', name: 'ข้าวมันไก่ต้ม', enabled: true },
+            { id: 's3', name: 'ส้มตำไทย + ไก่ย่าง', enabled: true },
+            { id: 's4', name: 'ก๋วยเตี๋ยวเรือน้ำตก', enabled: true },
+            { id: 's5', name: 'ข้าวผัดหมู', enabled: true },
+            { id: 's6', name: 'ผัดไทยกุ้งสด', enabled: true },
+            { id: 's7', name: 'หมูกระทะ / ชาบู', enabled: true },
+            { id: 's8', name: 'ข้าวขาหมู', enabled: true },
+            { id: 's9', name: 'ราดหน้าหมี่กรอบ', enabled: true },
+            { id: 's10', name: 'ต้มยำกุ้งน้ำข้น', enabled: true },
+            { id: 's11', name: 'ข้าวหมูแดงหมูกรอบ', enabled: true },
+            { id: 's12', name: 'สุกี้น้ำรวมมิตร', enabled: true }
+        ];
+
+        // ชุดสีสดใส 12 สีสำหรับช่องวงล้อ (แต่ละช่องสีไม่เหมือนกัน)
+        const WHEEL_COLORS = [
+            '#FF595E', // แดงสด
+            '#FF924C', // ส้มสด
+            '#FFCA3A', // เหลืองทอง
+            '#8AC926', // เขียวตอง
+            '#1982C4', // ฟ้าสดใส
+            '#6A4C93', // ม่วงเข้ม
+            '#FF70A6', // ชมพูสด
+            '#00BBF9', // ฟ้าคราม
+            '#00F5D4', // เขียวมิ้นท์
+            '#F15BB5', // ชมพูบานเย็น
+            '#9B5DE5', // ม่วงลาเวนเดอร์
+            '#FB5607'  // ส้มแสด
+        ];
+
+        // ตัวแปรสถานะแอปพลิเคชัน
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        let isSampleMode = true;        // true = กำลังดูข้อมูลตัวอย่าง, false = ข้อมูลส่วนตัว
+        let hasInitializedUser = false; // เคยเริ่มใช้งานส่วนตัวหรือยัง
+        let userMenus = [];             // รายการเมนูส่วนตัวของผู้ใช้
+        let sampleMenusState = JSON.parse(JSON.stringify(SAMPLE_MENUS)); // สำเนาตัวอย่างให้ลองติ๊กเล่นได้โดยไม่ลง DB
+
+        // ตัวแปรสำหรับวงล้อและการหมุน
+        let currentRotation = 0;        // มุมปัจจุบัน (Radian)
+        let isSpinning = false;
+        let soundEnabled = true;
+        let audioCtx = null;
+        let lastTickIndex = -1;
+
+        // ==========================================
+        // ระบบเสียงสังเคราะห์ Web Audio API (ไม่ใช้ไฟล์เสียง)
+        // ==========================================
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // เสียงแต๊กๆ ตอนหมุนผ่านแต่ละช่อง
+        function playTickSound() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(650, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.045);
+
+                gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.05);
+
+                // สั่นเข็มชี้เบาๆ
+                const pointer = document.getElementById('wheelPointer');
+                pointer.classList.remove('pointer-tick');
+                void pointer.offsetWidth; // trigger reflow
+                pointer.classList.add('pointer-tick');
+            } catch (e) {
+                // ข้ามหากเบราว์เซอร์บล็อกเสียงก่อนการแตะหน้าจอ
+            }
+        }
+
+        // เสียงติ๊ง (Chime) ตอนหยุดได้เมนู
+        function playWinSound() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    const startTime = audioCtx.currentTime + (idx * 0.09);
+                    osc.frequency.setValueAtTime(freq, startTime);
+
+                    gain.gain.setValueAtTime(0.001, startTime);
+                    gain.gain.linearRampToValueAtTime(0.3, startTime + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.55);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + 0.6);
+                });
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // ระบบเชื่อมต่อฐานข้อมูลส่วนตัว (Firestore)
+        // ==========================================
+        async function initFirebaseAndLoadData() {
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    // ทำการยืนยันตัวตนก่อนอ่านข้อมูลเสมอ (RULE 3)
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                }
+
+                if (currentUser && db) {
+                    // เส้นทางข้อมูลส่วนตัวตามกฎ STRICT PATHS: /artifacts/{appId}/users/{userId}/{collectionName}/{documentId}
+                    const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'foodWheelData', 'profile');
+                    const docSnap = await getDoc(userDocRef);
+
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        hasInitializedUser = data.hasInitialized === true;
+                        userMenus = Array.isArray(data.menus) ? data.menus : [];
+                        isSampleMode = !hasInitializedUser;
+                    } else {
+                        // เปิดใช้งานครั้งแรก: แสดงข้อมูลตัวอย่างโดยยังไม่บันทึกลงฐานข้อมูล
+                        hasInitializedUser = false;
+                        userMenus = [];
+                        isSampleMode = true;
+                    }
+                } else {
+                    // กรณีไม่มี config ให้ทำงานในโหมดตัวอย่างได้
+                    isSampleMode = true;
+                }
+            } catch (error) {
+                console.error("เกิดข้อผิดพลาดในการโหลดข้อมูล:", error);
+                showToast("โหลดข้อมูลไม่สำเร็จ แสดงข้อมูลตัวอย่างแทน");
+                isSampleMode = true;
+            } finally {
+                // ซ่อนหน้าจอโหลดข้อมูลและอัปเดตหน้าจอทั้งหมด
+                const loader = document.getElementById('loadingScreen');
+                loader.classList.add('opacity-0');
+                setTimeout(() => loader.classList.add('hidden'), 300);
+                refreshAllUI();
+            }
+        }
+
+        // บันทึกข้อมูลส่วนตัวลงฐานข้อมูล
+        async function saveUserDataToCloud() {
+            if (!currentUser || !db) return;
+            try {
+                const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'foodWheelData', 'profile');
+                await setDoc(userDocRef, {
+                    hasInitialized: hasInitializedUser,
+                    menus: userMenus,
+                    updatedAt: Date.now()
+                });
+            } catch (error) {
+                console.error("บันทึกข้อมูลไม่สำเร็จ:", error);
+                showToast("ไม่สามารถบันทึกข้อมูลได้ กรุณาลองใหม่");
+            }
+        }
+
+        // ==========================================
+        // การจัดการรายการเมนู (CRUD)
+        // ==========================================
+        function getCurrentMenuList() {
+            return isSampleMode ? sampleMenusState : userMenus;
+        }
+
+        function getActiveMenus() {
+            return getCurrentMenuList().filter(m => m.enabled);
+        }
+
+        // เริ่มใช้งานของฉัน (ล้างตัวอย่าง เริ่มจากว่างเปล่า)
+        async function startMyOwnList() {
+            isSampleMode = false;
+            hasInitializedUser = true;
+            userMenus = [];
+            refreshAllUI();
+            switchTab('menu'); // พาไปหน้าเพิ่มเมนูพร้อมคำแนะนำทันที
+            showToast("พร้อมแล้ว! เพิ่มเมนูแรกของคุณได้เลย");
+            await saveUserDataToCloud();
+        }
+
+        // เพิ่มเมนูใหม่
+        async function handleAddMenu(e) {
+            e.preventDefault();
+            const input = document.getElementById('inputNewMenu');
+            const name = input.value.trim();
+            if (!name) return;
+
+            // หากยังอยู่ในโหมดตัวอย่างแล้วผู้ใช้กดเพิ่มเมนู ให้สลับเป็นข้อมูลส่วนตัวอัตโนมัติ
+            if (isSampleMode) {
+                isSampleMode = false;
+                hasInitializedUser = true;
+                userMenus = [];
+            }
+
+            const newMenu = {
+                id: 'm_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+                name: name,
+                enabled: true
+            };
+
+            userMenus.unshift(newMenu);
+            input.value = '';
+            refreshAllUI();
+            showToast(`เพิ่ม "${name}" แล้ว`);
+            await saveUserDataToCloud();
+        }
+
+        // ติ๊กเปิด-ปิดเมนู (สำหรับเมนูที่บางคนไม่กิน)
+        async function toggleMenuItem(id) {
+            const list = getCurrentMenuList();
+            const target = list.find(item => item.id === id);
+            if (!target) return;
+
+            target.enabled = !target.enabled;
+            refreshAllUI();
+
+            // บันทึกเฉพาะเมื่อเป็นข้อมูลส่วนตัวของจริง
+            if (!isSampleMode) {
+                await saveUserDataToCloud();
+            }
+        }
+
+        // ลบเมนู
+        async function deleteMenuItem(id) {
+            if (isSampleMode) {
+                sampleMenusState = sampleMenusState.filter(item => item.id !== id);
+                refreshAllUI();
+            } else {
+                userMenus = userMenus.filter(item => item.id !== id);
+                refreshAllUI();
+                await saveUserDataToCloud();
+            }
+            showToast("ลบเมนูเรียบร้อย");
+        }
+
+        // ล้างข้อมูลทั้งหมด
+        async function clearAllUserData() {
+            isSampleMode = false;
+            hasInitializedUser = true;
+            userMenus = [];
+            refreshAllUI();
+            await saveUserDataToCloud();
+            showToast("ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว");
+        }
+
+        // ==========================================
+        // การวาดวงล้อ Canvas และการหมุน
+        // ==========================================
+        function resizeAndDrawWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            const wrapper = document.getElementById('wheelWrapper');
+            if (!canvas || !wrapper) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            const rect = wrapper.getBoundingClientRect();
+            const size = Math.min(rect.width, rect.height) || 320;
+
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            drawWheel(ctx, size);
+        }
+
+        function drawWheel(ctx, size) {
+            const activeMenus = getActiveMenus();
+            const center = size / 2;
+            const radius = center - 4;
+
+            ctx.clearRect(0, 0, size, size);
+
+            if (activeMenus.length === 0) {
+                return;
+            }
+
+            const numSlices = activeMenus.length;
+            const arc = (2 * Math.PI) / numSlices;
+
+            for (let i = 0; i < numSlices; i++) {
+                const angle = currentRotation + i * arc;
+                const color = WHEEL_COLORS[i % WHEEL_COLORS.length];
+
+                // วาดกลีบวงล้อ
+                ctx.beginPath();
+                ctx.fillStyle = color;
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, radius, angle, angle + arc);
+                ctx.lineTo(center, center);
+                ctx.fill();
+
+                // เส้นแบ่งช่องสีขาว
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                // วาดข้อความชื่อเมนู
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(angle + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#FFFFFF';
+                
+                // ปรับขนาดตัวอักษรตามจำนวนช่องให้พอดีและอ่านง่าย
+                const fontSize = numSlices <= 6 ? 17 : (numSlices <= 10 ? 15 : 13);
+                ctx.font = `bold ${fontSize}px 'Kanit', sans-serif`;
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                ctx.shadowBlur = 4;
+                ctx.shadowOffsetX = 1;
+                ctx.shadowOffsetY = 1;
+
+                // ตัดคำถ้ายาวเกินไป
+                let label = activeMenus[i].name;
+                if (label.length > 13) {
+                    label = label.substring(0, 12) + '…';
+                }
+
+                ctx.fillText(label, radius - 18, fontSize / 3);
+                ctx.restore();
+
+                // วาดหมุดสีขาวตรงขอบวงล้อทุกช่อง
+                const pinX = center + Math.cos(angle) * (radius - 6);
+                const pinY = center + Math.sin(angle) * (radius - 6);
+                ctx.beginPath();
+                ctx.arc(pinX, pinY, 3.5, 0, 2 * Math.PI);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+            }
+        }
+
+        // เริ่มหมุนวงล้อ
+        function spinWheel() {
+            const activeMenus = getActiveMenus();
+            if (isSpinning || activeMenus.length === 0) return;
+
+            initAudio();
+            isSpinning = true;
+            lastTickIndex = -1;
+
+            const btnSpin = document.getElementById('btnSpin');
+            btnSpin.disabled = true;
+
+            // สุ่มจำนวนรอบหมุน (6 - 9 รอบ) + มุมสุ่ม
+            const extraSpins = (6 + Math.random() * 3) * 2 * Math.PI;
+            const randomOffset = Math.random() * 2 * Math.PI;
+            const startRotation = currentRotation;
+            const targetRotation = startRotation + extraSpins + randomOffset;
+
+            const duration = 4500; // 4.5 วินาที (หมุนเร็วแล้วค่อยๆ ช้าลง)
+            const startTime = performance.now();
+            const numSlices = activeMenus.length;
+            const arc = (2 * Math.PI) / numSlices;
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                // Ease-out quint: หมุนเร็วช่วงแรกและค่อยๆ ช้าลงอย่างนุ่มนวล
+                const easeOut = 1 - Math.pow(1 - progress, 4);
+                currentRotation = startRotation + (targetRotation - startRotation) * easeOut;
+
+                // คำนวณช่องที่เข็มด้านบน (มุม -PI/2 หรือ 1.5*PI) ชี้อยู่เพื่อเล่นเสียงแต๊กๆ
+                const pointerAngle = (1.5 * Math.PI - (currentRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+                const currentIndex = Math.floor(pointerAngle / arc) % numSlices;
+
+                if (currentIndex !== lastTickIndex) {
+                    playTickSound();
+                    lastTickIndex = currentIndex;
+                }
+
+                resizeAndDrawWheel();
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    btnSpin.disabled = false;
+                    onWheelStopped(activeMenus[currentIndex]);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // เมื่อวงล้อหยุด
+        function onWheelStopped(winnerMenu) {
+            playWinSound();
+
+            // ยิงพลุฉลองเล็กๆ
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: WHEEL_COLORS
+                });
+            }
+
+            // แสดงชื่อเมนูตัวใหญ่ในป๊อปอัป
+            document.getElementById('winnerText').textContent = winnerMenu.name;
+            document.getElementById('winnerModal').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // การอัปเดตหน้าจอ UI ทั้งหมด
+        // ==========================================
+        function refreshAllUI() {
+            const list = getCurrentMenuList();
+            const activeMenus = getActiveMenus();
+
+            // 1. แถบแจ้งเตือนโหมดตัวอย่าง
+            const sampleBanner = document.getElementById('sampleBanner');
+            if (isSampleMode) {
+                sampleBanner.classList.remove('hidden');
+            } else {
+                sampleBanner.classList.add('hidden');
+            }
+
+            // 2. จำนวนเมนูที่พร้อมสุ่ม
+            document.getElementById('activeCountBadge').textContent = `${activeMenus.length} เมนู`;
+            document.getElementById('totalMenuCount').textContent = list.length;
+
+            // 3. สถานะวงล้อว่างหรือพร้อมหมุน
+            const emptyWheelOverlay = document.getElementById('emptyWheelOverlay');
+            const btnSpin = document.getElementById('btnSpin');
+            if (activeMenus.length === 0) {
+                emptyWheelOverlay.classList.remove('hidden');
+                btnSpin.disabled = true;
+            } else {
+                emptyWheelOverlay.classList.add('hidden');
+                if (!isSpinning) btnSpin.disabled = false;
+            }
+
+            // 4. วาดวงล้อใหม่
+            resizeAndDrawWheel();
+
+            // 5. วาดรายการเมนูในหน้าจัดการเมนู
+            renderMenuList(list);
+        }
+
+        function renderMenuList(list) {
+            const container = document.getElementById('menuListContainer');
+            const emptyGuide = document.getElementById('emptyMenuGuide');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                emptyGuide.classList.remove('hidden');
+                return;
+            } else {
+                emptyGuide.classList.add('hidden');
+            }
+
+            list.forEach((item, index) => {
+                const color = WHEEL_COLORS[index % WHEEL_COLORS.length];
+                const card = document.createElement('div');
+                card.className = `flex items-center justify-between p-3.5 rounded-2xl border-2 transition ${
+                    item.enabled 
+                    ? 'bg-white border-gray-100 shadow-xs' 
+                    : 'bg-gray-100/80 border-gray-200 opacity-70'
+                }`;
+
+                card.innerHTML = `
+                    <label class="flex items-center gap-3.5 flex-1 cursor-pointer select-none py-1">
+                        <input type="checkbox" ${item.enabled ? 'checked' : ''} 
+                            class="w-7 h-7 rounded-lg accent-orange-500 cursor-pointer shrink-0">
+                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: ${color}"></span>
+                        <span class="text-lg font-medium break-all ${item.enabled ? 'text-gray-800' : 'line-through text-gray-500'}">
+                            ${escapeHtml(item.name)}
+                        </span>
+                    </label>
+                    <button type="button" class="btn-delete btn-bounce w-11 h-11 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0 ml-2" aria-label="ลบเมนู">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                `;
+
+                // ผูก Event ติ๊กเปิด-ปิด
+                const checkbox = card.querySelector('input[type="checkbox"]');
+                checkbox.addEventListener('change', () => toggleMenuItem(item.id));
+
+                // ผูก Event ลบเมนู
+                const delBtn = card.querySelector('.btn-delete');
+                delBtn.addEventListener('click', () => deleteMenuItem(item.id));
+
+                container.appendChild(card);
+            });
+        }
+
+        // สลับแท็บหน้าจอ (wheel / menu / settings)
+        window.switchTab = function(tabName) {
+            const views = {
+                wheel: document.getElementById('viewWheel'),
+                menu: document.getElementById('viewMenu'),
+                settings: document.getElementById('viewSettings')
+            };
+            const navs = {
+                wheel: document.getElementById('navWheel'),
+                menu: document.getElementById('navMenu'),
+                settings: document.getElementById('navSettings')
+            };
+
+            Object.keys(views).forEach(key => {
+                if (key === tabName) {
+                    views[key].classList.remove('hidden');
+                    views[key].classList.add('flex');
+                    navs[key].classList.add('text-orange-600', 'bg-orange-50', 'font-bold');
+                    navs[key].classList.remove('text-gray-500', 'font-medium');
+                } else {
+                    views[key].classList.add('hidden');
+                    views[key].classList.remove('flex');
+                    navs[key].classList.remove('text-orange-600', 'bg-orange-50', 'font-bold');
+                    navs[key].classList.add('text-gray-500', 'font-medium');
+                }
+            });
+
+            if (tabName === 'wheel') {
+                setTimeout(resizeAndDrawWheel, 10);
+            }
+        };
+
+        // แสดงข้อความแจ้งเตือนชั่วคราว (Toast)
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ==========================================
+        // ผูก Event Listeners ทั้งหมด
+        // ==========================================
+        document.getElementById('btnSpin').addEventListener('click', spinWheel);
+        document.getElementById('addMenuForm').addEventListener('submit', handleAddMenu);
+        document.getElementById('btnStartMyOwn').addEventListener('click', startMyOwnList);
+
+        // ปุ่มเปิด-ปิดเสียง
+        document.getElementById('btnToggleSound').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                initAudio();
+                playTickSound();
+                showToast("เปิดเสียงแล้ว");
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-red-200';
+                showToast("ปิดเสียงแล้ว");
+            }
+        });
+
+        // ปุ่มในหน้าต่าง Winner Modal
+        document.getElementById('btnCloseWinner').addEventListener('click', () => {
+            document.getElementById('winnerModal').classList.add('hidden');
+        });
+        document.getElementById('btnSpinAgain').addEventListener('click', () => {
+            document.getElementById('winnerModal').classList.add('hidden');
+            spinWheel();
+        });
+
+        // ปุ่มดูข้อมูลตัวอย่างอีกครั้ง (ในหน้าตั้งค่า)
+        document.getElementById('btnViewSampleAgain').addEventListener('click', () => {
+            isSampleMode = true;
+            sampleMenusState = JSON.parse(JSON.stringify(SAMPLE_MENUS));
+            refreshAllUI();
+            switchTab('wheel');
+            showToast("กำลังแสดงข้อมูลตัวอย่าง");
+        });
+
+        // ปุ่มล้างข้อมูลทั้งหมด + กล่องยืนยันก่อนลบ
+        document.getElementById('btnClearAllData').addEventListener('click', () => {
+            document.getElementById('confirmModal').classList.remove('hidden');
+        });
+        document.getElementById('btnConfirmCancel').addEventListener('click', () => {
+            document.getElementById('confirmModal').classList.add('hidden');
+        });
+        document.getElementById('btnConfirmOk').addEventListener('click', async () => {
+            document.getElementById('confirmModal').classList.add('hidden');
+            await clearAllUserData();
+            switchTab('menu');
+        });
+
+        // ปรับขนาดวงล้ออัตโนมัติเมื่อหน้าจอเปลี่ยนขนาด
+        window.addEventListener('resize', resizeAndDrawWheel);
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('load', () => {
+            initFirebaseAndLoadData();
+        });
+    </script>
+
+</body></html>

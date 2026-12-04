@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "generated": "2026-12-01T17:44:36.835Z",
+ "generated": "2026-12-04T17:55:32.791Z",
  "lib": {
-  "version": "7fc5f762efc6",
-  "url": "bundles/lib-7fc5f762efc6.zip",
-  "sha256": "7fc5f762efc697adcb4b988ab94dd377ae9f906a62a09c320fb38eaa44fbc192",
-  "size": 2665878
+  "version": "ab314e528f09",
+  "url": "bundles/lib-ab314e528f09.zip",
+  "sha256": "ab314e528f09526b46e3073b31d74a27cdbaa5bd6c3755dc2f893478bd5fc6a8",
+  "size": 2921766
  },
  "apps": [
   {
@@ -437,6 +437,72 @@
    "clip": "https://www.youtube.com/@jabmueai/search?query=%E0%B8%A3%E0%B8%96%E0%B8%A1%E0%B8%B2%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%A2%E0%B8%B1%E0%B8%87",
    "code": "https://github.com/jabmueai/jabmue-apps/tree/main/bus",
    "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/bus/prompt.txt"
+  },
+  {
+   "id": "food",
+   "name": "วันนี้กินอะไรดี",
+   "emoji": "🍽️",
+   "cat": "fun",
+   "ep": "ตอน 17",
+   "desc": "หมุนวงล้อสุ่มเมนู ใส่เมนูโปรดเองได้",
+   "art": "fork_and_knife_with_plate",
+   "bg": [
+    "#FFEDD5",
+    "#FED7AA"
+   ],
+   "clip": "https://youtube.com/shorts/tSkIUwSCeZM",
+   "version": "aeb1c3b6746b",
+   "url": "bundles/food-aeb1c3b6746b.zip",
+   "sha256": "aeb1c3b6746bcec4f4ecb3e7f950e90275f0beac2b0e5d6314095b0efeeed98b",
+   "size": 16618,
+   "icon": "icons/food-95229c60.png",
+   "added": "2026-12-04",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/food/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/food/prompt.txt"
+  },
+  {
+   "id": "dadcard",
+   "name": "การ์ดวันพ่อ",
+   "emoji": "👔",
+   "cat": "fun",
+   "ep": "ตอน 18",
+   "desc": "ทำการ์ดวันพ่อใส่รูปและคำอวยพร บันทึกเป็นรูป",
+   "art": "necktie",
+   "bg": [
+    "#DBEAFE",
+    "#FEF3C7"
+   ],
+   "clip": "https://youtube.com/shorts/aazp0anSSCQ",
+   "version": "e65bd3436f8d",
+   "url": "bundles/dadcard-e65bd3436f8d.zip",
+   "sha256": "e65bd3436f8d3acd20a1748158f9cfda6c2bf57172ade3a34f219f5af3b0ca95",
+   "size": 10671,
+   "icon": "icons/dadcard-5f071810.png",
+   "added": "2026-12-04",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/dadcard/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/dadcard/prompt.txt"
+  },
+  {
+   "id": "giftdraw",
+   "name": "สุ่มคู่แลกของขวัญ",
+   "emoji": "🎁",
+   "cat": "fun",
+   "ep": "ตอน 19",
+   "desc": "จับฉลากคู่แลกของขวัญปีใหม่",
+   "art": "wrapped_gift",
+   "bg": [
+    "#FCE7F3",
+    "#FEE2E2"
+   ],
+   "clip": "https://youtube.com/shorts/e1W_o5XAdno",
+   "version": "8ac145ebb80b",
+   "url": "bundles/giftdraw-8ac145ebb80b.zip",
+   "sha256": "8ac145ebb80b9a6f21b459eebfc9f923299743c04f3feda49e854e45b90a4a58",
+   "size": 7846,
+   "icon": "icons/giftdraw-5d5c92fc.png",
+   "added": "2026-12-04",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/giftdraw/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/giftdraw/prompt.txt"
   }
  ]
 }

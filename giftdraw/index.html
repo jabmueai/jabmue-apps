@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>สุ่มคู่แลกของขวัญปีใหม่ 🎁</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red-dark: #7A0012;
+    --red-main: #B71C1C;
+    --red-bright: #D32F2F;
+    --gold-main: #FFD700;
+    --gold-dark: #D4AF37;
+    --gold-light: #FFF8DC;
+    --cream: #FFFDF7;
+    --text-dark: #2C1810;
+    --success: #1B5E20;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Prompt', sans-serif;
+    background: radial-gradient(circle at top, #9E0B1C 0%, #58000B 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Loading Screen */
+  #loading-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #9E0B1C 0%, #4A0008 100%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold-main);
+    text-align: center;
+    padding: 20px;
+  }
+
+  .spinner {
+    width: 64px;
+    height: 64px;
+    border: 6px solid rgba(255, 215, 0, 0.25);
+    border-top-color: var(--gold-main);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Demo Banner */
+  #demo-banner {
+    width: 100%;
+    background: #FFF3CD;
+    border-bottom: 3px solid #FFC107;
+    color: #664D03;
+    padding: 14px 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  #demo-banner p {
+    margin: 0 0 10px 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .btn-start-real {
+    background: linear-gradient(180deg, #2E7D32 0%, #1B5E20 100%);
+    color: #FFFFFF;
+    border: 2px solid #A5D6A7;
+    border-radius: 14px;
+    padding: 12px 24px;
+    font-size: 19px;
+    font-weight: 700;
+    font-family: 'Prompt', sans-serif;
+    width: 100%;
+    max-width: 360px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0D3B10;
+  }
+
+  .btn-start-real:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #0D3B10;
+  }
+
+  /* App Container */
+  .app-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 16px 16px 40px 16px;
+    flex: 1;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 8px;
+  }
+
+  .app-title {
+    color: var(--gold-main);
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    line-height: 1.25;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid var(--gold-dark);
+    color: var(--gold-light);
+    border-radius: 12px;
+    width: 46px;
+    height: 46px;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .icon-btn:active {
+    background: rgba(255, 215, 0, 0.3);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--cream);
+    border: 3px solid var(--gold-dark);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--red-dark);
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Inputs & Buttons */
+  .input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 19px;
+    font-family: 'Prompt', sans-serif;
+    border: 2px solid #D7CCC8;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: var(--text-dark);
+    outline: none;
+  }
+
+  input:focus {
+    border-color: var(--red-main);
+  }
+
+  .btn-add {
+    background: var(--red-main);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 0 20px;
+    font-size: 19px;
+    font-weight: 700;
+    font-family: 'Prompt', sans-serif;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .btn-add:active {
+    background: var(--red-dark);
+  }
+
+  /* Empty State */
+  .empty-guide {
+    background: #FFF8E1;
+    border: 2px dashed var(--gold-dark);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    color: #5D4037;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  /* Name List */
+  .name-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .name-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFFFF;
+    border: 2px solid #EFEBE9;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .btn-del {
+    background: #FFEBEE;
+    color: #C62828;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Prompt', sans-serif;
+    cursor: pointer;
+  }
+
+  /* Primary Gold Action Button */
+  .btn-draw {
+    width: 100%;
+    padding: 18px;
+    font-size: 23px;
+    font-weight: 800;
+    font-family: 'Prompt', sans-serif;
+    color: var(--red-dark);
+    background: linear-gradient(180deg, #FFE55C 0%, #FFD700 60%, #E6B800 100%);
+    border: 3px solid #FFF9C4;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #997A00, 0 10px 20px rgba(0,0,0,0.35);
+    margin-bottom: 20px;
+    transition: transform 0.1s;
+  }
+
+  .btn-draw:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #997A00;
+  }
+
+  .btn-draw:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Reveal Grid */
+  .reveal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .person-envelope-btn {
+    background: linear-gradient(145deg, #D32F2F, #9A0007);
+    color: var(--gold-light);
+    border: 2px solid var(--gold-main);
+    border-radius: 16px;
+    padding: 16px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .person-envelope-btn.opened {
+    background: linear-gradient(145deg, #5D4037, #3E2723);
+    border-color: #BCAAA4;
+    color: #D7CCC8;
+  }
+
+  .person-envelope-btn .env-icon {
+    font-size: 30px;
+  }
+
+  .person-envelope-btn .env-name {
+    font-size: 19px;
+    font-weight: 700;
+    word-break: break-word;
+  }
+
+  .person-envelope-btn .env-status {
+    font-size: 14px;
+    background: rgba(0,0,0,0.25);
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    z-index: 500;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--cream);
+    border: 4px solid var(--gold-main);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 400px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  }
+
+  /* Envelope Animation Container */
+  .envelope-stage {
+    position: relative;
+    width: 260px;
+    height: 180px;
+    margin: 20px auto;
+    background: #B71C1C;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    overflow: hidden;
+    border: 3px solid var(--gold-main);
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 127px solid transparent;
+    border-right: 127px solid transparent;
+    border-top: 95px solid #E53935;
+    transform-origin: top;
+    transition: transform 0.7s ease-in-out;
+    z-index: 4;
+  }
+
+  .envelope-stage.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+
+  .envelope-pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 127px solid #C62828;
+    border-right: 127px solid #C62828;
+    border-bottom: 95px solid #8E0000;
+    border-top: 85px solid transparent;
+    z-index: 3;
+  }
+
+  .letter-card {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 10px;
+    height: 145px;
+    background: #FFFDF7;
+    border: 2px solid var(--gold-dark);
+    border-radius: 10px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    transform: translateY(40px);
+    opacity: 0;
+    transition: all 0.7s ease-out 0.35s;
+  }
+
+  .envelope-stage.open .letter-card {
+    transform: translateY(-10px);
+    opacity: 1;
+    z-index: 5;
+  }
+
+  .receiver-name {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--red-dark);
+    margin: 4px 0;
+  }
+
+  .budget-tag {
+    background: #FFF8E1;
+    border: 1px solid var(--gold-dark);
+    color: #5D4037;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .btn-close-modal {
+    background: var(--red-main);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 24px;
+    font-size: 19px;
+    font-weight: 700;
+    font-family: 'Prompt', sans-serif;
+    width: 100%;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  /* Settings Buttons */
+  .settings-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Prompt', sans-serif;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+
+  .btn-demo-again {
+    background: #FFF8E1;
+    color: #664D03;
+    border: 2px solid #FFC107;
+  }
+
+  .btn-clear-all {
+    background: #FFEBEE;
+    color: #B71C1C;
+    border: 2px solid #EF9A9A;
+  }
+
+  /* Drumroll Overlay */
+  #drumroll-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(88, 0, 11, 0.92);
+    z-index: 800;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold-main);
+    text-align: center;
+    padding: 20px;
+  }
+
+  #drumroll-overlay.active {
+    display: flex;
+  }
+
+  .shake-gift {
+    font-size: 84px;
+    animation: shake 0.35s infinite;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-12deg) scale(1.08); }
+    75% { transform: rotate(12deg) scale(1.08); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="spinner"></div>
+  <div style="font-size: 24px; font-weight: 700;">กำลังโหลดข้อมูล...</div>
+  <div style="font-size: 16px; color: #FFF8DC; margin-top: 6px;">เตรียมกล่องของขวัญปีใหม่ 🎁</div>
+</div>
+
+<!-- Demo Warning Banner -->
+<div id="demo-banner" style="display: none;">
+  <p>⚠️ นี่คือข้อมูลตัวอย่าง ยังไม่ใช่ข้อมูลของคุณ</p>
+  <button class="btn-start-real" onclick="startRealMode()">✨ เริ่มใช้งานของฉัน</button>
+</div>
+
+<!-- Main App -->
+<div class="app-container">
+  <header>
+    <h1 class="app-title">🧧 สุ่มคู่แลกของขวัญปีใหม่</h1>
+    <div class="header-actions">
+      <button class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" title="เปิด/ปิดเสียง">🔊</button>
+      <button class="icon-btn" onclick="openSettings()" title="ตั้งค่า">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Budget Card -->
+  <div class="card">
+    <div class="card-title">
+      <span>💰 งบประมาณของขวัญ (บาท)</span>
+    </div>
+    <input type="number" id="budget-input" placeholder="เช่น 300" min="0" step="50" onchange="handleBudgetChange()">
+  </div>
+
+  <!-- Participants Card -->
+  <div class="card">
+    <div class="card-title">
+      <span>👨‍👩‍👧‍👦 รายชื่อผู้ร่วมสนุก (<span id="count-label">0</span> คน)</span>
+    </div>
+    <div class="input-group">
+      <input type="text" id="name-input" placeholder="พิมพ์ชื่อ เช่น พ่อ, แม่, น้องพลอย" onkeypress="if(event.key==='Enter') addParticipant()">
+      <button class="btn-add" onclick="addParticipant()">เพิ่ม</button>
+    </div>
+
+    <div id="empty-guide" class="empty-guide" style="display: none;">
+      <strong>ยังไม่มีรายชื่อในรายการ</strong><br>
+      พิมพ์ชื่อสมาชิกในช่องด้านบน แล้วกดปุ่ม <b>"เพิ่ม"</b> เพื่อเพิ่มรายการแรก (ต้องมีอย่างน้อย 2 คนขึ้นไป)
+    </div>
+
+    <ul class="name-list" id="name-list"></ul>
+  </div>
+
+  <!-- Draw Button -->
+  <button class="btn-draw" id="draw-btn" onclick="startDraw()">🎲 สุ่มคู่แลกของขวัญ!</button>
+
+  <!-- Reveal Section -->
+  <div class="card" id="reveal-section" style="display: none;">
+    <div class="card-title">
+      <span>✉️ แตะชื่อตัวเองเพื่อเปิดซอง</span>
+    </div>
+    <p style="margin: 0 0 14px 0; font-size: 16px; color: #5D4037;">
+      ส่งมือถือวนกันทีละคน แตะชื่อตัวเองเพื่อแอบดูคนที่ต้องซื้อของขวัญให้ (คนอื่นไม่เห็น)
+    </p>
+    <div class="reveal-grid" id="reveal-grid"></div>
+  </div>
+</div>
+
+<!-- Drumroll Overlay -->
+<div id="drumroll-overlay">
+  <div class="shake-gift">🎁</div>
+  <h2 style="font-size: 28px; margin: 16px 0 8px 0;">กำลังเขย่ากล่องสุ่มคู่...</h2>
+  <p style="font-size: 18px; color: #FFF8DC; margin: 0;">รับรองไม่มีใครได้ชื่อตัวเอง!</p>
+</div>
+
+<!-- Envelope Reveal Modal -->
+<div class="modal-overlay" id="envelope-modal">
+  <div class="modal-box">
+    <div style="font-size: 18px; color: #5D4037; font-weight: 600;">ซองของขวัญของ</div>
+    <div id="modal-giver-name" style="font-size: 26px; font-weight: 800; color: var(--red-dark);"></div>
+
+    <div class="envelope-stage" id="envelope-stage">
+      <div class="envelope-flap"></div>
+      <div class="letter-card">
+        <div style="font-size: 15px; color: #5D4037;">คุณต้องซื้อของขวัญให้</div>
+        <div class="receiver-name" id="modal-receiver-name"></div>
+        <div class="budget-tag" id="modal-budget-tag">งบ 300 บาท</div>
+      </div>
+      <div class="envelope-pocket"></div>
+    </div>
+
+    <p style="font-size: 15px; color: #6D4C41; margin: 8px 0 14px 0;">
+      จำชื่อไว้ให้ดี แล้วกดปิดซองก่อนส่งมือถือให้คนถัดไป
+    </p>
+    <button class="btn-close-modal" onclick="closeEnvelopeModal()">🔒 จำได้แล้ว ปิดซอง</button>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settings-modal">
+  <div class="modal-box">
+    <h2 style="margin: 0 0 16px 0; color: var(--red-dark); font-size: 24px;">⚙️ ตั้งค่าแอป</h2>
+    <button class="settings-btn btn-demo-again" onclick="loadDemoPreview()">👀 ดูข้อมูลตัวอย่างอีกครั้ง</button>
+    <button class="settings-btn btn-clear-all" onclick="confirmClearAll()">🗑️ ล้างข้อมูลทั้งหมด</button>
+    <button class="btn-close-modal" style="background: #5D4037;" onclick="closeSettings()">ปิดหน้าต่าง</button>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'ny_gift_exchange_v1';
+
+  const SAMPLE_DATA = {
+    budget: 300,
+    participants: ['คุณปู่', 'คุณย่า', 'พ่อเอก', 'แม่นก', 'พี่ต้น', 'น้องพลอย', 'น้าเมย์', 'อาบอย'],
+    pairs: {
+      'คุณปู่': 'น้องพลอย',
+      'คุณย่า': 'พ่อเอก',
+      'พ่อเอก': 'น้าเมย์',
+      'แม่นก': 'คุณปู่',
+      'พี่ต้น': 'อาบอย',
+      'น้องพลอย': 'แม่นก',
+      'น้าเมย์': 'คุณย่า',
+      'อาบอย': 'พี่ต้น'
+    },
+    opened: {}
+  };
+
+  let appState = {
+    budget: 300,
+    participants: [],
+    pairs: {},
+    opened: {},
+    soundEnabled: true
+  };
+
+  let isDemoMode = false;
+  let audioCtx = null;
+
+  // --- Storage Wrapper (Private Per-User DB + Fallback) ---
+  async function dbGet(key) {
+    try {
+      if (window.storage && typeof window.storage.get === 'function') {
+        const res = await window.storage.get(key);
+        return res ? JSON.parse(res.value) : null;
+      }
+    } catch (e) { /* Fallback to localStorage */ }
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function dbSet(key, val) {
+    if (isDemoMode) return; // Never save demo data to DB
+    const serialized = JSON.stringify(val);
+    try {
+      if (window.storage && typeof window.storage.set === 'function') {
+        await window.storage.set(key, serialized);
+        return;
+      }
+    } catch (e) { /* Fallback to localStorage */ }
+    try {
+      localStorage.setItem(key, serialized);
+    } catch (e) {}
+  }
+
+  async function dbRemove(key) {
+    try {
+      if (window.storage && typeof window.storage.delete === 'function') {
+        await window.storage.delete(key);
+      }
+    } catch (e) {}
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {}
+  }
+
+  // --- Initialization ---
+  async function initApp() {
+    const saved = await dbGet(STORAGE_KEY);
+    if (!saved) {
+      // First visit: load sample data in memory only (do not write to DB)
+      isDemoMode = true;
+      appState = {
+        budget: SAMPLE_DATA.budget,
+        participants: [...SAMPLE_DATA.participants],
+        pairs: { ...SAMPLE_DATA.pairs },
+        opened: {},
+        soundEnabled: true
+      };
+    } else {
+      isDemoMode = false;
+      appState = {
+        budget: saved.budget ?? 300,
+        participants: Array.isArray(saved.participants) ? saved.participants : [],
+        pairs: saved.pairs || {},
+        opened: saved.opened || {},
+        soundEnabled: saved.soundEnabled !== false
+      };
+    }
+
+    renderAll();
+    document.getElementById('loading-screen').style.display = 'none';
+  }
+
+  async function startRealMode() {
+    isDemoMode = false;
+    appState = {
+      budget: 300,
+      participants: [],
+      pairs: {},
+      opened: {},
+      soundEnabled: appState.soundEnabled
+    };
+    await dbSet(STORAGE_KEY, appState);
+    renderAll();
+  }
+
+  function loadDemoPreview() {
+    closeSettings();
+    isDemoMode = true;
+    appState = {
+      budget: SAMPLE_DATA.budget,
+      participants: [...SAMPLE_DATA.participants],
+      pairs: { ...SAMPLE_DATA.pairs },
+      opened: {},
+      soundEnabled: appState.soundEnabled
+    };
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function confirmClearAll() {
+    if (!confirm('ยืนยันการล้างข้อมูลทั้งหมด? รายชื่อและผลการสุ่มของคุณจะถูกลบถาวร')) {
+      return;
+    }
+    closeSettings();
+    isDemoMode = false;
+    await dbRemove(STORAGE_KEY);
+    appState = {
+      budget: 300,
+      participants: [],
+      pairs: {},
+      opened: {},
+      soundEnabled: appState.soundEnabled
+    };
+    await dbSet(STORAGE_KEY, appState);
+    renderAll();
+  }
+
+  // --- Render UI ---
+  function renderAll() {
+    // Demo Banner
+    document.getElementById('demo-banner').style.display = isDemoMode ? 'block' : 'none';
+
+    // Sound Icon
+    document.getElementById('sound-toggle-btn').textContent = appState.soundEnabled ? '🔊' : '🔇';
+
+    // Budget
+    document.getElementById('budget-input').value = appState.budget || '';
+
+    // Participants
+    const listEl = document.getElementById('name-list');
+    const emptyEl = document.getElementById('empty-guide');
+    document.getElementById('count-label').textContent = appState.participants.length;
+
+    listEl.innerHTML = '';
+    if (appState.participants.length === 0) {
+      emptyEl.style.display = 'block';
+    } else {
+      emptyEl.style.display = 'none';
+      appState.participants.forEach((name, idx) => {
+        const li = document.createElement('li');
+        li.className = 'name-item';
+        li.innerHTML = `
+          <span>${idx + 1}. ${escapeHtml(name)}</span>
+          <button class="btn-del" onclick="removeParticipant(${idx})">ลบ</button>
+        `;
+        listEl.appendChild(li);
+      });
+    }
+
+    // Draw Button state
+    const drawBtn = document.getElementById('draw-btn');
+    drawBtn.disabled = appState.participants.length < 2;
+
+    // Reveal Section
+    const revealSec = document.getElementById('reveal-section');
+    const revealGrid = document.getElementById('reveal-grid');
+    const hasPairs = Object.keys(appState.pairs).length > 0 && appState.participants.length >= 2;
+
+    if (hasPairs) {
+      revealSec.style.display = 'block';
+      revealGrid.innerHTML = '';
+      appState.participants.forEach(giver => {
+        const isOpened = !!appState.opened[giver];
+        const btn = document.createElement('button');
+        btn.className = 'person-envelope-btn' + (isOpened ? ' opened' : '');
+        btn.onclick = () => openEnvelopeFor(giver);
+        btn.innerHTML = `
+          <div class="env-icon">${isOpened ? '📩' : '🧧'}</div>
+          <div class="env-name">${escapeHtml(giver)}</div>
+          <div class="env-status">${isOpened ? 'เปิดดูแล้ว' : 'แตะเปิดซอง'}</div>
+        `;
+        revealGrid.appendChild(btn);
+      });
+    } else {
+      revealSec.style.display = 'none';
+    }
+  }
+
+  // --- Actions ---
+  async function handleBudgetChange() {
+    const val = parseInt(document.getElementById('budget-input').value, 10);
+    appState.budget = isNaN(val) || val < 0 ? 0 : val;
+    await dbSet(STORAGE_KEY, appState);
+  }
+
+  async function addParticipant() {
+    const input = document.getElementById('name-input');
+    const name = input.value.trim();
+    if (!name) return;
+
+    if (appState.participants.includes(name)) {
+      alert('มีชื่อ "' + name + '" อยู่ในรายการแล้ว กรุณาใส่ชื่อเล่นหรือต่อท้ายให้ต่างกันครับ');
+      return;
+    }
+
+    appState.participants.push(name);
+    // Reset old pairs when list changes
+    appState.pairs = {};
+    appState.opened = {};
+    input.value = '';
+    await dbSet(STORAGE_KEY, appState);
+    renderAll();
+  }
+
+  async function removeParticipant(index) {
+    appState.participants.splice(index, 1);
+    appState.pairs = {};
+    appState.opened = {};
+    await dbSet(STORAGE_KEY, appState);
+    renderAll();
+  }
+
+  // --- Derangement Shuffle (No one gets themselves) ---
+  function generateDerangement(names) {
+    const n = names.length;
+    if (n < 2) return {};
+    let receivers = [...names];
+    let valid = false;
+
+    while (!valid) {
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
+      }
+      valid = true;
+      for (let i = 0; i < n; i++) {
+        if (names[i] === receivers[i]) {
+          valid = false;
+          break;
+        }
+      }
+    }
+
+    const result = {};
+    for (let i = 0; i < n; i++) {
+      result[names[i]] = receivers[i];
+    }
+    return result;
+  }
+
+  async function startDraw() {
+    if (appState.participants.length < 2) return;
+
+    if (Object.keys(appState.pairs).length > 0) {
+      if (!confirm('ต้องการสุ่มคู่ใหม่ทั้งหมดใช่ไหม? (ผลสุ่มเดิมจะถูกแทนที่)')) {
+        return;
+      }
+    }
+
+    const overlay = document.getElementById('drumroll-overlay');
+    overlay.classList.add('active');
+    playDrumrollSound();
+
+    setTimeout(async () => {
+      appState.pairs = generateDerangement(appState.participants);
+      appState.opened = {};
+      await dbSet(STORAGE_KEY, appState);
+      overlay.classList.remove('active');
+      renderAll();
+      document.getElementById('reveal-section').scrollIntoView({ behavior: 'smooth' });
+    }, 1700);
+  }
+
+  // --- Envelope Modal ---
+  async function openEnvelopeFor(giver) {
+    const receiver = appState.pairs[giver];
+    if (!receiver) return;
+
+    document.getElementById('modal-giver-name').textContent = giver;
+    document.getElementById('modal-receiver-name').textContent = receiver;
+    const budgetText = appState.budget > 0 ? `งบประมาณ ${appState.budget.toLocaleString()} บาท` : 'ไม่จำกัดงบประมาณ';
+    document.getElementById('modal-budget-tag').textContent = budgetText;
+
+    const stage = document.getElementById('envelope-stage');
+    stage.classList.remove('open');
+
+    document.getElementById('envelope-modal').classList.add('active');
+
+    setTimeout(() => {
+      stage.classList.add('open');
+      playCelebrationSound();
+    }, 180);
+
+    appState.opened[giver] = true;
+    await dbSet(STORAGE_KEY, appState);
+    renderAll();
+  }
+
+  function closeEnvelopeModal() {
+    document.getElementById('envelope-stage').classList.remove('open');
+    document.getElementById('envelope-modal').classList.remove('active');
+  }
+
+  function openSettings() {
+    document.getElementById('settings-modal').classList.add('active');
+  }
+
+  function closeSettings() {
+    document.getElementById('settings-modal').classList.remove('active');
+  }
+
+  // --- Web Audio API Synthesizer ---
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) audioCtx = new AudioContext();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  async function toggleSound() {
+    appState.soundEnabled = !appState.soundEnabled;
+    if (appState.soundEnabled) {
+      initAudio();
+    }
+    await dbSet(STORAGE_KEY, appState);
+    renderAll();
+  }
+
+  function playDrumrollSound() {
+    if (!appState.soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const hits = 22;
+    for (let i = 0; i < hits; i++) {
+      const time = now + (i * 0.07);
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(110 + (i * 3), time);
+      osc.frequency.exponentialRampToValueAtTime(45, time + 0.06);
+
+      gain.gain.setValueAtTime(0.28, time);
+      gain.gain.exponentialRampToValueAtTime(0.01, time + 0.065);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(time);
+      osc.stop(time + 0.07);
+    }
+  }
+
+  function playCelebrationSound() {
+    if (!appState.soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+
+    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+    const now = audioCtx.currentTime;
+
+    notes.forEach((freq, idx) => {
+      const time = now + (idx * 0.11);
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, time);
+
+      gain.gain.setValueAtTime(0.01, time);
+      gain.gain.linearRampToValueAtTime(0.25, time + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.45);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(time);
+      osc.stop(time + 0.46);
+    });
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  // Start
+  window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

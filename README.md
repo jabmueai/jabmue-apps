@@ -28,6 +28,9 @@
 | จับมือทำแอป ตอนพิเศษวันลอยกระทง: แอปลอยกระทง 🪷 (Gemini Canvas · มีเสียงประกอบ กดเปิดเสียงก่อน) | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/kratong/) | [kratong/index.html](kratong/index.html) | [kratong/prompt.txt](kratong/prompt.txt) |
 | จับมือทำแอป ตอน 16: แอปจดมิเตอร์น้ำ 💧 (Gemini Canvas · เลขมิเตอร์ในแอปเป็นตัวอย่าง) | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/meter/) | [meter/index.html](meter/index.html) | [meter/prompt.txt](meter/prompt.txt) |
 | จับมือทำแอป ตามคำขอ: แอปรถมาหรือยัง 🚌 ดูรถเมล์/สองแถวแบบสด (มีหน้าคนขับ + ผู้ดูแล · ต้อง deploy บน Vercel วิธีอยู่ใน [bus/README.md](bus/README.md)) | [ดูตัวอย่าง](https://jabmue-bus.vercel.app/demo) · [เล่นเลย](https://jabmue-bus.vercel.app) · [วิธีใช้](https://jabmue-bus.vercel.app/help) | [bus/](bus/) · [เบื้องหลัง](bus/BUILD-STORY.md) | [bus/prompt.txt](bus/prompt.txt) |
+| จับมือทำแอป ตอน 17: วันนี้กินอะไรดี? วงล้อสุ่มเมนู 🍽️ (Gemini Canvas · เมนูในแอปเป็นตัวอย่าง) | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/food/) | [food/index.html](food/index.html) | [food/prompt.txt](food/prompt.txt) |
+| จับมือทำแอป ตอน 18: การ์ดวันพ่อ 👔 (Gemini Canvas) | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/dadcard/) | [dadcard/index.html](dadcard/index.html) | [dadcard/prompt.txt](dadcard/prompt.txt) |
+| จับมือทำแอป ตอน 19: สุ่มคู่แลกของขวัญปีใหม่ 🎁 (Gemini Canvas · ชื่อในแอปเป็นตัวอย่าง) | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/giftdraw/) | [giftdraw/index.html](giftdraw/index.html) | [giftdraw/prompt.txt](giftdraw/prompt.txt) |
 | จับมือทำ ตอน 3: เกมทายศัพท์ภาษาอังกฤษให้ลูก 🎮 | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/word-game/) | [word-game/index.html](word-game/index.html) | [word-game/prompt.txt](word-game/prompt.txt) |
 | จับมือทำ ตอน 4: แอปจดค่าไฟบ้าน ⚡ | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/electric/) | [electric/index.html](electric/index.html) | [electric/prompt.txt](electric/prompt.txt) |
 
