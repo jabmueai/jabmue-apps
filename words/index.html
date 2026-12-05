@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>เกมใบ้คำหรรษา - ธีมปีใหม่</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt for vibrant, readable Thai typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            touch-action: manipulation; /* Prevent double-tap zoom on mobile */
+            user-select: none;
+            -webkit-user-select: none;
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 50%, #7f1d1d 100%);
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        /* New Year Festive Pattern Overlay */
+        .festive-bg {
+            background-image: radial-gradient(#fbbf24 1.5px, transparent 1.5px), radial-gradient(#f59e0b 1.5px, #991b1b 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Animations */
+        @keyframes pulse-scale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-pulse-scale {
+            animation: pulse-scale 2s infinite ease-in-out;
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in {
+            animation: pop-in 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar for lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fbbf24;
+            border-radius: 10px;
+        }
+
+        /* Button active feedback */
+        .btn-press:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="text-white festive-bg flex flex-col justify-between">
+
+    <!-- ==========================================
+         LOADING SCREEN (Mandatory Requirement)
+    =========================================== -->
+    <div id="loading-screen" class="fixed inset-0 z-50 bg-red-900 flex flex-col items-center justify-center p-6 text-center">
+        <div class="relative mb-6">
+            <div class="w-24 h-24 border-8 border-amber-200/30 border-t-amber-400 rounded-full animate-spin"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-4xl">🎉</div>
+        </div>
+        <h2 class="text-3xl font-extrabold text-amber-300 tracking-wide mb-2">กำลังโหลดข้อมูล...</h2>
+        <p class="text-amber-100 text-lg">เตรียมความพร้อมความสนุกต้อนรับปีใหม่</p>
+    </div>
+
+    <!-- ==========================================
+         TOP NAVIGATION BAR (Visible on Home/Add/Settings)
+    =========================================== -->
+    <header id="top-bar" class="w-full max-w-md mx-auto px-4 pt-4 pb-2 flex items-center justify-between z-10">
+        <button id="btn-home" onclick="navigate('home')" class="hidden bg-amber-400 text-red-950 font-bold px-4 py-2 rounded-2xl shadow-lg flex items-center gap-2 btn-press">
+            <i class="fas fa-home"></i> หน้าหลัก
+        </button>
+        <div id="header-title" class="flex items-center gap-2">
+            <span class="text-2xl animate-float">🎊</span>
+            <span class="font-extrabold text-xl text-amber-300 drop-shadow">ใบ้คำหรรษา</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <!-- Sound Toggle Button -->
+            <button id="btn-sound" onclick="toggleSound()" class="w-12 h-12 rounded-2xl bg-red-950/60 border-2 border-amber-400/50 text-amber-300 flex items-center justify-center text-xl shadow-md btn-press" aria-label="เปิดปิดเสียง">
+                <i id="sound-icon" class="fas fa-volume-up"></i>
+            </button>
+            <!-- Settings Button -->
+            <button id="btn-settings" onclick="navigate('settings')" class="w-12 h-12 rounded-2xl bg-red-950/60 border-2 border-amber-400/50 text-amber-300 flex items-center justify-center text-xl shadow-md btn-press" aria-label="ตั้งค่า">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         MAIN APP CONTAINER
+    =========================================== -->
+    <main class="w-full max-w-md mx-auto flex-1 flex flex-col px-4 pb-6 overflow-y-auto">
+
+        <!-- 1. HOME SCREEN: Category Selection -->
+        <section id="screen-home" class="flex-1 flex flex-col justify-between gap-4 animate-pop-in">
+            <!-- Festive Banner -->
+            <div class="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-red-950 rounded-3xl p-4 shadow-xl border-4 border-white/40 text-center relative overflow-hidden">
+                <div class="text-xs font-extrabold uppercase tracking-wider bg-red-700 text-amber-200 inline-block px-3 py-1 rounded-full mb-1">
+                    ✨ สวัสดีปีใหม่ ✨
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-black leading-tight">เลือกหมวดคำศัพท์</h1>
+                <p class="text-sm font-semibold text-red-900 mt-1">ยกมือถือไว้ที่หน้าผาก แล้วให้คนอื่นใบ้!</p>
+            </div>
+
+            <!-- Categories Grid -->
+            <div id="categories-list" class="grid grid-cols-1 gap-3 my-auto">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Add Custom Word CTA -->
+            <button onclick="navigate('add-word')" class="w-full py-4 px-6 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-xl rounded-3xl shadow-xl border-2 border-emerald-200/50 flex items-center justify-center gap-3 btn-press">
+                <i class="fas fa-plus-circle text-2xl"></i>
+                <span>เพิ่มคำศัพท์เอง</span>
+            </button>
+        </section>
+
+        <!-- 2. COUNTDOWN SCREEN (3 - 2 - 1) -->
+        <section id="screen-countdown" class="hidden fixed inset-0 z-40 bg-gradient-to-b from-red-800 to-red-950 flex flex-col items-center justify-center p-6 text-center">
+            <div class="text-amber-300 text-2xl font-bold mb-4 animate-bounce">
+                📱 ยกมือถือขึ้นไว้ที่หน้าผากเลย!
+            </div>
+            <div id="countdown-number" class="text-[10rem] font-black text-yellow-300 drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] leading-none animate-pop-in">
+                3
+            </div>
+            <p id="countdown-category" class="mt-6 text-xl font-bold bg-white/10 px-6 py-2 rounded-full text-amber-200">
+                หมวด: สัตว์
+            </p>
+        </section>
+
+        <!-- 3. GAMEPLAY SCREEN (Full Screen Portrait) -->
+        <section id="screen-game" class="hidden fixed inset-0 z-40 bg-red-950 flex flex-col">
+            <!-- Top Status Bar (Timer & Quit) -->
+            <div class="flex items-center justify-between px-4 py-3 bg-red-900/90 border-b-2 border-amber-400/30">
+                <button onclick="confirmQuitGame()" class="bg-red-800 hover:bg-red-700 text-amber-200 px-3 py-2 rounded-xl font-bold text-sm flex items-center gap-1 btn-press">
+                    <i class="fas fa-times"></i> ออก
+                </button>
+                
+                <!-- Timer Display -->
+                <div id="timer-box" class="flex items-center gap-2 bg-amber-400 text-red-950 px-5 py-1.5 rounded-full font-black text-2xl shadow-inner">
+                    <i class="fas fa-stopwatch"></i>
+                    <span id="game-timer">60</span>
+                </div>
+
+                <!-- Score Counter -->
+                <div class="bg-emerald-600 text-white px-4 py-1.5 rounded-full font-extrabold text-lg">
+                    ถูก: <span id="game-score">0</span>
+                </div>
+            </div>
+
+            <!-- Massive Word Display Area -->
+            <div id="word-display-area" class="flex-1 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-amber-50 to-amber-100 text-red-950 relative overflow-hidden">
+                <!-- Decorative New Year Corners -->
+                <span class="absolute top-3 left-3 text-3xl opacity-40">🎆</span>
+                <span class="absolute top-3 right-3 text-3xl opacity-40">🎇</span>
+                <span class="absolute bottom-3 left-3 text-3xl opacity-40">🧧</span>
+                <span class="absolute bottom-3 right-3 text-3xl opacity-40">✨</span>
+
+                <span id="game-cat-badge" class="text-sm font-extrabold bg-red-700 text-amber-200 px-4 py-1 rounded-full mb-3 shadow">
+                    หมวดสัตว์
+                </span>
+                
+                <!-- THE WORD -->
+                <div id="current-word" class="text-5xl sm:text-6xl md:text-7xl font-black text-red-900 break-words leading-tight px-2 select-none transition-transform duration-150">
+                    ช้างไทย
+                </div>
+            </div>
+
+            <!-- Half-Screen / Massive Action Buttons (Skip & Correct) -->
+            <div class="h-[46dvh] grid grid-cols-2 gap-3 p-3 bg-red-950">
+                <!-- SKIP BUTTON (Orange) -->
+                <button onclick="handleAnswer(false)" class="w-full h-full bg-gradient-to-b from-orange-400 to-orange-600 active:from-orange-600 active:to-orange-700 text-white rounded-3xl shadow-2xl border-4 border-orange-200/60 flex flex-col items-center justify-center gap-2 btn-press">
+                    <i class="fas fa-forward text-5xl sm:text-6xl drop-shadow"></i>
+                    <span class="text-3xl sm:text-4xl font-black tracking-wide drop-shadow">ข้าม</span>
+                </button>
+
+                <!-- CORRECT BUTTON (Green) -->
+                <button onclick="handleAnswer(true)" class="w-full h-full bg-gradient-to-b from-emerald-400 to-emerald-600 active:from-emerald-600 active:to-emerald-700 text-white rounded-3xl shadow-2xl border-4 border-emerald-200/60 flex flex-col items-center justify-center gap-2 btn-press">
+                    <i class="fas fa-check-circle text-5xl sm:text-6xl drop-shadow"></i>
+                    <span class="text-3xl sm:text-4xl font-black tracking-wide drop-shadow">ถูก!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. SUMMARY SCREEN (End of Round) -->
+        <section id="screen-summary" class="hidden flex-1 flex flex-col gap-4 animate-pop-in">
+            <div class="bg-gradient-to-b from-amber-300 to-amber-500 text-red-950 rounded-3xl p-5 text-center shadow-xl border-4 border-white/50">
+                <div class="text-4xl mb-1">🎉 หมดเวลา! 🎉</div>
+                <h2 class="text-2xl font-extrabold">สรุปคะแนนรอบนี้</h2>
+                <div class="mt-2 bg-red-900 text-amber-300 rounded-2xl py-3 px-6 inline-block shadow-inner">
+                    <span class="text-lg font-bold">ทายถูกทั้งหมด</span>
+                    <div id="summary-score" class="text-5xl font-black text-white">0 คำ</div>
+                </div>
+            </div>
+
+            <!-- Results Breakdown List -->
+            <div class="flex-1 bg-red-950/70 border-2 border-amber-400/30 rounded-3xl p-4 overflow-y-auto flex flex-col gap-4">
+                <!-- Correct Words -->
+                <div>
+                    <h3 class="text-emerald-400 font-extrabold text-lg flex items-center gap-2 mb-2">
+                        <i class="fas fa-check-circle"></i> คำที่ทายถูก (<span id="count-correct">0</span>)
+                    </h3>
+                    <div id="list-correct" class="flex flex-wrap gap-2">
+                        <!-- Badges -->
+                    </div>
+                </div>
+
+                <hr class="border-white/10">
+
+                <!-- Skipped Words -->
+                <div>
+                    <h3 class="text-orange-400 font-extrabold text-lg flex items-center gap-2 mb-2">
+                        <i class="fas fa-forward"></i> คำที่ข้าม (<span id="count-skipped">0</span>)
+                    </h3>
+                    <div id="list-skipped" class="flex flex-wrap gap-2">
+                        <!-- Badges -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button onclick="navigate('home')" class="py-4 bg-amber-400 text-red-950 font-extrabold text-xl rounded-2xl shadow-lg flex items-center justify-center gap-2 btn-press">
+                    <i class="fas fa-home"></i> หน้าหลัก
+                </button>
+                <button onclick="replayCategory()" class="py-4 bg-emerald-500 text-white font-extrabold text-xl rounded-2xl shadow-lg flex items-center justify-center gap-2 btn-press">
+                    <i class="fas fa-redo"></i> เล่นอีกครั้ง
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. ADD CUSTOM WORD SCREEN -->
+        <section id="screen-add-word" class="hidden flex-1 flex flex-col gap-4 animate-pop-in">
+            <div class="bg-red-950/80 border-2 border-amber-400/40 rounded-3xl p-5 shadow-xl">
+                <h2 class="text-2xl font-extrabold text-amber-300 mb-1 flex items-center gap-2">
+                    <i class="fas fa-pen-nib"></i> เพิ่มคำศัพท์ใหม่
+                </h2>
+                <p class="text-sm text-amber-100/80 mb-4">คำที่คุณเพิ่มจะถูกบันทึกไว้ส่วนตัวสำหรับคุณเท่านั้น</p>
+
+                <!-- Select Category -->
+                <label class="block text-amber-200 font-bold mb-1 text-lg">1. เลือกหมวดหมู่</label>
+                <select id="add-category-select" class="w-full p-4 rounded-2xl bg-white text-red-950 font-extrabold text-xl mb-4 focus:outline-none focus:ring-4 focus:ring-amber-400">
+                    <!-- Populated by JS -->
+                </select>
+
+                <!-- Input Word -->
+                <label class="block text-amber-200 font-bold mb-1 text-lg">2. พิมพ์คำศัพท์</label>
+                <input type="text" id="add-word-input" placeholder="เช่น หมูกระทะ, เคาท์ดาวน์..." maxlength="30" class="w-full p-4 rounded-2xl bg-white text-red-950 font-extrabold text-xl mb-4 focus:outline-none focus:ring-4 focus:ring-amber-400">
+
+                <button id="btn-save-word" onclick="saveCustomWord()" class="w-full py-4 bg-gradient-to-r from-amber-400 to-yellow-500 text-red-950 font-black text-xl rounded-2xl shadow-lg flex items-center justify-center gap-2 btn-press">
+                    <i class="fas fa-save"></i> บันทึกคำศัพท์
+                </button>
+            </div>
+
+            <!-- List of User's Custom Words -->
+            <div class="flex-1 bg-red-950/60 border-2 border-amber-400/20 rounded-3xl p-4 overflow-y-auto">
+                <h3 class="text-lg font-extrabold text-amber-300 mb-3 flex items-center justify-between">
+                    <span>คำศัพท์ที่คุณเพิ่มเอง</span>
+                    <span id="custom-word-total" class="bg-amber-400 text-red-950 text-sm px-3 py-0.5 rounded-full">0 คำ</span>
+                </h3>
+                <div id="custom-words-list" class="flex flex-col gap-2">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SETTINGS SCREEN -->
+        <section id="screen-settings" class="hidden flex-1 flex flex-col gap-4 animate-pop-in">
+            <div class="bg-red-950/80 border-2 border-amber-400/40 rounded-3xl p-5 shadow-xl flex flex-col gap-5">
+                <h2 class="text-2xl font-extrabold text-amber-300 flex items-center gap-2">
+                    <i class="fas fa-cog"></i> ตั้งค่าเกม
+                </h2>
+
+                <!-- Sound Toggle Row -->
+                <div class="flex items-center justify-between bg-red-900/60 p-4 rounded-2xl border border-white/10">
+                    <div>
+                        <div class="font-extrabold text-lg text-white">เสียงประกอบในเกม</div>
+                        <div class="text-sm text-amber-200/80">เสียงติ๊ง ตึ๊ด และนับถอยหลัง</div>
+                    </div>
+                    <button id="settings-sound-btn" onclick="toggleSound()" class="px-5 py-3 rounded-xl font-extrabold text-lg bg-emerald-500 text-white shadow btn-press">
+                        เปิดอยู่
+                    </button>
+                </div>
+
+                <!-- Clear Custom Words Section -->
+                <div class="bg-red-900/60 p-4 rounded-2xl border border-red-400/30">
+                    <div class="font-extrabold text-lg text-amber-300 mb-1">จัดการคำศัพท์ส่วนตัว</div>
+                    <p class="text-sm text-amber-100/80 mb-4">
+                        ลบคำศัพท์ทั้งหมดที่คุณเคยเพิ่มเอง (คำศัพท์พื้นฐาน 100 คำของเกมจะยังคงอยู่)
+                    </p>
+                    <button onclick="confirmClearCustomWords()" class="w-full py-4 bg-red-600 hover:bg-red-500 text-white font-extrabold text-lg rounded-2xl shadow-lg border-2 border-red-300/40 flex items-center justify-center gap-2 btn-press">
+                        <i class="fas fa-trash-alt"></i> ล้างคำที่เพิ่มเอง
+                    </button>
+                </div>
+
+                <!-- User Privacy Info -->
+                <div class="bg-amber-400/10 p-4 rounded-2xl border border-amber-400/20 text-sm text-amber-200">
+                    <div class="font-bold mb-1"><i class="fas fa-shield-alt"></i> ระบบบันทึกข้อมูลส่วนตัว</div>
+                    <p class="opacity-90">คำศัพท์ที่คุณเพิ่มจะถูกเก็บแยกเป็นส่วนตัวสำหรับอุปกรณ์/บัญชีของคุณโดยเฉพาะ คนอื่นที่เปิดลิงก์เดียวกันจะไม่เห็นคำที่คุณเพิ่ม</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         CUSTOM MODAL DIALOG (No alert/confirm!)
+    =========================================== -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-5">
+        <div class="bg-gradient-to-b from-red-800 to-red-950 border-4 border-amber-400 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-pop-in">
+            <div id="modal-icon" class="text-5xl mb-3">⚠️</div>
+            <h3 id="modal-title" class="text-2xl font-black text-amber-300 mb-2">ยืนยันการทำรายการ</h3>
+            <p id="modal-message" class="text-white text-lg mb-6 leading-relaxed">ข้อความแจ้งเตือน</p>
+            <div id="modal-buttons" class="grid grid-cols-2 gap-3">
+                <button id="modal-cancel" onclick="closeModal()" class="py-3.5 bg-gray-600 hover:bg-gray-500 text-white font-extrabold text-lg rounded-2xl btn-press">
+                    ยกเลิก
+                </button>
+                <button id="modal-confirm" class="py-3.5 bg-red-600 hover:bg-red-500 text-white font-extrabold text-lg rounded-2xl shadow-lg btn-press">
+                    ยืนยัน
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-amber-400 text-red-950 font-extrabold px-6 py-3 rounded-full shadow-2xl border-2 border-white text-lg transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        บันทึกสำเร็จ!
+    </div>
+
+    <!-- ==========================================
+         APPLICATION LOGIC & FIREBASE PERSISTENCE
+    =========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. DEFAULT CATEGORIES & WORDS (20 words per category = 100 words)
+        const DEFAULT_CATEGORIES = [
+            {
+                id: 'animals',
+                name: 'สัตว์',
+                icon: '🐘',
+                color: 'from-amber-400 to-orange-500',
+                words: [
+                    'ช้าง', 'เสือโคร่ง', 'ยีราฟ', 'เพนกวิน', 'จิงโจ้',
+                    'สิงโต', 'ลิงกัง', 'จระเข้', 'เต่าทะเล', 'โลมา',
+                    'หมีแพนด้า', 'งูจงอาง', 'นกยูง', 'กระต่าย', 'ฮิปโปโปเตมัส',
+                    'ม้าลาย', 'กบ', 'ผีเสื้อ', 'ปลาหมึก', 'สุนัขจิ้งจอก'
+                ]
+            },
+            {
+                id: 'thai_food',
+                name: 'อาหารไทย',
+                icon: '🍲',
+                color: 'from-rose-500 to-red-600',
+                words: [
+                    'ต้มยำกุ้ง', 'ผัดไทย', 'ส้มตำปูปลาร้า', 'แกงเขียวหวาน', 'ข้าวมันไก่',
+                    'ข้าวเหนียวมะม่วง', 'หมูกระทะ', 'ผัดกะเพราไข่ดาว', 'มัสมั่นไก่', 'ก๋วยเตี๋ยวเรือ',
+                    'ลาบหมู', 'ขนมครก', 'ข้าวซอยไก่', 'ห่อหมกทะเล', 'ปูผัดผงกะหรี่',
+                    'ยำวุ้นเส้น', 'ไข่เจียวหมูสับ', 'แกงส้มชะอมกุ้ง', 'หมูปิ้งข้าวเหนียว', 'บัวลอยไข่หวาน'
+                ]
+            },
+            {
+                id: 'jobs',
+                name: 'อาชีพ',
+                icon: '👩‍⚕️',
+                color: 'from-sky-400 to-blue-600',
+                words: [
+                    'หมอฟัน', 'ตำรวจ', 'คุณครู', 'นักดับเพลิง', 'เชฟทำอาหาร',
+                    'นักบิน', 'ชาวนา', 'วิศวกร', 'นักร้อง', 'ช่างตัดผม',
+                    'พยาบาล', 'นักฟุตบอล', 'นักแสดง', 'ช่างภาพ', 'นักบินอวกาศ',
+                    'ทนายความ', 'โปรแกรมเมอร์', 'ยูทูบเบอร์', 'พนักงานส่งอาหาร', 'สัตวแพทย์'
+                ]
+            },
+            {
+                id: 'household',
+                name: 'ของในบ้าน',
+                icon: '🛋️',
+                color: 'from-emerald-400 to-teal-600',
+                words: [
+                    'ตู้เย็น', 'พัดลม', 'หม้อหุงข้าว', 'แปรงสีฟัน', 'โซฟา',
+                    'ทีวี', 'เครื่องซักผ้า', 'หมอนข้าง', 'ไม้กวาด', 'กระทะ',
+                    'ไมโครเวฟ', 'กระจกเงา', 'นาฬิกาปลุก', 'ร่ม', 'กรรไกร',
+                    'เครื่องปรับอากาศ', 'เตารีด', 'โคมไฟ', 'ถังขยะ', 'รองเท้าแตะ'
+                ]
+            },
+            {
+                id: 'sports',
+                name: 'กีฬา',
+                icon: '⚽',
+                color: 'from-purple-500 to-indigo-600',
+                words: [
+                    'ฟุตบอล', 'วอลเลย์บอล', 'มวยไทย', 'แบดมินตัน', 'ว่ายน้ำ',
+                    'บาสเกตบอล', 'เทนนิส', 'ปิงปอง', 'วิ่งมาราธอน', 'กอล์ฟ',
+                    'ตะกร้อ', 'ปั่นจักรยาน', 'ยิงธนู', 'ยกน้ำหนัก', 'เทควันโด',
+                    'โบว์ลิ่ง', 'เซิร์ฟสเก็ต', 'ปีนผา', 'ฟันดาบ', 'กระโดดเชือก'
+                ]
+            }
+        ];
+
+        // 2. STATE VARIABLES
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let customWords = []; // Array of { id, categoryId, word }
+        let unsubscribeSnapshot = null;
+
+        // Game Session State
+        let soundEnabled = true;
+        let selectedCategory = null;
+        let gameDeck = [];
+        let currentWordIndex = 0;
+        let correctWords = [];
+        let skippedWords = [];
+        let timeLeft = 60;
+        let gameTimerInterval = null;
+        let countdownInterval = null;
+        let isGameActive = false;
+
+        // 3. WEB AUDIO API SOUND SYNTHESIZER (Zero external audio files)
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    // Bright cheerful "Ding!" (Two rising notes)
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, now); // D5
+                    osc.frequency.setValueAtTime(880, now + 0.08); // A5
+                    gain.gain.setValueAtTime(0.4, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'skip') {
+                    // Low "Buzzer / Thud" for skip
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'tick') {
+                    // Countdown / Last 5 seconds warning beep
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(750, now);
+                    gain.gain.setValueAtTime(0.35, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } else if (type === 'start') {
+                    // High energetic start whistle/chime
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(1046.5, now); // C6
+                    gain.gain.setValueAtTime(0.45, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'end') {
+                    // End of round fanfare/horn
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(392.00, now + 0.15);
+                    osc.frequency.setValueAtTime(261.63, now + 0.3);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.65);
+                    osc.start(now);
+                    osc.stop(now + 0.65);
+                }
+            } catch (e) {
+                console.warn('Audio playback prevented:', e);
+            }
+        }
+
+        // 4. FIREBASE INITIALIZATION & PRIVATE DATA SYNC
+        async function initApp() {
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    // Rule 3: Auth BEFORE Queries
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+
+                    if (currentUser && db) {
+                        setupRealtimeCustomWords();
+                    } else {
+                        finishLoading();
+                    }
+                } else {
+                    // Fallback if running standalone outside environment
+                    finishLoading();
+                }
+            } catch (error) {
+                console.error("Initialization error:", error);
+                finishLoading();
+            }
+        }
+
+        function setupRealtimeCustomWords() {
+            if (!currentUser || !db) return;
+            // Rule 1: Strict private user path
+            const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'custom_words');
+            
+            // Rule 2: Simple collection query without compound orderBy/where
+            unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
+                const loaded = [];
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (data && data.word && data.categoryId) {
+                        loaded.push({
+                            id: docSnap.id,
+                            categoryId: data.categoryId,
+                            word: data.word,
+                            createdAt: data.createdAt || 0
+                        });
+                    }
+                });
+                // Sort in JS memory
+                loaded.sort((a, b) => b.createdAt - a.createdAt);
+                customWords = loaded;
+                
+                renderCategories();
+                renderCustomWordsList();
+                finishLoading();
+            }, (error) => {
+                console.error("Firestore snapshot error:", error);
+                finishLoading();
+            });
+        }
+
+        function finishLoading() {
+            const loader = document.getElementById('loading-screen');
+            if (loader && !loader.classList.contains('hidden')) {
+                loader.classList.add('hidden');
+                renderCategories();
+                populateCategoryDropdown();
+            }
+        }
+
+        // 5. UI RENDERING FUNCTIONS
+        function renderCategories() {
+            const container = document.getElementById('categories-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            DEFAULT_CATEGORIES.forEach(cat => {
+                const extraCount = customWords.filter(w => w.categoryId === cat.id).length;
+                const totalCount = cat.words.length + extraCount;
+
+                const btn = document.createElement('button');
+                btn.className = `w-full bg-gradient-to-r ${cat.color} p-4 rounded-3xl shadow-lg border-2 border-white/40 flex items-center justify-between text-left btn-press transition-transform`;
+                btn.onclick = () => startCountdown(cat.id);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-white/25 backdrop-blur-sm rounded-2xl flex items-center justify-center text-3xl shadow-inner">
+                            ${cat.icon}
+                        </div>
+                        <div>
+                            <div class="text-2xl font-black text-white drop-shadow">${cat.name}</div>
+                            <div class="text-sm font-bold text-white/90">
+                                ทั้งหมด ${totalCount} คำ ${extraCount > 0 ? `(เพิ่มเอง +${extraCount})` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-11 h-11 bg-white text-red-950 rounded-full flex items-center justify-center text-xl shadow-md">
+                        <i class="fas fa-play ml-0.5"></i>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function populateCategoryDropdown() {
+            const select = document.getElementById('add-category-select');
+            if (!select) return;
+            select.innerHTML = '';
+            DEFAULT_CATEGORIES.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat.id;
+                opt.textContent = `${cat.icon} หมวด${cat.name}`;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderCustomWordsList() {
+            const listEl = document.getElementById('custom-words-list');
+            const totalEl = document.getElementById('custom-word-total');
+            if (!listEl || !totalEl) return;
+
+            totalEl.textContent = `${customWords.length} คำ`;
+            listEl.innerHTML = '';
+
+            if (customWords.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-6 text-amber-200/60 font-semibold">
+                        ยังไม่มีคำศัพท์ที่เพิ่มเอง<br>พิมพ์คำด้านบนเพื่อเพิ่มได้เลย!
+                    </div>
+                `;
+                return;
+            }
+
+            customWords.forEach(item => {
+                const cat = DEFAULT_CATEGORIES.find(c => c.id === item.categoryId) || { name: 'อื่นๆ', icon: '✨' };
+                const row = document.createElement('div');
+                row.className = 'bg-red-900/80 border border-amber-400/20 px-4 py-3 rounded-2xl flex items-center justify-between';
+                row.innerHTML = `
+                    <div>
+                        <span class="text-xs font-bold bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-full mr-2">
+                            ${cat.icon} ${cat.name}
+                        </span>
+                        <span class="text-lg font-extrabold text-white">${escapeHtml(item.word)}</span>
+                    </div>
+                    <button onclick="deleteSingleWord('${item.id}')" class="w-10 h-10 rounded-xl bg-red-700/80 hover:bg-red-600 text-amber-200 flex items-center justify-center btn-press" aria-label="ลบคำนี้">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        // 6. NAVIGATION & SOUND CONTROLS
+        window.navigate = function(screenName) {
+            initAudio();
+            const screens = ['home', 'add-word', 'settings', 'summary'];
+            screens.forEach(s => {
+                const el = document.getElementById(`screen-${s}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            const target = document.getElementById(`screen-${screenName}`);
+            if (target) target.classList.remove('hidden');
+
+            // Top bar adjustments
+            const btnHome = document.getElementById('btn-home');
+            const headerTitle = document.getElementById('header-title');
+            if (screenName === 'home') {
+                btnHome.classList.add('hidden');
+                headerTitle.classList.remove('hidden');
+            } else {
+                btnHome.classList.remove('hidden');
+                headerTitle.classList.add('hidden');
+            }
+        };
+
+        window.toggleSound = function() {
+            soundEnabled = !soundEnabled;
+            if (soundEnabled) {
+                initAudio();
+                playTone('correct');
+            }
+            updateSoundUI();
+        };
+
+        function updateSoundUI() {
+            const icon = document.getElementById('sound-icon');
+            const settingsBtn = document.getElementById('settings-sound-btn');
+            if (soundEnabled) {
+                icon.className = 'fas fa-volume-up';
+                if (settingsBtn) {
+                    settingsBtn.textContent = 'เปิดอยู่';
+                    settingsBtn.className = 'px-5 py-3 rounded-xl font-extrabold text-lg bg-emerald-500 text-white shadow btn-press';
+                }
+            } else {
+                icon.className = 'fas fa-volume-mute text-red-400';
+                if (settingsBtn) {
+                    settingsBtn.textContent = 'ปิดเสียง';
+                    settingsBtn.className = 'px-5 py-3 rounded-xl font-extrabold text-lg bg-gray-600 text-gray-200 shadow btn-press';
+                }
+            }
+        }
+
+        // 7. GAMEPLAY LOGIC (Countdown -> 60s Round -> Summary)
+        window.startCountdown = function(categoryId) {
+            initAudio();
+            selectedCategory = DEFAULT_CATEGORIES.find(c => c.id === categoryId);
+            if (!selectedCategory) return;
+
+            // Combine default words + user's custom words for this category
+            const userCatWords = customWords
+                .filter(w => w.categoryId === categoryId)
+                .map(w => w.word);
+            
+            const combined = [...selectedCategory.words, ...userCatWords];
+            // Shuffle deck using Fisher-Yates
+            gameDeck = shuffleArray(combined);
+            currentWordIndex = 0;
+            correctWords = [];
+            skippedWords = [];
+
+            // Show Countdown Screen
+            document.getElementById('screen-countdown').classList.remove('hidden');
+            document.getElementById('countdown-category').textContent = `หมวด: ${selectedCategory.icon} ${selectedCategory.name}`;
+            
+            let count = 3;
+            const numEl = document.getElementById('countdown-number');
+            numEl.textContent = count;
+            playTone('tick');
+
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    numEl.textContent = count;
+                    numEl.classList.remove('animate-pop-in');
+                    void numEl.offsetWidth; // trigger reflow
+                    numEl.classList.add('animate-pop-in');
+                    playTone('tick');
+                } else {
+                    clearInterval(countdownInterval);
+                    document.getElementById('screen-countdown').classList.add('hidden');
+                    startGameRound();
+                }
+            }, 1000);
+        };
+
+        function startGameRound() {
+            isGameActive = true;
+            timeLeft = 60;
+            playTone('start');
+
+            document.getElementById('screen-game').classList.remove('hidden');
+            document.getElementById('game-cat-badge').textContent = `${selectedCategory.icon} หมวด${selectedCategory.name}`;
+            document.getElementById('game-score').textContent = '0';
+            updateTimerDisplay();
+            showNextWord();
+
+            clearInterval(gameTimerInterval);
+            gameTimerInterval = setInterval(() => {
+                if (!isGameActive) return;
+                timeLeft--;
+                updateTimerDisplay();
+
+                // Warning beep for last 5 seconds
+                if (timeLeft <= 5 && timeLeft > 0) {
+                    playTone('tick');
+                }
+
+                if (timeLeft <= 0) {
+                    endGameRound();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerEl = document.getElementById('game-timer');
+            const timerBox = document.getElementById('timer-box');
+            timerEl.textContent = timeLeft;
+
+            if (timeLeft <= 5) {
+                timerBox.className = 'flex items-center gap-2 bg-red-600 text-white px-5 py-1.5 rounded-full font-black text-2xl shadow-inner animate-pulse';
+            } else {
+                timerBox.className = 'flex items-center gap-2 bg-amber-400 text-red-950 px-5 py-1.5 rounded-full font-black text-2xl shadow-inner';
+            }
+        }
+
+        function showNextWord() {
+            if (currentWordIndex >= gameDeck.length) {
+                // Reshuffle if user goes through all words in 60s
+                gameDeck = shuffleArray(gameDeck);
+                currentWordIndex = 0;
+            }
+            const wordEl = document.getElementById('current-word');
+            wordEl.textContent = gameDeck[currentWordIndex];
+            
+            // Pop animation on word change
+            wordEl.style.transform = 'scale(0.85)';
+            setTimeout(() => {
+                wordEl.style.transform = 'scale(1)';
+            }, 60);
+        }
+
+        window.handleAnswer = function(isCorrect) {
+            if (!isGameActive) return;
+            const currentWord = gameDeck[currentWordIndex];
+            const displayArea = document.getElementById('word-display-area');
+
+            if (isCorrect) {
+                playTone('correct');
+                correctWords.push(currentWord);
+                document.getElementById('game-score').textContent = correctWords.length;
+                // Brief green flash feedback
+                displayArea.classList.add('from-emerald-200', 'to-emerald-300');
+                setTimeout(() => displayArea.classList.remove('from-emerald-200', 'to-emerald-300'), 180);
+            } else {
+                playTone('skip');
+                skippedWords.push(currentWord);
+                // Brief orange flash feedback
+                displayArea.classList.add('from-orange-200', 'to-orange-300');
+                setTimeout(() => displayArea.classList.remove('from-orange-200', 'to-orange-300'), 180);
+            }
+
+            currentWordIndex++;
+            showNextWord();
+        };
+
+        function endGameRound() {
+            isGameActive = false;
+            clearInterval(gameTimerInterval);
+            playTone('end');
+
+            document.getElementById('screen-game').classList.add('hidden');
+            renderSummaryScreen();
+            navigate('summary');
+        }
+
+        function renderSummaryScreen() {
+            document.getElementById('summary-score').textContent = `${correctWords.length} คำ`;
+            document.getElementById('count-correct').textContent = correctWords.length;
+            document.getElementById('count-skipped').textContent = skippedWords.length;
+
+            const correctContainer = document.getElementById('list-correct');
+            const skippedContainer = document.getElementById('list-skipped');
+
+            correctContainer.innerHTML = correctWords.length > 0
+                ? correctWords.map(w => `<span class="bg-emerald-600/90 text-white font-bold px-3.5 py-1.5 rounded-xl text-base shadow">${escapeHtml(w)}</span>`).join('')
+                : '<span class="text-white/50 text-sm">ไม่มีคำที่ทายถูกในรอบนี้</span>';
+
+            skippedContainer.innerHTML = skippedWords.length > 0
+                ? skippedWords.map(w => `<span class="bg-orange-600/90 text-white font-bold px-3.5 py-1.5 rounded-xl text-base shadow">${escapeHtml(w)}</span>`).join('')
+                : '<span class="text-white/50 text-sm">ไม่มีคำที่ข้ามเลย เก่งมาก!</span>';
+        }
+
+        window.replayCategory = function() {
+            if (selectedCategory) {
+                startCountdown(selectedCategory.id);
+            } else {
+                navigate('home');
+            }
+        };
+
+        window.confirmQuitGame = function() {
+            openModal({
+                icon: '🛑',
+                title: 'ออกจากรอบนี้?',
+                message: 'ต้องการหยุดเล่นรอบนี้และกลับหน้าหลักใช่หรือไม่?',
+                confirmText: 'ออกเลย',
+                onConfirm: () => {
+                    isGameActive = false;
+                    clearInterval(gameTimerInterval);
+                    clearInterval(countdownInterval);
+                    document.getElementById('screen-game').classList.add('hidden');
+                    navigate('home');
+                }
+            });
+        };
+
+        // 8. CUSTOM WORDS MANAGEMENT (Add / Delete / Clear All)
+        window.saveCustomWord = async function() {
+            const catId = document.getElementById('add-category-select').value;
+            const inputEl = document.getElementById('add-word-input');
+            const wordText = inputEl.value.trim();
+
+            if (!wordText) {
+                showToast('กรุณาพิมพ์คำศัพท์ก่อนบันทึก!');
+                inputEl.focus();
+                return;
+            }
+
+            // Check duplicate in default or custom words
+            const catObj = DEFAULT_CATEGORIES.find(c => c.id === catId);
+            const existsInDefault = catObj && catObj.words.includes(wordText);
+            const existsInCustom = customWords.some(w => w.categoryId === catId && w.word === wordText);
+
+            if (existsInDefault || existsInCustom) {
+                showToast('มีคำนี้อยู่ในหมวดนี้แล้ว!');
+                return;
+            }
+
+            const btn = document.getElementById('btn-save-word');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังบันทึก...';
+
+            try {
+                if (currentUser && db) {
+                    const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'custom_words');
+                    await addDoc(colRef, {
+                        categoryId: catId,
+                        word: wordText,
+                        createdAt: Date.now()
+                    });
+                } else {
+                    // Fallback in-memory if offline/no config
+                    customWords.unshift({ id: Date.now().toString(), categoryId: catId, word: wordText });
+                    renderCategories();
+                    renderCustomWordsList();
+                }
+                inputEl.value = '';
+                playTone('correct');
+                showToast(`เพิ่มคำว่า "${wordText}" เรียบร้อย!`);
+            } catch (err) {
+                console.error("Error adding custom word:", err);
+                showToast('เกิดข้อผิดพลาดในการบันทึก');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> บันทึกคำศัพท์';
+            }
+        };
+
+        window.deleteSingleWord = async function(docId) {
+            try {
+                if (currentUser && db) {
+                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'custom_words', docId);
+                    await deleteDoc(docRef);
+                } else {
+                    customWords = customWords.filter(w => w.id !== docId);
+                    renderCategories();
+                    renderCustomWordsList();
+                }
+                playTone('skip');
+                showToast('ลบคำศัพท์แล้ว');
+            } catch (err) {
+                console.error("Error deleting word:", err);
+                showToast('ไม่สามารถลบคำศัพท์ได้');
+            }
+        };
+
+        window.confirmClearCustomWords = function() {
+            if (customWords.length === 0) {
+                showToast('ยังไม่มีคำศัพท์ที่เพิ่มเองให้ล้าง');
+                return;
+            }
+
+            openModal({
+                icon: '🗑️',
+                title: 'ล้างคำที่เพิ่มเองทั้งหมด?',
+                message: `คุณกำลังจะลบคำศัพท์ที่เพิ่มเองทั้งหมด ${customWords.length} คำ ข้อมูลที่ลบแล้วจะไม่สามารถกู้คืนได้`,
+                confirmText: 'ลบทิ้งทั้งหมด',
+                onConfirm: async () => {
+                    try {
+                        if (currentUser && db) {
+                            const deletePromises = customWords.map(item => {
+                                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'custom_words', item.id);
+                                return deleteDoc(docRef);
+                            });
+                            await Promise.all(deletePromises);
+                        } else {
+                            customWords = [];
+                            renderCategories();
+                            renderCustomWordsList();
+                        }
+                        playTone('skip');
+                        showToast('ล้างคำที่เพิ่มเองเรียบร้อยแล้ว');
+                    } catch (err) {
+                        console.error("Error clearing custom words:", err);
+                        showToast('เกิดข้อผิดพลาดในการล้างข้อมูล');
+                    }
+                }
+            });
+        };
+
+        // 9. MODAL & TOAST HELPERS
+        let modalConfirmCallback = null;
+
+        function openModal({ icon, title, message, confirmText, onConfirm }) {
+            document.getElementById('modal-icon').textContent = icon || '⚠️';
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const confirmBtn = document.getElementById('modal-confirm');
+            confirmBtn.textContent = confirmText || 'ยืนยัน';
+            modalConfirmCallback = onConfirm;
+
+            confirmBtn.onclick = () => {
+                closeModal();
+                if (modalConfirmCallback) modalConfirmCallback();
+            };
+
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        window.closeModal = function() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        };
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        // Utility: Fisher-Yates Shuffle
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Utility: Escape HTML to prevent XSS on custom words
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                })[m];
+            });
+        }
+
+        // Start App on Load
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

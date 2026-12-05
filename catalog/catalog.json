@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-04T18:29:19.715Z",
+ "generated": "2026-12-05T12:13:26.989Z",
  "lib": {
   "version": "ab314e528f09",
   "url": "bundles/lib-ab314e528f09.zip",
@@ -503,6 +503,28 @@
    "added": "2026-12-04",
    "code": "https://github.com/jabmueai/jabmue-apps/blob/main/giftdraw/index.html",
    "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/giftdraw/prompt.txt"
+  },
+  {
+   "id": "words",
+   "name": "เกมใบ้คำ",
+   "emoji": "🎉",
+   "cat": "fun",
+   "ep": "ตอน 20",
+   "desc": "เกมใบ้คำเล่นกันทั้งบ้าน เลือกหมวด ยกมือถือแล้วทาย เพิ่มคำเองได้",
+   "art": "party_popper",
+   "bg": [
+    "#E0F2FE",
+    "#DBEAFE"
+   ],
+   "clip": "https://youtube.com/shorts/L03mX3_-yJk",
+   "version": "59b05b0dd484",
+   "url": "bundles/words-59b05b0dd484.zip",
+   "sha256": "59b05b0dd484c82d6327745d69378e4bb59348c38c29f8b1299dd2864f85d3d2",
+   "size": 13714,
+   "icon": "icons/words-0966793b.png",
+   "added": "2026-12-05",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/words/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/words/prompt.txt"
   }
  ]
 }

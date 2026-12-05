@@ -33,6 +33,7 @@
 | จับมือทำแอป ตอน 19: สุ่มคู่แลกของขวัญปีใหม่ 🎁 (Gemini Canvas · ชื่อในแอปเป็นตัวอย่าง) | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/giftdraw/) | [giftdraw/index.html](giftdraw/index.html) | [giftdraw/prompt.txt](giftdraw/prompt.txt) |
 | จับมือทำ ตอน 3: เกมทายศัพท์ภาษาอังกฤษให้ลูก 🎮 | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/word-game/) | [word-game/index.html](word-game/index.html) | [word-game/prompt.txt](word-game/prompt.txt) |
 | จับมือทำ ตอน 4: แอปจดค่าไฟบ้าน ⚡ | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/electric/) | [electric/index.html](electric/index.html) | [electric/prompt.txt](electric/prompt.txt) |
+| จับมือทำแอป ตอน 20: เกมใบ้คำ 🎉 (Gemini Canvas) | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/words/) | [words/index.html](words/index.html) | [words/prompt.txt](words/prompt.txt) |
 
 แอปที่กดเล่นจากลิงก์ในนี้ (index.html) เก็บข้อมูลไว้ในเครื่องของคนเล่นเท่านั้น (localStorage) ไม่ส่งไปที่ไหน (ยกเว้นแอปรถมาหรือยัง ที่ต้องส่งตำแหน่งรถผ่านเซิร์ฟเวอร์)
 
