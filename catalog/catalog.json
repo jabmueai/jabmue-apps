@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-05T12:13:26.989Z",
+ "generated": "2026-12-08T13:59:18.391Z",
  "lib": {
   "version": "ab314e528f09",
   "url": "bundles/lib-ab314e528f09.zip",
@@ -525,6 +525,28 @@
    "added": "2026-12-05",
    "code": "https://github.com/jabmueai/jabmue-apps/blob/main/words/index.html",
    "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/words/prompt.txt"
+  },
+  {
+   "id": "shift",
+   "name": "ตารางเวรทำงานแบบกะ",
+   "emoji": "⏰",
+   "cat": "home",
+   "ep": "ตอน 21",
+   "desc": "ตั้งรหัสเวร เลือกกะรายวัน ดูตารางทั้งเดือน",
+   "art": "alarm_clock",
+   "bg": [
+    "#FEF3C7",
+    "#FDE68A"
+   ],
+   "clip": "https://www.youtube.com/@jabmueai",
+   "version": "2434dd5e8b77",
+   "url": "bundles/shift-2434dd5e8b77.zip",
+   "sha256": "2434dd5e8b77de14ac5987b81d81025a7894791206b6f091a817ed23d9519e0a",
+   "size": 22500,
+   "icon": "icons/shift-65a25d88.png",
+   "added": "2026-12-08",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/shift/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/shift/prompt.txt"
   }
  ]
 }
