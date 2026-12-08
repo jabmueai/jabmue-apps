@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-08T14:00:46.082Z",
+ "generated": "2026-12-08T14:02:18.589Z",
  "lib": {
   "version": "afafbb1fc791",
   "url": "bundles/lib-afafbb1fc791.zip",
@@ -569,6 +569,28 @@
    "added": "2026-12-08",
    "code": "https://github.com/jabmueai/jabmue-apps/blob/main/expense/index.html",
    "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/expense/prompt.txt"
+  },
+  {
+   "id": "appointments",
+   "name": "ตารางจองคิวร้านค้า",
+   "emoji": "📅",
+   "cat": "home",
+   "ep": "ตอน 23",
+   "desc": "จองคิวลูกค้า ดูคิววันนี้และ 7 วันข้างหน้า เตือนเวลาชนกัน",
+   "art": "calendar",
+   "bg": [
+    "#E0F2FE",
+    "#BAE6FD"
+   ],
+   "clip": "https://www.youtube.com/@jabmueai",
+   "version": "1aecb68967f8",
+   "url": "bundles/appointments-1aecb68967f8.zip",
+   "sha256": "1aecb68967f8fbba8f10eb6fd72f7642e6f8754ac4195643a6eae0317e7415d5",
+   "size": 19965,
+   "icon": "icons/appointments-4d662ed2.png",
+   "added": "2026-12-08",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/appointments/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/appointments/prompt.txt"
   }
  ]
 }
