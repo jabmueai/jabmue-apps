@@ -34,6 +34,9 @@
 | จับมือทำ ตอน 3: เกมทายศัพท์ภาษาอังกฤษให้ลูก 🎮 | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/word-game/) | [word-game/index.html](word-game/index.html) | [word-game/prompt.txt](word-game/prompt.txt) |
 | จับมือทำ ตอน 4: แอปจดค่าไฟบ้าน ⚡ | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/electric/) | [electric/index.html](electric/index.html) | [electric/prompt.txt](electric/prompt.txt) |
 | จับมือทำแอป ตอน 20: เกมใบ้คำ 🎉 (Gemini Canvas) | [เล่นเลย](https://jabmueai.github.io/jabmue-apps/words/) | [words/index.html](words/index.html) | [words/prompt.txt](words/prompt.txt) |
+| จับมือทำแอป ตอน 21: ตารางเวรบอกเวลาเข้างาน 📅 (Gemini Canvas · ข้อมูลเวรเป็นตัวอย่าง · เปิดเล่นผ่านลิงก์แชร์ของ Gemini ต้องล็อกอิน Google ข้อมูลเก็บในบัญชีของคุณ) | [เล่นเลย (Gemini)](https://share.gemini.google/ChieTYgY6Sj0) | [shift/index.html](shift/index.html) | [shift/prompt.txt](shift/prompt.txt) |
+| จับมือทำแอป ตอน 22: จดรายจ่ายรายวัน 💸 (Gemini Canvas · ข้อมูลในแอปเป็นตัวอย่าง · เปิดเล่นผ่านลิงก์แชร์ของ Gemini ต้องล็อกอิน Google ข้อมูลเก็บในบัญชีของคุณ) | [เล่นเลย (Gemini)](https://share.gemini.google/9hukQ2W1O7Yn) | [expense/index.html](expense/index.html) | [expense/prompt.txt](expense/prompt.txt) |
+| จับมือทำแอป ตอน 23: ตารางจองคิวร้าน 📒 (Gemini Canvas · ชื่อลูกค้าในแอปเป็นตัวอย่าง · เปิดเล่นผ่านลิงก์แชร์ของ Gemini ต้องล็อกอิน Google ข้อมูลเก็บในบัญชีของคุณ) | [เล่นเลย (Gemini)](https://share.gemini.google/pbbYqe4VnZ5Z) | [appointments/index.html](appointments/index.html) | [appointments/prompt.txt](appointments/prompt.txt) |
 
 แอปที่กดเล่นจากลิงก์ในนี้ (index.html) เก็บข้อมูลไว้ในเครื่องของคนเล่นเท่านั้น (localStorage) ไม่ส่งไปที่ไหน (ยกเว้นแอปรถมาหรือยัง ที่ต้องส่งตำแหน่งรถผ่านเซิร์ฟเวอร์)
 

@@ -1,0 +1,1188 @@
+<!DOCTYPE html><html lang="th"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ตารางจองคิวร้านค้า</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ภาษาไทย Prompt ที่อ่านง่ายและทันสมัย -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- โหลดไอคอน Lucide -->
+    <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* ซ่อน Scrollbar แนวนอนสำหรับปุ่มเลือกบริการ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* แอนิเมชันหมุนสำหรับหน้าโหลด */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-custom {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.left-0{left:0px}.left-1\/2{left:50%}.right-0{right:0px}.top-0{top:0px}.top-5{top:1.25rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.-mt-4{margin-top:-1rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2\.5{margin-bottom:0.625rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2\.5{margin-top:0.625rem}.mt-3\.5{margin-top:0.875rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:0.5rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-3\.5{height:0.875rem}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-16{width:4rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-full{width:100%}.w-3\.5{width:0.875rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-all{-webkit-user-select:all;user-select:all}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-1{gap:0.25rem}.gap-3\.5{gap:0.875rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-b-3xl{border-bottom-right-radius:1.5rem;border-bottom-left-radius:1.5rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-t-indigo-600{--tw-border-opacity:1;border-top-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-950{--tw-bg-opacity:1;background-color:rgb(69 26 3 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/70{background-color:rgb(15 23 42 / 0.7)}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/70{background-color:rgb(236 253 245 / 0.7)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-violet-100\/80{background-color:rgb(237 233 254 / 0.8)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.to-violet-600{--tw-gradient-to:#7c3aed var(--tw-gradient-to-position)}.p-0{padding:0px}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-1{padding:0.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-28{padding-bottom:7rem}.pb-5{padding-bottom:1.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-none{line-height:1}.tracking-tight{letter-spacing:-0.025em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-violet-900{--tw-text-opacity:1;color:rgb(76 29 149 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-90{opacity:0.9}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_15px_rgba\(0\2c 0\2c 0\2c 0\.05\)\]{--tw-shadow:0 -4px 15px rgba(0,0,0,0.05);--tw-shadow-colored:0 -4px 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-500\/30{--tw-shadow-color:rgb(16 185 129 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-500\/30{--tw-shadow-color:rgb(99 102 241 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-indigo-200 *::selection{--tw-bg-opacity:1;background-color:rgb(199 210 254 / var(--tw-bg-opacity, 1))}.selection\:bg-indigo-200::selection{--tw-bg-opacity:1;background-color:rgb(199 210 254 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-900:hover{--tw-bg-opacity:1;background-color:rgb(120 53 15 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:from-emerald-600:hover{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-teal-600:hover{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:opacity-70:active{opacity:0.7}@media (min-width: 640px){.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}}</style></head>
+<body class="bg-slate-100 text-slate-800 antialiased selection:bg-indigo-200">
+
+    <!-- หน้าจอโหลดข้อมูล (แสดงเริ่มต้นจนกว่าจะเชื่อมต่อฐานข้อมูลเสร็จ) -->
+    
+
+    <!-- คอนเทนเนอร์หลัก จำลองหน้าจอมือถือแนวตั้งตรงกลางเมื่อเปิดบนจอใหญ่ -->
+    <div class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-xl flex flex-col relative pb-28">
+        
+        <!-- แถบแจ้งเตือนโหมดตัวอย่าง (แสดงเมื่ออยู่ในโหมดตัวอย่าง) -->
+        <div id="demo-banner" class="bg-amber-400 text-amber-950 px-4 py-3 shadow-md sticky top-0 z-30">
+            <div class="flex items-start gap-2.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-triangle" aria-hidden="true" class="lucide lucide-alert-triangle w-6 h-6 shrink-0 mt-0.5 text-amber-900"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                <div class="flex-1">
+                    <p class="font-bold text-base leading-snug">นี่คือข้อมูลตัวอย่าง ยังไม่ใช่ข้อมูลของคุณ</p>
+                    <p class="text-xs text-amber-900 mt-0.5">ลองกดเล่นดูก่อนได้ เมื่อพร้อมแล้วกดปุ่มด้านล่างเพื่อเริ่มใช้งานจริง</p>
+                    <button onclick="exitDemoMode()" class="mt-2.5 w-full bg-amber-950 hover:bg-amber-900 active:scale-[0.98] text-white font-bold py-2.5 px-4 rounded-xl text-base shadow transition flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rocket" aria-hidden="true" class="lucide lucide-rocket w-5 h-5"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"></path><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"></path></svg>
+                        เริ่มใช้งานของฉัน
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนหัวแอป (Header) -->
+        <header class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-5 pt-6 pb-5 rounded-b-3xl shadow-md">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-check" aria-hidden="true" class="lucide lucide-calendar-check w-7 h-7"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg>
+                        สมุดจองคิว
+                    </h1>
+                    <p id="header-date-display" class="text-indigo-100 text-sm mt-1 font-medium">วันจันทร์ที่ 7 ธ.ค. 2569</p>
+                </div>
+                <div id="connection-badge" class="bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>ส่วนตัว</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ปุ่มหลัก "+ จองคิวใหม่" ขนาดใหญ่ -->
+        <div class="px-4 -mt-4 z-10">
+            <button onclick="openBookingModal()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-[0.98] text-white font-bold text-xl py-4 px-6 rounded-2xl shadow-lg shadow-emerald-500/30 transition flex items-center justify-center gap-2.5 border-2 border-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus-circle" aria-hidden="true" class="lucide lucide-plus-circle w-7 h-7"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>
+                + จองคิวใหม่
+            </button>
+        </div>
+
+        <!-- พื้นที่แสดงเนื้อหาแต่ละหน้า -->
+        <main class="flex-1 px-4 pt-5">
+            
+            <!-- 1. หน้าหลัก: คิววันนี้ -->
+            <section id="view-today" class="space-y-4">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-2.5 h-6 bg-indigo-600 rounded-full"></span>
+                        คิววันนี้
+                    </h2>
+                    <span id="today-count-badge" class="bg-indigo-100 text-indigo-800 font-bold px-3 py-1 rounded-full text-sm">3 คิว</span>
+                </div>
+
+                <!-- รายการคิววันนี้ -->
+                <div id="today-list" class="space-y-3.5">
+                <div class="rounded-2xl border-2 bg-emerald-50/70 border-emerald-200 p-4 shadow-sm transition-all">
+                    <!-- ส่วนบนของ์การ์ด: กดเพื่อแก้ไขหรือลบ -->
+                    <div onclick="openEditBookingModal('demo-1')" class="flex items-start justify-between gap-3 cursor-pointer active:opacity-70">
+                        <div class="flex items-start gap-3.5">
+                            <!-- ป้ายเวลาขนาดใหญ่ -->
+                            <div class="bg-emerald-600 text-white px-3.5 py-2.5 rounded-2xl text-center shrink-0 shadow-sm">
+                                <span class="block text-xl font-bold leading-none tracking-tight">10:00</span>
+                                <span class="block text-[11px] opacity-90 mt-1">น.</span>
+                            </div>
+                            <!-- รายละเอียดลูกค้าและบริการ -->
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-xl font-bold text-slate-800 ">คุณสมชาย ใจดี</h3>
+                                    <span class="inline-flex items-center gap-1 text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle" aria-hidden="true" class="lucide lucide-check-circle w-3.5 h-3.5"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg> เสร็จแล้ว</span>
+                                </div>
+                                <p class="text-base font-semibold text-indigo-700 mt-0.5">ตัดผม</p>
+                                <p class="text-sm text-slate-500 mt-1 flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text w-3.5 h-3.5 shrink-0"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> รองทรงสูง ช่างเอก</p>
+                            </div>
+                        </div>
+                        <div class="text-slate-400 p-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil w-5 h-5"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มจัดการสถานะ: เสร็จแล้ว / ยกเลิก -->
+                    <div class="grid grid-cols-2 gap-2.5 mt-3.5 pt-3 border-t border-slate-200/70">
+                        <button type="button" onclick="updateBookingStatus('demo-1', 'pending')" class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 bg-emerald-600 text-white shadow-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-5 h-5"><path d="M20 6 9 17l-5-5"></path></svg>
+                            เสร็จแล้ว ✓
+                        </button>
+                        <button type="button" onclick="updateBookingStatus('demo-1', 'cancelled')" class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                            ยกเลิก
+                        </button>
+                    </div>
+                </div>
+            
+                <div class="rounded-2xl border-2 bg-white border-slate-200 p-4 shadow-sm transition-all">
+                    <!-- ส่วนบนของ์การ์ด: กดเพื่อแก้ไขหรือลบ -->
+                    <div onclick="openEditBookingModal('demo-2')" class="flex items-start justify-between gap-3 cursor-pointer active:opacity-70">
+                        <div class="flex items-start gap-3.5">
+                            <!-- ป้ายเวลาขนาดใหญ่ -->
+                            <div class="bg-indigo-600 text-white px-3.5 py-2.5 rounded-2xl text-center shrink-0 shadow-sm">
+                                <span class="block text-xl font-bold leading-none tracking-tight">13:30</span>
+                                <span class="block text-[11px] opacity-90 mt-1">น.</span>
+                            </div>
+                            <!-- รายละเอียดลูกค้าและบริการ -->
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-xl font-bold text-slate-800 ">คุณนุ่น วรนุช</h3>
+                                    
+                                </div>
+                                <p class="text-base font-semibold text-indigo-700 mt-0.5">สระผม-ไดร์</p>
+                                <p class="text-sm text-slate-500 mt-1 flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text w-3.5 h-3.5 shrink-0"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> ไดร์ตรง 089-123-4567</p>
+                            </div>
+                        </div>
+                        <div class="text-slate-400 p-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil w-5 h-5"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มจัดการสถานะ: เสร็จแล้ว / ยกเลิก -->
+                    <div class="grid grid-cols-2 gap-2.5 mt-3.5 pt-3 border-t border-slate-200/70">
+                        <button type="button" onclick="updateBookingStatus('demo-2', 'done')" class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-5 h-5"><path d="M20 6 9 17l-5-5"></path></svg>
+                            เสร็จแล้ว
+                        </button>
+                        <button type="button" onclick="updateBookingStatus('demo-2', 'cancelled')" class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                            ยกเลิก
+                        </button>
+                    </div>
+                </div>
+            
+                <div class="rounded-2xl border-2 bg-white border-slate-200 p-4 shadow-sm transition-all">
+                    <!-- ส่วนบนของ์การ์ด: กดเพื่อแก้ไขหรือลบ -->
+                    <div onclick="openEditBookingModal('demo-3')" class="flex items-start justify-between gap-3 cursor-pointer active:opacity-70">
+                        <div class="flex items-start gap-3.5">
+                            <!-- ป้ายเวลาขนาดใหญ่ -->
+                            <div class="bg-indigo-600 text-white px-3.5 py-2.5 rounded-2xl text-center shrink-0 shadow-sm">
+                                <span class="block text-xl font-bold leading-none tracking-tight">15:00</span>
+                                <span class="block text-[11px] opacity-90 mt-1">น.</span>
+                            </div>
+                            <!-- รายละเอียดลูกค้าและบริการ -->
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-xl font-bold text-slate-800 ">คุณป้าศรีนวล</h3>
+                                    
+                                </div>
+                                <p class="text-base font-semibold text-indigo-700 mt-0.5">นวดแผนไทย</p>
+                                <p class="text-sm text-slate-500 mt-1 flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text w-3.5 h-3.5 shrink-0"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> เน้นคอบ่าไหล่ 2 ชั่วโมง</p>
+                            </div>
+                        </div>
+                        <div class="text-slate-400 p-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil w-5 h-5"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มจัดการสถานะ: เสร็จแล้ว / ยกเลิก -->
+                    <div class="grid grid-cols-2 gap-2.5 mt-3.5 pt-3 border-t border-slate-200/70">
+                        <button type="button" onclick="updateBookingStatus('demo-3', 'done')" class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-5 h-5"><path d="M20 6 9 17l-5-5"></path></svg>
+                            เสร็จแล้ว
+                        </button>
+                        <button type="button" onclick="updateBookingStatus('demo-3', 'cancelled')" class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                            ยกเลิก
+                        </button>
+                    </div>
+                </div>
+            </div>
+            </section>
+
+            <!-- 2. หน้า: คิวที่จะถึง (7 วันข้างหน้า) -->
+            <section id="view-upcoming" class="hidden space-y-5">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-2.5 h-6 bg-violet-600 rounded-full"></span>
+                        คิวที่จะถึง (7 วันข้างหน้า)
+                    </h2>
+                </div>
+
+                <div id="upcoming-list" class="space-y-5">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between bg-violet-100/80 text-violet-900 px-4 py-2 rounded-xl font-bold text-base">
+                                <span>พรุ่งนี้ (วันอังคารที่ 8 ธ.ค. 2569)</span>
+                                <span class="text-xs bg-violet-600 text-white px-2.5 py-0.5 rounded-full">1 คิว</span>
+                            </div>
+                            <div class="space-y-3">
+                                
+                <div class="rounded-2xl border-2 bg-white border-slate-200 p-4 shadow-sm transition-all">
+                    <!-- ส่วนบนของ์การ์ด: กดเพื่อแก้ไขหรือลบ -->
+                    <div onclick="openEditBookingModal('demo-4')" class="flex items-start justify-between gap-3 cursor-pointer active:opacity-70">
+                        <div class="flex items-start gap-3.5">
+                            <!-- ป้ายเวลาขนาดใหญ่ -->
+                            <div class="bg-indigo-600 text-white px-3.5 py-2.5 rounded-2xl text-center shrink-0 shadow-sm">
+                                <span class="block text-xl font-bold leading-none tracking-tight">10:30</span>
+                                <span class="block text-[11px] opacity-90 mt-1">น.</span>
+                            </div>
+                            <!-- รายละเอียดลูกค้าและบริการ -->
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-xl font-bold text-slate-800 ">น้องต้นกล้า</h3>
+                                    
+                                </div>
+                                <p class="text-base font-semibold text-indigo-700 mt-0.5">ติวตัวต่อตัว</p>
+                                <p class="text-sm text-slate-500 mt-1 flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text w-3.5 h-3.5 shrink-0"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> วิชาคณิตศาสตร์ ม.3</p>
+                            </div>
+                        </div>
+                        <div class="text-slate-400 p-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil w-5 h-5"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มจัดการสถานะ: เสร็จแล้ว / ยกเลิก -->
+                    <div class="grid grid-cols-2 gap-2.5 mt-3.5 pt-3 border-t border-slate-200/70">
+                        <button type="button" onclick="updateBookingStatus('demo-4', 'done')" class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-5 h-5"><path d="M20 6 9 17l-5-5"></path></svg>
+                            เสร็จแล้ว
+                        </button>
+                        <button type="button" onclick="updateBookingStatus('demo-4', 'cancelled')" class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                            ยกเลิก
+                        </button>
+                    </div>
+                </div>
+            
+                            </div>
+                        </div>
+                    
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between bg-violet-100/80 text-violet-900 px-4 py-2 rounded-xl font-bold text-base">
+                                <span>วันพุธที่ 9 ธ.ค. 2569</span>
+                                <span class="text-xs bg-violet-600 text-white px-2.5 py-0.5 rounded-full">1 คิว</span>
+                            </div>
+                            <div class="space-y-3">
+                                
+                <div class="rounded-2xl border-2 bg-white border-slate-200 p-4 shadow-sm transition-all">
+                    <!-- ส่วนบนของ์การ์ด: กดเพื่อแก้ไขหรือลบ -->
+                    <div onclick="openEditBookingModal('demo-5')" class="flex items-start justify-between gap-3 cursor-pointer active:opacity-70">
+                        <div class="flex items-start gap-3.5">
+                            <!-- ป้ายเวลาขนาดใหญ่ -->
+                            <div class="bg-indigo-600 text-white px-3.5 py-2.5 rounded-2xl text-center shrink-0 shadow-sm">
+                                <span class="block text-xl font-bold leading-none tracking-tight">14:00</span>
+                                <span class="block text-[11px] opacity-90 mt-1">น.</span>
+                            </div>
+                            <!-- รายละเอียดลูกค้าและบริการ -->
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-xl font-bold text-slate-800 ">คุณแพรวา</h3>
+                                    
+                                </div>
+                                <p class="text-base font-semibold text-indigo-700 mt-0.5">นวดอโรมา</p>
+                                <p class="text-sm text-slate-500 mt-1 flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text w-3.5 h-3.5 shrink-0"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> กลิ่นลาเวนเดอร์</p>
+                            </div>
+                        </div>
+                        <div class="text-slate-400 p-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil w-5 h-5"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มจัดการสถานะ: เสร็จแล้ว / ยกเลิก -->
+                    <div class="grid grid-cols-2 gap-2.5 mt-3.5 pt-3 border-t border-slate-200/70">
+                        <button type="button" onclick="updateBookingStatus('demo-5', 'done')" class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-5 h-5"><path d="M20 6 9 17l-5-5"></path></svg>
+                            เสร็จแล้ว
+                        </button>
+                        <button type="button" onclick="updateBookingStatus('demo-5', 'cancelled')" class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                            ยกเลิก
+                        </button>
+                    </div>
+                </div>
+            
+                            </div>
+                        </div>
+                    </div>
+            </section>
+
+            <!-- 3. หน้า: ตั้งค่า -->
+            <section id="view-settings" class="hidden space-y-5">
+                <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <span class="w-2.5 h-6 bg-slate-600 rounded-full"></span>
+                    ตั้งค่าและจัดการข้อมูล
+                </h2>
+
+                <!-- การ์ดสถานะบัญชีส่วนตัว -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+                    <div class="flex items-center gap-3 text-indigo-700">
+                        <div class="p-2.5 bg-indigo-50 rounded-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check w-6 h-6"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-800">พื้นที่เก็บข้อมูลส่วนตัว</h3>
+                            <p class="text-xs text-slate-500">ข้อมูลถูกบันทึกอัตโนมัติ เฉพาะคุณเท่านั้นที่เห็น</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <p class="text-xs text-slate-500 mb-1">รหัสประจำตัวผู้ใช้งาน (User ID):</p>
+                        <p id="display-user-id" class="text-xs font-mono text-slate-700 break-all select-all">13485083252942583183</p>
+                    </div>
+                </div>
+
+                <!-- ปุ่มจัดการข้อมูล -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="font-bold text-lg text-slate-800">เครื่องมือจัดการ</h3>
+                    
+                    <button onclick="enterDemoMode()" class="w-full bg-amber-100 hover:bg-amber-200 active:scale-[0.98] text-amber-900 font-bold py-3.5 px-4 rounded-xl text-base transition flex items-center justify-center gap-2.5 border border-amber-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="eye" aria-hidden="true" class="lucide lucide-eye w-5 h-5"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        ดูข้อมูลตัวอย่างอีกครั้ง
+                    </button>
+
+                    <hr class="border-slate-100">
+
+                    <button onclick="confirmClearAllData()" class="w-full bg-rose-50 hover:bg-rose-100 active:scale-[0.98] text-rose-600 font-bold py-3.5 px-4 rounded-xl text-base transition flex items-center justify-center gap-2.5 border border-rose-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2 w-5 h-5"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        ล้างข้อมูลทั้งหมด
+                    </button>
+                    <p class="text-xs text-slate-400 text-center">การล้างข้อมูลจะลบคิวทั้งหมดของคุณอย่างถาวร</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- แถบเมนูนำทางด้านล่าง (Bottom Navigation) -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-slate-200 px-2 py-2 flex justify-around items-center z-20 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
+            <button onclick="switchTab('today')" id="nav-today" class="flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl text-indigo-600 bg-indigo-50 font-bold transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-clock" aria-hidden="true" class="lucide lucide-calendar-clock w-6 h-6 mb-1"><path d="M16 2v3"></path><path d="M17 15.5v1.7l1 .625"></path><path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935"></path><path d="M3 9h9.873"></path><path d="M8 2v3"></path><circle cx="17" cy="17" r="5"></circle></svg>
+                <span class="text-sm">คิววันนี้</span>
+            </button>
+            <button onclick="switchTab('upcoming')" id="nav-upcoming" class="flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 hover:bg-slate-50 font-medium transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-days" aria-hidden="true" class="lucide lucide-calendar-days w-6 h-6 mb-1"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg>
+                <span class="text-sm">คิวที่จะถึง</span>
+            </button>
+            <button onclick="switchTab('settings')" id="nav-settings" class="flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 hover:bg-slate-50 font-medium transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="settings" aria-hidden="true" class="lucide lucide-settings w-6 h-6 mb-1"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span class="text-sm">ตั้งค่า</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- หน้าต่าง Modal: เพิ่ม / แก้ไข การจองคิว -->
+    <!-- ========================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-40 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 max-h-[92vh] overflow-y-auto shadow-2xl animate-slide-up">
+            <div class="flex justify-between items-center mb-5">
+                <h3 id="modal-title" class="text-2xl font-bold text-slate-800">จองคิวใหม่</h3>
+                <button onclick="closeBookingModal()" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-6 h-6"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+            </div>
+
+            <form id="booking-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <input type="hidden" id="booking-id" style="">
+
+                <!-- 1. ชื่อลูกค้าที่จอง -->
+                <div>
+                    <label class="block text-base font-bold text-slate-700 mb-1.5">ชื่อลูกค้าที่จอง <span class="text-rose-500">*</span></label>
+                    <input type="text" id="input-name" required="" placeholder="เช่น คุณสมชาย, น้องมายด์" class="w-full text-lg px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none bg-slate-50 focus:bg-white transition" style="">
+                </div>
+
+                <!-- 2. บริการ (เลือกจากปุ่ม หรือ พิมพ์เอง) -->
+                <div>
+                    <label class="block text-base font-bold text-slate-700 mb-1.5">บริการ <span class="text-rose-500">*</span></label>
+                    <!-- ปุ่มเลือกบริการด่วน -->
+                    <div class="flex flex-wrap gap-2 mb-2.5" id="service-presets">
+                        <button type="button" onclick="selectServicePreset('ตัดผม')" class="preset-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 active:scale-95 transition">✂️ ตัดผม</button>
+                        <button type="button" onclick="selectServicePreset('สระผม-ไดร์')" class="preset-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 active:scale-95 transition">💧 สระผม-ไดร์</button>
+                        <button type="button" onclick="selectServicePreset('ทำสี/ดัด')" class="preset-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 active:scale-95 transition">🎨 ทำสี/ดัด</button>
+                        <button type="button" onclick="selectServicePreset('นวดแผนไทย')" class="preset-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 active:scale-95 transition">💆 นวดแผนไทย</button>
+                        <button type="button" onclick="selectServicePreset('นวดอโรมา')" class="preset-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 active:scale-95 transition">🌿 นวดอโรมา</button>
+                        <button type="button" onclick="selectServicePreset('ติวตัวต่อตัว')" class="preset-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 active:scale-95 transition">📚 ติวตัวต่อตัว</button>
+                    </div>
+                    <input type="text" id="input-service" required="" placeholder="เลือกปุ่มด้านบน หรือพิมพ์บริการเอง..." class="w-full text-lg px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none bg-slate-50 focus:bg-white transition" style="">
+                </div>
+
+                <!-- 3. วันที่ และ เวลา (ค่าเริ่มต้นเวลาไทย) -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-base font-bold text-slate-700 mb-1.5">วันที่ <span class="text-rose-500">*</span></label>
+                        <input type="date" id="input-date" required="" class="w-full text-base font-medium px-3 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none bg-slate-50 focus:bg-white" style="">
+                    </div>
+                    <div>
+                        <label class="block text-base font-bold text-slate-700 mb-1.5">เวลา <span class="text-rose-500">*</span></label>
+                        <input type="time" id="input-time" required="" class="w-full text-base font-medium px-3 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none bg-slate-50 focus:bg-white" style="">
+                    </div>
+                </div>
+
+                <!-- 4. โน้ตสั้นๆ (ไม่บังคับ) -->
+                <div>
+                    <label class="block text-base font-bold text-slate-700 mb-1.5">โน้ตสั้นๆ <span class="text-slate-400 font-normal text-sm">(ไม่บังคับ)</span></label>
+                    <input type="text" id="input-note" placeholder="เช่น เบอร์โทร, ช่างประจำ, เน้นบ่าไหล่" class="w-full text-base px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none bg-slate-50 focus:bg-white transition" style="">
+                </div>
+
+                <!-- ปุ่มบันทึก และ ปุ่มลบ (ปุ่มลบแสดงเฉพาะตอนแก้ไข) -->
+                <div class="pt-3 space-y-3">
+                    <button type="submit" id="btn-save-booking" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-xl py-4 rounded-2xl shadow-lg shadow-indigo-500/30 transition flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-6 h-6"><path d="M20 6 9 17l-5-5"></path></svg>
+                        บันทึกการจองคิว
+                    </button>
+
+                    <button type="button" id="btn-delete-booking" onclick="confirmDeleteCurrentBooking()" class="hidden w-full bg-rose-50 hover:bg-rose-100 active:scale-[0.98] text-rose-600 font-bold text-lg py-3.5 rounded-2xl border border-rose-200 transition flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2 w-5 h-5"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        ลบคิวนี้
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- หน้าต่าง Modal: แจ้งเตือน / ยืนยัน (แทน alert/confirm) -->
+    <!-- ========================================== -->
+    <div id="custom-dialog" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center space-y-4">
+            <div id="dialog-icon-container" class="w-16 h-16 rounded-full mx-auto flex items-center justify-center bg-amber-100 text-amber-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-circle" aria-hidden="true" id="dialog-icon" class="lucide lucide-alert-circle w-9 h-9"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+            </div>
+            <h3 id="dialog-title" class="text-xl font-bold text-slate-800">หัวข้อแจ้งเตือน</h3>
+            <p id="dialog-message" class="text-base text-slate-600 leading-relaxed">รายละเอียดข้อความ</p>
+            <div id="dialog-buttons" class="flex gap-3 pt-2">
+                <!-- ปุ่มจะถูกสร้างตามประเภทของ Dialog -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast แจ้งเตือนสั้นๆ ด้านบน -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-800 text-white px-5 py-3 rounded-full shadow-xl font-medium text-sm flex items-center gap-2 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-5 h-5 text-emerald-400"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+        <span id="toast-message">บันทึกสำเร็จ</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- สคริปต์จัดการระบบและฐานข้อมูล Firebase -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ตัวแปรระบบ Firebase
+        let app, db, auth;
+        let currentUser = null;
+        let unsubscribeBookings = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'queue-booking-app';
+
+        // สถานะข้อมูลในแอป
+        let bookings = []; // ข้อมูลคิวจริงจากฐานข้อมูล
+        let isDemoMode = false; // สถานะโหมดข้อมูลตัวอย่าง
+        let hasUserInteractedWithDemo = false; // เช็คว่าผู้ใช้กดออกจากโหมดตัวอย่างในเซสชันนี้หรือยัง
+        let currentTab = 'today';
+        let pendingSaveData = null; // เก็บข้อมูลชั่วคราวกรณีเวลาชนแล้วรอผู้ใช้ยืนยัน
+
+        // ==========================================
+        // 1. ฟังก์ชันจัดการวันและเวลาประเทศไทย (Asia/Bangkok)
+        // ==========================================
+        function getThaiNow() {
+            // แปลงเวลาปัจจุบันเป็นเวลาประเทศไทย (UTC+7)
+            const now = new Date();
+            const thaiTimeStr = now.toLocaleString("en-US", { timeZone: "Asia/Bangkok" });
+            return new Date(thaiTimeStr);
+        }
+
+        function formatDateYYYYMMDD(dateObj) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function formatTimeHHMM(dateObj) {
+            const hours = String(dateObj.getHours()).padStart(2, '0');
+            const minutes = String(dateObj.getMinutes()).padStart(2, '0');
+            return `${hours}:${minutes}`;
+        }
+
+        function getThaiFullDateText(dateStr) {
+            // แปลง YYYY-MM-DD เป็นข้อความภาษาไทย เช่น "วันจันทร์ที่ 7 ธ.ค. 2569"
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const days = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+            const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+            const thaiYear = y + 543;
+            return `วัน${days[dateObj.getDay()]}ที่ ${d} ${months[m - 1]} ${thaiYear}`;
+        }
+
+        function updateHeaderDate() {
+            const thaiNow = getThaiNow();
+            const todayStr = formatDateYYYYMMDD(thaiNow);
+            document.getElementById('header-date-display').textContent = getThaiFullDateText(todayStr);
+        }
+
+        // ==========================================
+        // 2. ข้อมูลตัวอย่าง (ไม่บันทึกลงฐานข้อมูล)
+        // ==========================================
+        function generateDemoData() {
+            const thaiNow = getThaiNow();
+            const todayStr = formatDateYYYYMMDD(thaiNow);
+            
+            const tomorrow = new Date(thaiNow);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = formatDateYYYYMMDD(tomorrow);
+
+            const dayAfter = new Date(thaiNow);
+            dayAfter.setDate(dayAfter.getDate() + 2);
+            const dayAfterStr = formatDateYYYYMMDD(dayAfter);
+
+            return [
+                {
+                    id: 'demo-1',
+                    name: 'คุณสมชาย ใจดี',
+                    service: 'ตัดผม',
+                    date: todayStr,
+                    time: '10:00',
+                    note: 'รองทรงสูง ช่างเอก',
+                    status: 'done'
+                },
+                {
+                    id: 'demo-2',
+                    name: 'คุณนุ่น วรนุช',
+                    service: 'สระผม-ไดร์',
+                    date: todayStr,
+                    time: '13:30',
+                    note: 'ไดร์ตรง 089-123-4567',
+                    status: 'pending'
+                },
+                {
+                    id: 'demo-3',
+                    name: 'คุณป้าศรีนวล',
+                    service: 'นวดแผนไทย',
+                    date: todayStr,
+                    time: '15:00',
+                    note: 'เน้นคอบ่าไหล่ 2 ชั่วโมง',
+                    status: 'pending'
+                },
+                {
+                    id: 'demo-4',
+                    name: 'น้องต้นกล้า',
+                    service: 'ติวตัวต่อตัว',
+                    date: tomorrowStr,
+                    time: '10:30',
+                    note: 'วิชาคณิตศาสตร์ ม.3',
+                    status: 'pending'
+                },
+                {
+                    id: 'demo-5',
+                    name: 'คุณแพรวา',
+                    service: 'นวดอโรมา',
+                    date: dayAfterStr,
+                    time: '14:00',
+                    note: 'กลิ่นลาเวนเดอร์',
+                    status: 'pending'
+                }
+            ];
+        }
+
+        // ==========================================
+        // 3. การเชื่อมต่อ Firebase และ Auth (ตามกฎ 3 ข้อ)
+        // ==========================================
+        async function initApp() {
+            updateHeaderDate();
+            lucide.createIcons();
+
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // กฎข้อ 3: ทำการยืนยันตัวตนก่อนเริ่มดึงข้อมูลเสมอ
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                if (currentUser) {
+                    document.getElementById('display-user-id').textContent = currentUser.uid;
+                    subscribeToUserBookings();
+                } else {
+                    throw new Error("ไม่สามารถระบุตัวตนผู้ใช้งานได้");
+                }
+            } catch (error) {
+                console.error("Firebase Init Error:", error);
+                // กรณีเกิดข้อผิดพลาดในการเชื่อมต่อ ให้ปิดหน้าโหลดและเข้าโหมดตัวอย่างชั่วคราว
+                hideLoadingScreen();
+                isDemoMode = true;
+                bookings = generateDemoData();
+                renderAll();
+                showToast("โหมดออฟไลน์ชั่วคราว");
+            }
+        }
+
+        function subscribeToUserBookings() {
+            if (!currentUser) return;
+
+            // กฎข้อ 1: ใช้ Path ส่วนตัวของผู้ใช้เท่านั้น
+            const userBookingsCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'bookings');
+
+            let isFirstSnapshot = true;
+
+            // กฎข้อ 2: ไม่ใช้ orderBy/where ซับซ้อน ดึงทั้งหมดแล้วมาเรียงลำดับใน JS
+            unsubscribeBookings = onSnapshot(userBookingsCol, (snapshot) => {
+                const loadedData = [];
+                snapshot.forEach((docSnap) => {
+                    loadedData.push({ id: docSnap.id, ...docSnap.data() });
+                });
+
+                // ตรวจสอบว่าเปิดครั้งแรกและยังไม่มีข้อมูลในฐานข้อมูลเลยใช่หรือไม่
+                if (isFirstSnapshot) {
+                    isFirstSnapshot = false;
+                    if (loadedData.length === 0 && !hasUserInteractedWithDemo) {
+                        // เปิดครั้งแรกและฐานข้อมูลว่าง -> แสดงข้อมูลตัวอย่าง (ไม่บันทึกลง DB)
+                        isDemoMode = true;
+                        bookings = generateDemoData();
+                    } else {
+                        isDemoMode = false;
+                        bookings = loadedData;
+                    }
+                    hideLoadingScreen();
+                } else {
+                    if (!isDemoMode) {
+                        bookings = loadedData;
+                    }
+                }
+
+                renderAll();
+            }, (error) => {
+                console.error("Firestore Snapshot Error:", error);
+                hideLoadingScreen();
+                showDialog({
+                    title: "เกิดข้อผิดพลาดในการโหลดข้อมูล",
+                    message: "ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาลองรีเฟรชหน้าจออีกครั้ง",
+                    type: "danger"
+                });
+            });
+        }
+
+        function hideLoadingScreen() {
+            const loader = document.getElementById('loading-screen');
+            if (loader) {
+                loader.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-300');
+                setTimeout(() => loader.remove(), 300);
+            }
+        }
+
+        // ==========================================
+        // 4. การจัดการโหมดตัวอย่าง (Demo Mode)
+        // ==========================================
+        window.exitDemoMode = function() {
+            isDemoMode = false;
+            hasUserInteractedWithDemo = true;
+            bookings = []; // ล้างตัวอย่าง เริ่มจากว่างเปล่า
+            renderAll();
+            showToast("พร้อมใช้งานจริงแล้ว! กด '+ จองคิวใหม่' ได้เลย");
+        };
+
+        window.enterDemoMode = function() {
+            isDemoMode = true;
+            bookings = generateDemoData();
+            switchTab('today');
+            renderAll();
+            showToast("กำลังแสดงข้อมูลตัวอย่าง");
+        };
+
+        // ==========================================
+        // 5. การแสดงผลหน้าจอ (Rendering)
+        // ==========================================
+        function renderAll() {
+            // แสดง/ซ่อน แถบสีเหลืองโหมดตัวอย่าง
+            const demoBanner = document.getElementById('demo-banner');
+            if (isDemoMode) {
+                demoBanner.classList.remove('hidden');
+            } else {
+                demoBanner.classList.add('hidden');
+            }
+
+            renderTodayView();
+            renderUpcomingView();
+            lucide.createIcons();
+        }
+
+        // แสดงผลหน้า "คิววันนี้"
+        function renderTodayView() {
+            const todayStr = formatDateYYYYMMDD(getThaiNow());
+            const container = document.getElementById('today-list');
+            const badge = document.getElementById('today-count-badge');
+
+            // กรองเฉพาะคิววันนี้ และเรียงตามเวลาจากเช้าไปเย็น
+            const todayBookings = bookings
+                .filter(b => b.date === todayStr)
+                .sort((a, b) => a.time.localeCompare(b.time));
+
+            badge.textContent = `${todayBookings.length} คิว`;
+
+            if (todayBookings.length === 0) {
+                // แสดงคำแนะนำวิธีเพิ่มรายการแรกเมื่อว่างเปล่า
+                container.innerHTML = `
+                    <div class="bg-white border-2 border-dashed border-slate-300 rounded-3xl p-8 text-center space-y-3 my-4">
+                        <div class="w-16 h-16 bg-indigo-50 text-indigo-500 rounded-full flex items-center justify-center mx-auto">
+                            <i data-lucide="calendar-plus" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-700">ยังไม่มีคิวจองสำหรับวันนี้</h3>
+                        <p class="text-base text-slate-500 leading-relaxed">
+                            เริ่มต้นใช้งานง่ายๆ เพียงกดปุ่มสีเขียวด้านบน<br>
+                            <span class="font-bold text-emerald-600">"+ จองคิวใหม่"</span> เพื่อเพิ่มรายการแรกของคุณ
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = todayBookings.map(item => createBookingCardHTML(item)).join('');
+        }
+
+        // แสดงผลหน้า "คิวที่จะถึง" (7 วันข้างหน้า จัดกลุ่มตามวัน)
+        function renderUpcomingView() {
+            const container = document.getElementById('upcoming-list');
+            const thaiNow = getThaiNow();
+            
+            // สร้างรายการวันที่ 7 วันข้างหน้า (ไม่รวมวันนี้ เริ่มจากพรุ่งนี้ +1 ถึง +7)
+            const next7Days = [];
+            for (let i = 1; i <= 7; i++) {
+                const d = new Date(thaiNow);
+                d.setDate(d.getDate() + i);
+                next7Days.push({
+                    dateStr: formatDateYYYYMMDD(d),
+                    label: i === 1 ? `พรุ่งนี้ (${getThaiFullDateText(formatDateYYYYMMDD(d))})` : getThaiFullDateText(formatDateYYYYMMDD(d))
+                });
+            }
+
+            const validDateSet = new Set(next7Days.map(d => d.dateStr));
+            const upcomingBookings = bookings.filter(b => validDateSet.has(b.date) && b.status !== 'cancelled');
+
+            if (upcomingBookings.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white border-2 border-dashed border-slate-300 rounded-3xl p-8 text-center space-y-3">
+                        <div class="w-16 h-16 bg-violet-50 text-violet-500 rounded-full flex items-center justify-center mx-auto">
+                            <i data-lucide="calendar-range" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-700">ไม่มีคิวล่วงหน้าใน 7 วันนี้</h3>
+                        <p class="text-base text-slate-500">หากลูกค้าจองคิวล่วงหน้า รายการจะมาแสดงจัดกลุ่มตามวันที่นี่</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            next7Days.forEach(dayObj => {
+                const dayItems = upcomingBookings
+                    .filter(b => b.date === dayObj.dateStr)
+                    .sort((a, b) => a.time.localeCompare(b.time));
+
+                if (dayItems.length > 0) {
+                    html += `
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between bg-violet-100/80 text-violet-900 px-4 py-2 rounded-xl font-bold text-base">
+                                <span>${dayObj.label}</span>
+                                <span class="text-xs bg-violet-600 text-white px-2.5 py-0.5 rounded-full">${dayItems.length} คิว</span>
+                            </div>
+                            <div class="space-y-3">
+                                ${dayItems.map(item => createBookingCardHTML(item)).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+        }
+
+        // สร้างการ์ดแสดงข้อมูลคิวแต่ละรายการ
+        function createBookingCardHTML(item) {
+            const isDone = item.status === 'done';
+            const isCancelled = item.status === 'cancelled';
+
+            let cardStyle = 'bg-white border-slate-200';
+            let timeBadgeStyle = 'bg-indigo-600 text-white';
+            let statusBadge = '';
+
+            if (isDone) {
+                cardStyle = 'bg-emerald-50/70 border-emerald-200';
+                timeBadgeStyle = 'bg-emerald-600 text-white';
+                statusBadge = `<span class="inline-flex items-center gap-1 text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i> เสร็จแล้ว</span>`;
+            } else if (isCancelled) {
+                cardStyle = 'bg-slate-100 border-slate-200 opacity-75';
+                timeBadgeStyle = 'bg-slate-400 text-white';
+                statusBadge = `<span class="inline-flex items-center gap-1 text-xs font-bold bg-rose-100 text-rose-700 px-2.5 py-1 rounded-full"><i data-lucide="x-circle" class="w-3.5 h-3.5"></i> ยกเลิก</span>`;
+            }
+
+            return `
+                <div class="rounded-2xl border-2 ${cardStyle} p-4 shadow-sm transition-all">
+                    <!-- ส่วนบนของ์การ์ด: กดเพื่อแก้ไขหรือลบ -->
+                    <div onclick="openEditBookingModal('${item.id}')" class="flex items-start justify-between gap-3 cursor-pointer active:opacity-70">
+                        <div class="flex items-start gap-3.5">
+                            <!-- ป้ายเวลาขนาดใหญ่ -->
+                            <div class="${timeBadgeStyle} px-3.5 py-2.5 rounded-2xl text-center shrink-0 shadow-sm">
+                                <span class="block text-xl font-bold leading-none tracking-tight">${item.time}</span>
+                                <span class="block text-[11px] opacity-90 mt-1">น.</span>
+                            </div>
+                            <!-- รายละเอียดลูกค้าและบริการ -->
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-xl font-bold text-slate-800 ${isCancelled ? 'line-through text-slate-500' : ''}">${escapeHTML(item.name)}</h3>
+                                    ${statusBadge}
+                                </div>
+                                <p class="text-base font-semibold text-indigo-700 mt-0.5">${escapeHTML(item.service)}</p>
+                                ${item.note ? `<p class="text-sm text-slate-500 mt-1 flex items-center gap-1"><i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i> ${escapeHTML(item.note)}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="text-slate-400 p-1">
+                            <i data-lucide="pencil" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มจัดการสถานะ: เสร็จแล้ว / ยกเลิก -->
+                    <div class="grid grid-cols-2 gap-2.5 mt-3.5 pt-3 border-t border-slate-200/70">
+                        <button type="button" onclick="updateBookingStatus('${item.id}', '${isDone ? 'pending' : 'done'}')" 
+                            class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 ${isDone ? 'bg-emerald-600 text-white shadow-sm' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'}">
+                            <i data-lucide="check" class="w-5 h-5"></i>
+                            ${isDone ? 'เสร็จแล้ว ✓' : 'เสร็จแล้ว'}
+                        </button>
+                        <button type="button" onclick="updateBookingStatus('${item.id}', '${isCancelled ? 'pending' : 'cancelled'}')" 
+                            class="py-2.5 px-3 rounded-xl font-bold text-base flex items-center justify-center gap-1.5 transition active:scale-95 ${isCancelled ? 'bg-rose-600 text-white shadow-sm' : 'bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200'}">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                            ${isCancelled ? 'ยกเลิกแล้ว' : 'ยกเลิก'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 6. การเพิ่ม / แก้ไข / ตรวจสอบเวลาชน / ลบข้อมูล
+        // ==========================================
+        window.openBookingModal = function() {
+            const thaiNow = getThaiNow();
+            document.getElementById('modal-title').textContent = 'จองคิวใหม่';
+            document.getElementById('booking-id').value = '';
+            document.getElementById('input-name').value = '';
+            document.getElementById('input-service').value = '';
+            // ตั้งค่าเริ่มต้นเป็นวันที่และเวลาไทยปัจจุบัน
+            document.getElementById('input-date').value = formatDateYYYYMMDD(thaiNow);
+            document.getElementById('input-time').value = formatTimeHHMM(thaiNow);
+            document.getElementById('input-note').value = '';
+            
+            document.getElementById('btn-delete-booking').classList.add('hidden');
+            document.getElementById('booking-modal').classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        window.openEditBookingModal = function(id) {
+            const item = bookings.find(b => b.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-title').textContent = 'แก้ไขข้อมูลคิว';
+            document.getElementById('booking-id').value = item.id;
+            document.getElementById('input-name').value = item.name;
+            document.getElementById('input-service').value = item.service;
+            document.getElementById('input-date').value = item.date;
+            document.getElementById('input-time').value = item.time;
+            document.getElementById('input-note').value = item.note || '';
+
+            document.getElementById('btn-delete-booking').classList.remove('hidden');
+            document.getElementById('booking-modal').classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        window.closeBookingModal = function() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        };
+
+        window.selectServicePreset = function(serviceName) {
+            document.getElementById('input-service').value = serviceName;
+        };
+
+        window.handleFormSubmit = async function(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('booking-id').value;
+            const name = document.getElementById('input-name').value.trim();
+            const service = document.getElementById('input-service').value.trim();
+            const date = document.getElementById('input-date').value;
+            const time = document.getElementById('input-time').value;
+            const note = document.getElementById('input-note').value.trim();
+
+            if (!name || !service || !date || !time) return;
+
+            // ตรวจสอบว่าเวลาชนกับคิวอื่นในวันเดียวกันหรือไม่ (ไม่นับคิวที่ยกเลิก และไม่นับตัวเองตอนแก้ไข)
+            const conflictingBooking = bookings.find(b => 
+                b.date === date && 
+                b.time === time && 
+                b.status !== 'cancelled' && 
+                b.id !== id
+            );
+
+            const bookingPayload = {
+                id: id || crypto.randomUUID(),
+                name,
+                service,
+                date,
+                time,
+                note,
+                status: id ? (bookings.find(b => b.id === id)?.status || 'pending') : 'pending',
+                updatedAt: new Date().toISOString()
+            };
+
+            if (conflictingBooking) {
+                // แจ้งเตือนเวลาชนก่อนบันทึก
+                pendingSaveData = bookingPayload;
+                showDialog({
+                    title: "⚠️ เวลาจองชนกับคิวอื่น!",
+                    message: `วันที่ ${getThaiFullDateText(date)} เวลา ${time} น. มีคิวของ "${conflictingBooking.name}" (${conflictingBooking.service}) จองไว้แล้ว ต้องการบันทึกซ้อนเวลาเดิมหรือไม่?`,
+                    type: "warning",
+                    confirmText: "ยืนยันบันทึกซ้อน",
+                    cancelText: "กลับไปแก้เวลา",
+                    onConfirm: async () => {
+                        if (pendingSaveData) {
+                            await executeSaveBooking(pendingSaveData);
+                            pendingSaveData = null;
+                        }
+                    }
+                });
+                return;
+            }
+
+            await executeSaveBooking(bookingPayload);
+        };
+
+        async function executeSaveBooking(payload) {
+            closeBookingModal();
+
+            if (isDemoMode) {
+                // หากอยู่ในโหมดตัวอย่าง ให้แก้ไขเฉพาะในหน่วยความจำชั่วคราว
+                const idx = bookings.findIndex(b => b.id === payload.id);
+                if (idx > -1) {
+                    bookings[idx] = payload;
+                } else {
+                    bookings.push(payload);
+                }
+                renderAll();
+                showToast("บันทึกในโหมดตัวอย่างแล้ว");
+                return;
+            }
+
+            if (!currentUser) return;
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'bookings', payload.id);
+                await setDoc(docRef, payload);
+                showToast("บันทึกการจองเรียบร้อย");
+            } catch (error) {
+                console.error("Save Error:", error);
+                showDialog({
+                    title: "บันทึกไม่สำเร็จ",
+                    message: "เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง",
+                    type: "danger"
+                });
+            }
+        }
+
+        // อัปเดตสถานะ เสร็จแล้ว / ยกเลิก
+        window.updateBookingStatus = async function(id, newStatus) {
+            const target = bookings.find(b => b.id === id);
+            if (!target) return;
+
+            if (isDemoMode) {
+                target.status = newStatus;
+                renderAll();
+                return;
+            }
+
+            if (!currentUser) return;
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'bookings', id);
+                await setDoc(docRef, { ...target, status: newStatus }, { merge: true });
+                
+                if (newStatus === 'done') showToast("ทำเครื่องหมายเสร็จแล้ว ✓");
+                else if (newStatus === 'cancelled') showToast("ยกเลิกคิวแล้ว");
+            } catch (error) {
+                console.error("Status Update Error:", error);
+                showToast("อัปเดตสถานะไม่สำเร็จ");
+            }
+        };
+
+        // ถามยืนยันก่อนลบคิวรายการเดียว
+        window.confirmDeleteCurrentBooking = function() {
+            const id = document.getElementById('booking-id').value;
+            const target = bookings.find(b => b.id === id);
+            if (!target) return;
+
+            showDialog({
+                title: "ยืนยันการลบคิว?",
+                message: `คุณต้องการลบคิวของ "${target.name}" เวลา ${target.time} น. ใช่หรือไม่? ลบแล้วไม่สามารถกู้คืนได้`,
+                type: "danger",
+                confirmText: "ลบคิวนี้",
+                cancelText: "ยกเลิก",
+                onConfirm: async () => {
+                    closeBookingModal();
+                    if (isDemoMode) {
+                        bookings = bookings.filter(b => b.id !== id);
+                        renderAll();
+                        showToast("ลบคิวตัวอย่างแล้ว");
+                        return;
+                    }
+
+                    if (!currentUser) return;
+                    try {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'bookings', id));
+                        showToast("ลบคิวเรียบร้อยแล้ว");
+                    } catch (error) {
+                        console.error("Delete Error:", error);
+                        showToast("เกิดข้อผิดพลาดในการลบ");
+                    }
+                }
+            });
+        };
+
+        // ถามยืนยันก่อนล้างข้อมูลทั้งหมดในหน้าตั้งค่า
+        window.confirmClearAllData = function() {
+            showDialog({
+                title: "ล้างข้อมูลทั้งหมด?",
+                message: "รายการจองคิวทั้งหมดของคุณจะถูกลบอย่างถาวร และไม่สามารถกู้คืนได้ คุณแน่ใจหรือไม่?",
+                type: "danger",
+                confirmText: "ยืนยันล้างทั้งหมด",
+                cancelText: "ยกเลิก",
+                onConfirm: async () => {
+                    if (isDemoMode) {
+                        exitDemoMode();
+                        return;
+                    }
+
+                    if (!currentUser) return;
+                    try {
+                        const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'bookings');
+                        const snapshot = await getDocs(colRef);
+                        const deletePromises = [];
+                        snapshot.forEach(docSnap => {
+                            deletePromises.push(deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'bookings', docSnap.id)));
+                        });
+                        await Promise.all(deletePromises);
+                        showToast("ล้างข้อมูลทั้งหมดเรียบร้อย");
+                        switchTab('today');
+                    } catch (error) {
+                        console.error("Clear All Error:", error);
+                        showToast("เกิดข้อผิดพลาดในการล้างข้อมูล");
+                    }
+                }
+            });
+        };
+
+        // ==========================================
+        // 7. ระบบนำทางแท็บ และ UI Helpers
+        // ==========================================
+        window.switchTab = function(tabName) {
+            currentTab = tabName;
+            
+            // ซ่อนทุกหน้า
+            document.getElementById('view-today').classList.add('hidden');
+            document.getElementById('view-upcoming').classList.add('hidden');
+            document.getElementById('view-settings').classList.add('hidden');
+
+            // รีเซ็ตสไตล์ปุ่มเมนูทั้งหมด
+            ['today', 'upcoming', 'settings'].forEach(t => {
+                const btn = document.getElementById(`nav-${t}`);
+                btn.classList.remove('text-indigo-600', 'bg-indigo-50', 'font-bold');
+                btn.classList.add('text-slate-500', 'font-medium');
+            });
+
+            // แสดงหน้าที่เลือก และไฮไลต์ปุ่มเมนู
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.remove('text-slate-500', 'font-medium');
+            activeBtn.classList.add('text-indigo-600', 'bg-indigo-50', 'font-bold');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Custom Modal Dialog แทน alert() และ confirm()
+        function showDialog({ title, message, type = 'warning', confirmText = 'ตกลง', cancelText = null, onConfirm = null }) {
+            const dialog = document.getElementById('custom-dialog');
+            const iconContainer = document.getElementById('dialog-icon-container');
+            const iconEl = document.getElementById('dialog-icon');
+            const buttonsContainer = document.getElementById('dialog-buttons');
+
+            document.getElementById('dialog-title').textContent = title;
+            document.getElementById('dialog-message').textContent = message;
+
+            if (type === 'danger') {
+                iconContainer.className = 'w-16 h-16 rounded-full mx-auto flex items-center justify-center bg-rose-100 text-rose-600';
+                iconEl.setAttribute('data-lucide', 'trash-2');
+            } else {
+                iconContainer.className = 'w-16 h-16 rounded-full mx-auto flex items-center justify-center bg-amber-100 text-amber-600';
+                iconEl.setAttribute('data-lucide', 'alert-triangle');
+            }
+
+            buttonsContainer.innerHTML = '';
+
+            if (cancelText) {
+                const cancelBtn = document.createElement('button');
+                cancelBtn.type = 'button';
+                cancelBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl font-bold text-base bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+                cancelBtn.textContent = cancelText;
+                cancelBtn.onclick = () => dialog.classList.add('hidden');
+                buttonsContainer.appendChild(cancelBtn);
+            }
+
+            const confirmBtn = document.createElement('button');
+            confirmBtn.type = 'button';
+            confirmBtn.className = `flex-1 py-3.5 px-4 rounded-2xl font-bold text-base text-white shadow-md transition ${type === 'danger' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-indigo-600 hover:bg-indigo-700'}`;
+            confirmBtn.textContent = confirmText;
+            confirmBtn.onclick = () => {
+                dialog.classList.add('hidden');
+                if (onConfirm) onConfirm();
+            };
+            buttonsContainer.appendChild(confirmBtn);
+
+            dialog.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+
+</body></html>

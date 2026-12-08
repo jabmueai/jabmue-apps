@@ -1,0 +1,1496 @@
+<!DOCTYPE html><html lang="th"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ตารางเวรทำงานแบบกะ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+        /* ปรับแต่ง Scrollbar ให้ดูสะอาดตา */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        /* แอนิเมชันหมุนสำหรับหน้าโหลด */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-fast {
+            animation: spin 0.8s linear infinite;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.left-0{left:0px}.right-0{right:0px}.top-0{top:0px}.right-1\.5{right:0.375rem}.top-1\.5{top:0.375rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.ml-1{margin-left:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-16{height:4rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-2\.5{height:0.625rem}.h-9{height:2.25rem}.max-h-\[90vh\]{max-height:90vh}.min-h-\[48px\]{min-height:48px}.min-h-screen{min-height:100vh}.w-14{width:3.5rem}.w-16{width:4rem}.w-3{width:0.75rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.w-2\.5{width:0.625rem}.w-9{width:2.25rem}.min-w-0{min-width:0px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.grid-cols-7{grid-template-columns:repeat(7, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-gray-900{--tw-border-opacity:1;border-color:rgb(17 24 39 / var(--tw-border-opacity, 1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-t-indigo-600{--tw-border-opacity:1;border-top-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/60{background-color:rgb(238 242 255 / 0.6)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-700{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.bg-indigo-800{--tw-bg-opacity:1;background-color:rgb(55 48 163 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-gray-50\/50{background-color:rgb(249 250 251 / 0.5)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.p-0{padding:0px}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-1{padding:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.pb-24{padding-bottom:6rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-none{line-height:1}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-950{--tw-text-opacity:1;color:rgb(3 7 18 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-70{opacity:0.7}.opacity-75{opacity:0.75}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_12px_rgba\(0\2c 0\2c 0\2c 0\.05\)\]{--tw-shadow:0 -4px 12px rgba(0,0,0,0.05);--tw-shadow-colored:0 -4px 12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-200{--tw-shadow-color:#a7f3d0;--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-200{--tw-shadow-color:#c7d2fe;--tw-shadow:var(--tw-shadow-colored)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-gray-900{--tw-ring-opacity:1;--tw-ring-color:rgb(17 24 39 / var(--tw-ring-opacity, 1))}.ring-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255 / var(--tw-ring-opacity, 1))}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:text-gray-800:hover{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-amber-300:active{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.active\:bg-emerald-800:active{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.active\:bg-gray-200:active{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.active\:bg-gray-300:active{--tw-bg-opacity:1;background-color:rgb(209 213 219 / var(--tw-bg-opacity, 1))}.active\:bg-indigo-700:active{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.active\:bg-indigo-800:active{--tw-bg-opacity:1;background-color:rgb(55 48 163 / var(--tw-bg-opacity, 1))}.active\:bg-red-200:active{--tw-bg-opacity:1;background-color:rgb(254 202 202 / var(--tw-bg-opacity, 1))}.active\:bg-indigo-50:active{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.active\:bg-red-50:active{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:h-20{height:5rem}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}</style></head>
+<body class="text-gray-800 antialiased select-none pb-24">
+
+    <!-- หน้าจอโหลดข้อมูล -->
+    <div id="loading-screen" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 hidden">
+        <div class="w-16 h-16 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin-fast mb-4"></div>
+        <h2 class="text-2xl font-bold text-indigo-900">กำลังโหลดข้อมูล...</h2>
+        <p class="text-gray-500 text-base mt-1 text-center">กรุณารอสักครู่ ระบบกำลังเชื่อมต่อข้อมูลส่วนตัวของคุณ</p>
+    </div>
+
+    <!-- กล่องข้อความแจ้งเตือน / ยืนยัน (แทน alert และ confirm) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl transform transition-all">
+            <h3 id="modal-title" class="text-xl font-bold text-gray-900 mb-2">แจ้งเตือน</h3>
+            <p id="modal-message" class="text-gray-600 text-base mb-6 leading-relaxed"></p>
+            <div id="modal-buttons" class="flex gap-3 justify-end">
+                <!-- ปุ่มจะถูกสร้างด้วย JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- โมดอลแก้ไขเวรเฉพาะวัน -->
+    <div id="day-edit-modal" class="fixed inset-0 bg-black/60 z-40 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <span class="text-sm font-medium text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">แก้ไขเวรเฉพาะวัน</span>
+                    <h3 id="edit-day-title" class="text-2xl font-bold text-gray-900 mt-2">วันที่ ...</h3>
+                </div>
+                <button onclick="closeDayModal()" class="p-3 bg-gray-100 rounded-full text-gray-600 active:bg-gray-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <p class="text-gray-600 text-sm mb-4">เลือกรหัสเวรที่ต้องการเปลี่ยนสำหรับวันนี้โดยเฉพาะ:</p>
+            
+            <div id="day-shift-options" class="grid grid-cols-1 gap-3 mb-4">
+                <!-- รายการรหัสเวรให้เลือก -->
+            </div>
+
+            <button id="btn-revert-pattern" onclick="revertDayToPattern()" class="w-full py-4 px-4 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-800 font-bold rounded-2xl text-lg flex items-center justify-center gap-2 border-2 border-dashed border-gray-300 transition">
+                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                กลับไปใช้ตามรูปแบบ
+            </button>
+        </div>
+    </div>
+
+    <!-- โมดอลเพิ่ม/แก้ไขรหัสเวร -->
+    <div id="shift-form-modal" class="fixed inset-0 bg-black/60 z-40 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="shift-form-title" class="text-2xl font-bold text-gray-900">เพิ่มรหัสเวรใหม่</h3>
+                <button onclick="closeShiftFormModal()" class="p-3 bg-gray-100 rounded-full text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form id="shift-form" onsubmit="saveShiftCode(event)" class="space-y-4">
+                <input type="hidden" id="shift-id" style="">
+                
+                <div>
+                    <label class="block text-base font-bold text-gray-700 mb-1">ชื่อรหัสเวร (เช่น เช้า, A4L, หยุด)</label>
+                    <input type="text" id="shift-name" required="" maxlength="15" placeholder="ระบุชื่อรหัสเวร" class="w-full p-4 text-lg border-2 border-gray-300 rounded-2xl focus:border-indigo-500 focus:outline-none" style="">
+                </div>
+
+                <div>
+                    <label class="block text-base font-bold text-gray-700 mb-2">เลือกสีประจำเวร</label>
+                    <div id="color-picker-grid" class="grid grid-cols-5 gap-3">
+                        <!-- ตัวเลือกสีสร้างด้วย JS -->
+                    </div>
+                    <input type="hidden" id="shift-color" value="#FACC15" style="">
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="shift-is-off" onchange="toggleTimeInputs()" class="w-6 h-6 rounded text-indigo-600 focus:ring-indigo-500" style="">
+                        <span class="text-lg font-bold text-gray-800">เป็นวันหยุด (ไม่มีเวลาเข้า-ออกงาน)</span>
+                    </label>
+                </div>
+
+                <div id="time-inputs-container" class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-base font-bold text-gray-700 mb-1">เวลาเข้างาน</label>
+                        <input type="time" id="shift-start" value="09:00" class="w-full p-4 text-lg border-2 border-gray-300 rounded-2xl focus:border-indigo-500 focus:outline-none bg-white" style="">
+                    </div>
+                    <div>
+                        <label class="block text-base font-bold text-gray-700 mb-1">เวลาออกงาน</label>
+                        <input type="time" id="shift-end" value="18:00" class="w-full p-4 text-lg border-2 border-gray-300 rounded-2xl focus:border-indigo-500 focus:outline-none bg-white" style="">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeShiftFormModal()" class="flex-1 py-4 bg-gray-200 text-gray-800 font-bold rounded-2xl text-lg">ยกเลิก</button>
+                    <button type="submit" class="flex-1 py-4 bg-indigo-600 text-white font-bold rounded-2xl text-lg shadow-lg shadow-indigo-200 active:bg-indigo-700">บันทึก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- คอนเทนเนอร์หลักของแอป (จำกัดความกว้างให้เหมาะกับมือถือแนวตั้ง) -->
+    <div class="max-w-md mx-auto bg-white min-h-screen shadow-xl relative">
+        
+        <!-- แถบแจ้งเตือนโหมดตัวอย่าง -->
+        <div id="sample-banner" class="bg-amber-300 text-amber-950 p-4 border-b-2 border-amber-400 sticky top-0 z-30 shadow-md">
+            <div class="flex items-start gap-3">
+                <svg class="w-7 h-7 text-amber-900 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <div class="flex-1">
+                    <p class="font-bold text-lg leading-tight">นี่คือข้อมูลตัวอย่าง ยังไม่ใช่ข้อมูลของคุณ</p>
+                    <p class="text-sm text-amber-900 mt-1">ลองกดดูปฏิทินหรือปุ่มต่างๆ ได้เลย เมื่อพร้อมแล้วกดปุ่มด้านล่างเพื่อเริ่มสร้างตารางเวรของคุณเอง</p>
+                    <button onclick="startMyOwnData()" class="mt-3 w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-lg rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
+                        <span>เริ่มใช้งานของฉัน</span>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- แถบสถานะการบันทึก (เล็กๆ มุมขวาบน) -->
+        <div class="bg-indigo-700 text-white px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <svg class="w-6 h-6 text-indigo-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <h1 class="text-xl font-bold tracking-wide">ตารางเวรของฉัน</h1>
+            </div>
+            <span id="save-status" class="text-xs bg-amber-400 text-amber-950 px-2.5 py-1 rounded-full font-bold">โหมดตัวอย่าง</span>
+        </div>
+
+        <!-- ==================== หน้า 1: ปฏิทินและสรุปวันนี้/พรุ่งนี้ ==================== -->
+        <div id="tab-calendar" class="p-4 space-y-5">
+            
+            <!-- กล่องคำแนะนำเมื่อเพิ่งเริ่มใช้งานใหม่ (ข้อมูลว่าง) -->
+            <div id="onboarding-guide" class="hidden bg-indigo-50 border-2 border-indigo-200 rounded-3xl p-5 text-center space-y-3">
+                <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                </div>
+                <h2 class="text-xl font-bold text-indigo-950">เริ่มต้นสร้างตารางเวรของคุณ!</h2>
+                <p class="text-gray-700 text-base leading-relaxed">
+                    ตอนนี้ตารางของคุณยังว่างอยู่ ขั้นตอนแรกให้ไปที่เมนู <strong class="text-indigo-700">"ตั้งค่ารหัส &amp; รูปแบบ"</strong> ด้านล่าง เพื่อเพิ่มรหัสเวรแรกของคุณ (เช่น เช้า, บ่าย, หยุด)
+                </p>
+                <button onclick="switchTab('settings')" class="w-full py-3.5 bg-indigo-600 text-white font-bold rounded-2xl text-lg shadow-md active:bg-indigo-700">
+                    ไปเพิ่มรหัสเวรแรกเลย
+                </button>
+            </div>
+
+            <!-- การ์ดแสดงเวร วันนี้ และ พรุ่งนี้ ขนาดใหญ่ -->
+            <div class="grid grid-cols-1 gap-3">
+                <!-- วันนี้ -->
+                <div id="today-card" class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-3xl p-5 shadow-lg relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-indigo-100 font-medium text-base" id="today-date-label">วันอาทิตย์ที่ 6 ธันวาคม 2569</span>
+                        <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">TODAY</span>
+                    </div>
+                    <div id="today-shift-display" class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">วันนี้: บ่าย เข้างาน 13:00</div>
+                </div>
+
+                <!-- พรุ่งนี้ -->
+                <div id="tomorrow-card" class="bg-white border-2 border-indigo-100 text-gray-800 rounded-3xl p-4 shadow-sm">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-gray-500 font-medium text-sm" id="tomorrow-date-label">วันจันทร์ที่ 7 ธันวาคม 2569</span>
+                        <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2.5 py-0.5 rounded-full">TOMORROW</span>
+                    </div>
+                    <div id="tomorrow-shift-display" class="text-xl sm:text-2xl font-bold text-indigo-950">พรุ่งนี้: บ่าย เข้างาน 13:00</div>
+                </div>
+            </div>
+
+            <!-- ส่วนควบคุมปฏิทินรายเดือน -->
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <button onclick="changeMonth(-1)" class="p-3 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 rounded-2xl text-gray-800 transition" aria-label="เดือนก่อนหน้า">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    
+                    <div class="text-center">
+                        <h2 id="calendar-month-year" class="text-2xl font-bold text-gray-900">ธันวาคม 2569</h2>
+                        <button onclick="goToToday()" class="text-sm text-indigo-600 font-bold mt-0.5 underline">กลับมาเดือนปัจจุบัน</button>
+                    </div>
+
+                    <button onclick="changeMonth(1)" class="p-3 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 rounded-2xl text-gray-800 transition" aria-label="เดือนถัดไป">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                <!-- หัวตารางวันในสัปดาห์ (อาทิตย์ - เสาร์) -->
+                <div class="grid grid-cols-7 gap-1 text-center mb-2">
+                    <div class="text-sm font-bold text-red-500 py-1">อา.</div>
+                    <div class="text-sm font-bold text-gray-600 py-1">จ.</div>
+                    <div class="text-sm font-bold text-gray-600 py-1">อ.</div>
+                    <div class="text-sm font-bold text-gray-600 py-1">พ.</div>
+                    <div class="text-sm font-bold text-gray-600 py-1">พฤ.</div>
+                    <div class="text-sm font-bold text-gray-600 py-1">ศ.</div>
+                    <div class="text-sm font-bold text-purple-600 py-1">ส.</div>
+                </div>
+
+                <!-- ช่องวันที่ในปฏิทิน -->
+                <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"><div class="h-16 sm:h-20 rounded-2xl bg-gray-50/50"></div><div class="h-16 sm:h-20 rounded-2xl bg-gray-50/50"></div><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 ">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">1</span>
+                    <span class="text-xs text-gray-300">-</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 ">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">2</span>
+                    <span class="text-xs text-gray-300">-</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 ">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">3</span>
+                    <span class="text-xs text-gray-300">-</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(250, 204, 21);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">4</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">เช้า</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(250, 204, 21);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">5</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">เช้า</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 ring-4 ring-gray-900 z-10 text-gray-950 " style="background-color: rgb(251, 146, 60);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">6</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">บ่าย</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(251, 146, 60);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">7</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">บ่าย</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(74, 222, 128);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">8</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">หยุด</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(74, 222, 128);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">9</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">หยุด</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(250, 204, 21);">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-600 ring-2 ring-white absolute top-1.5 right-1.5" title="แก้ไขเฉพาะวันนี้"></span>
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">10</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">เช้า</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(250, 204, 21);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">11</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">เช้า</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(251, 146, 60);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">12</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">บ่าย</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(251, 146, 60);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">13</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">บ่าย</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(74, 222, 128);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">14</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">หยุด</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(74, 222, 128);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">15</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">หยุด</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(250, 204, 21);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">16</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">เช้า</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(250, 204, 21);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">17</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">เช้า</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(251, 146, 60);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">18</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">บ่าย</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(251, 146, 60);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">19</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">บ่าย</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(74, 222, 128);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">20</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">หยุด</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(74, 222, 128);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">21</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">หยุด</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(250, 204, 21);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">22</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">เช้า</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(250, 204, 21);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">23</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">เช้า</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(251, 146, 60);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">24</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">บ่าย</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(251, 146, 60);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">25</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">บ่าย</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(74, 222, 128);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">26</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">หยุด</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(74, 222, 128);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">27</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">หยุด</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(250, 204, 21);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">28</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">เช้า</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(250, 204, 21);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">29</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">เช้า</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(251, 146, 60);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">30</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">บ่าย</span>
+                </button><button type="button" class="h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 border border-gray-200 text-gray-950 " style="background-color: rgb(251, 146, 60);">
+                    
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">31</span>
+                    <span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">บ่าย</span>
+                </button></div>
+
+                <!-- คำอธิบายสัญลักษณ์ใต้ปฏิทิน -->
+                <div class="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded border-2 border-gray-900 inline-block"></span>
+                        <span>วันนี้</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-full bg-red-600 inline-block"></span>
+                        <span>วันที่แก้เวรเอง</span>
+                    </div>
+                    <div class="text-indigo-600 font-medium">
+                        * แตะที่วันที่เพื่อแก้เวรวันนั้น
+                    </div>
+                </div>
+            </div>
+
+            <!-- ปุ่มส่งเข้าปฏิทินมือถือ (.ics) -->
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-5 text-center space-y-3">
+                <button onclick="exportMonthToICS()" class="w-full py-4 px-5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xl rounded-2xl shadow-lg shadow-emerald-200 flex items-center justify-center gap-3 transition">
+                    <svg class="w-7 h-7 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>ส่งเข้าปฏิทินมือถือ</span>
+                </button>
+                <p class="text-sm text-emerald-900 font-medium leading-relaxed">
+                    เปิดไฟล์แล้วเลือกปฏิทินของคุณ ส่วนแจ้งเตือนล่วงหน้าให้ตั้งในแอปปฏิทินของมือถือเอง
+                </p>
+            </div>
+        </div>
+
+        <!-- ==================== หน้า 2: ตั้งค่ารหัสเวร & รูปแบบหมุนเวียน ==================== -->
+        <div id="tab-settings" class="hidden p-4 space-y-6">
+            
+            <!-- ส่วนที่ 1: จัดการรหัสเวร -->
+            <section class="bg-white rounded-3xl border border-gray-200 p-5 shadow-sm space-y-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">1. รหัสเวรของคุณ</h2>
+                        <p class="text-sm text-gray-500">เพิ่ม แก้ไข หรือลบรหัสกะทำงาน</p>
+                    </div>
+                    <button onclick="openShiftFormModal()" class="py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold rounded-2xl text-base flex items-center gap-1.5 shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                        <span>เพิ่มรหัส</span>
+                    </button>
+                </div>
+
+                <div id="shift-codes-list" class="space-y-3"><div class="p-4 rounded-2xl border-2 border-gray-100 bg-gray-50 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-full shrink-0 shadow-sm border border-black/10" style="background-color: #FACC15"></span>
+                        <div class="truncate">
+                            <div class="text-lg font-bold text-gray-900 truncate">เช้า</div>
+                            <div class="text-sm text-gray-600">09:00 - 18:00 น.</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="openShiftFormModal('s_morning')" class="p-3 bg-white border border-gray-200 rounded-xl text-indigo-600 active:bg-indigo-50" aria-label="แก้ไข">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </button>
+                        <button type="button" onclick="confirmDeleteShift('s_morning')" class="p-3 bg-white border border-gray-200 rounded-xl text-red-600 active:bg-red-50" aria-label="ลบ">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                </div><div class="p-4 rounded-2xl border-2 border-gray-100 bg-gray-50 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-full shrink-0 shadow-sm border border-black/10" style="background-color: #FB923C"></span>
+                        <div class="truncate">
+                            <div class="text-lg font-bold text-gray-900 truncate">บ่าย</div>
+                            <div class="text-sm text-gray-600">13:00 - 21:00 น.</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="openShiftFormModal('s_afternoon')" class="p-3 bg-white border border-gray-200 rounded-xl text-indigo-600 active:bg-indigo-50" aria-label="แก้ไข">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </button>
+                        <button type="button" onclick="confirmDeleteShift('s_afternoon')" class="p-3 bg-white border border-gray-200 rounded-xl text-red-600 active:bg-red-50" aria-label="ลบ">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                </div><div class="p-4 rounded-2xl border-2 border-gray-100 bg-gray-50 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-full shrink-0 shadow-sm border border-black/10" style="background-color: #4ADE80"></span>
+                        <div class="truncate">
+                            <div class="text-lg font-bold text-gray-900 truncate">หยุด</div>
+                            <div class="text-sm text-gray-600">วันหยุด (ไม่มีเวลาเข้า-ออก)</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="openShiftFormModal('s_off')" class="p-3 bg-white border border-gray-200 rounded-xl text-indigo-600 active:bg-indigo-50" aria-label="แก้ไข">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </button>
+                        <button type="button" onclick="confirmDeleteShift('s_off')" class="p-3 bg-white border border-gray-200 rounded-xl text-red-600 active:bg-red-50" aria-label="ลบ">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                </div></div>
+            </section>
+
+            <!-- ส่วนที่ 2: ตั้งรูปแบบหมุนเวียนอัตโนมัติ -->
+            <section class="bg-white rounded-3xl border border-gray-200 p-5 shadow-sm space-y-4">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">2. รูปแบบเวรหมุนเวียน</h2>
+                    <p class="text-sm text-gray-500">เลือกวันเริ่มต้น และกดเรียงลำดับเวร ระบบจะวนซ้ำให้อัตโนมัติ</p>
+                </div>
+
+                <!-- เลือกวันเริ่มต้น -->
+                <div>
+                    <label class="block text-base font-bold text-gray-700 mb-1.5">วันเริ่มต้นรอบเวร (วันที่ 1 ของรูปแบบ)</label>
+                    <input type="date" id="pattern-start-date" class="w-full p-4 text-lg border-2 border-gray-300 rounded-2xl focus:border-indigo-500 focus:outline-none bg-gray-50 font-medium" style="">
+                </div>
+
+                <!-- ปุ่มกดเพิ่มรหัสเวรลงในรูปแบบ -->
+                <div>
+                    <label class="block text-base font-bold text-gray-700 mb-2">แตะรหัสเวรด้านล่างเพื่อเรียงลำดับทีละวัน:</label>
+                    <div id="pattern-builder-buttons" class="flex flex-wrap gap-2"><button type="button" class="py-3 px-4 rounded-2xl font-bold text-lg shadow-sm border border-black/10 active:scale-95 transition flex items-center gap-1.5 text-gray-950" style="background-color: rgb(250, 204, 21);"><span>+ เช้า</span></button><button type="button" class="py-3 px-4 rounded-2xl font-bold text-lg shadow-sm border border-black/10 active:scale-95 transition flex items-center gap-1.5 text-gray-950" style="background-color: rgb(251, 146, 60);"><span>+ บ่าย</span></button><button type="button" class="py-3 px-4 rounded-2xl font-bold text-lg shadow-sm border border-black/10 active:scale-95 transition flex items-center gap-1.5 text-gray-950" style="background-color: rgb(74, 222, 128);"><span>+ หยุด</span></button></div>
+                </div>
+
+                <!-- แสดงลำดับที่เรียงไว้ -->
+                <div class="bg-gray-50 border-2 border-gray-200 rounded-2xl p-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-bold text-gray-700">ลำดับที่เลือกไว้ (<span id="pattern-count">6</span> วัน):</span>
+                        <button type="button" onclick="clearDraftPattern()" class="text-sm text-red-600 font-bold underline">ล้างลำดับ</button>
+                    </div>
+                    <div id="pattern-sequence-display" class="flex flex-wrap gap-2 min-h-[48px] items-center"><button type="button" title="แตะเพื่อลบรายการนี้" class="py-2 px-3 rounded-xl font-bold text-base flex items-center gap-1.5 shadow-sm border border-black/10 text-gray-950" style="background-color: rgb(250, 204, 21);">
+                        <span class="opacity-70 text-xs">1.</span>
+                        <span>เช้า</span>
+                        <span class="ml-1 opacity-75 text-sm">×</span>
+                    </button><button type="button" title="แตะเพื่อลบรายการนี้" class="py-2 px-3 rounded-xl font-bold text-base flex items-center gap-1.5 shadow-sm border border-black/10 text-gray-950" style="background-color: rgb(250, 204, 21);">
+                        <span class="opacity-70 text-xs">2.</span>
+                        <span>เช้า</span>
+                        <span class="ml-1 opacity-75 text-sm">×</span>
+                    </button><button type="button" title="แตะเพื่อลบรายการนี้" class="py-2 px-3 rounded-xl font-bold text-base flex items-center gap-1.5 shadow-sm border border-black/10 text-gray-950" style="background-color: rgb(251, 146, 60);">
+                        <span class="opacity-70 text-xs">3.</span>
+                        <span>บ่าย</span>
+                        <span class="ml-1 opacity-75 text-sm">×</span>
+                    </button><button type="button" title="แตะเพื่อลบรายการนี้" class="py-2 px-3 rounded-xl font-bold text-base flex items-center gap-1.5 shadow-sm border border-black/10 text-gray-950" style="background-color: rgb(251, 146, 60);">
+                        <span class="opacity-70 text-xs">4.</span>
+                        <span>บ่าย</span>
+                        <span class="ml-1 opacity-75 text-sm">×</span>
+                    </button><button type="button" title="แตะเพื่อลบรายการนี้" class="py-2 px-3 rounded-xl font-bold text-base flex items-center gap-1.5 shadow-sm border border-black/10 text-gray-950" style="background-color: rgb(74, 222, 128);">
+                        <span class="opacity-70 text-xs">5.</span>
+                        <span>หยุด</span>
+                        <span class="ml-1 opacity-75 text-sm">×</span>
+                    </button><button type="button" title="แตะเพื่อลบรายการนี้" class="py-2 px-3 rounded-xl font-bold text-base flex items-center gap-1.5 shadow-sm border border-black/10 text-gray-950" style="background-color: rgb(74, 222, 128);">
+                        <span class="opacity-70 text-xs">6.</span>
+                        <span>หยุด</span>
+                        <span class="ml-1 opacity-75 text-sm">×</span>
+                    </button></div>
+                </div>
+
+                <!-- ปุ่มยืนยันใช้รูปแบบนี้ -->
+                <button onclick="applyRotationPattern()" class="w-full py-4 px-5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-xl rounded-2xl shadow-lg shadow-indigo-200 flex items-center justify-center gap-2 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    <span>ใช้รูปแบบนี้</span>
+                </button>
+            </section>
+
+            <!-- ส่วนที่ 3: จัดการข้อมูลระบบ -->
+            <section class="bg-white rounded-3xl border border-gray-200 p-5 shadow-sm space-y-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-2">3. จัดการข้อมูล</h2>
+                
+                <button onclick="viewSampleAgain()" class="w-full py-4 px-4 bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-amber-950 font-bold rounded-2xl text-lg flex items-center justify-center gap-2 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    <span>ดูข้อมูลตัวอย่างอีกครั้ง</span>
+                </button>
+
+                <button onclick="confirmClearAllData()" class="w-full py-4 px-4 bg-red-50 hover:bg-red-100 active:bg-red-200 text-red-700 border-2 border-red-200 font-bold rounded-2xl text-lg flex items-center justify-center gap-2 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    <span>ล้างข้อมูลทั้งหมด</span>
+                </button>
+            </section>
+        </div>
+
+        <!-- แถบเมนูนำทางด้านล่าง (Bottom Navigation Bar) ปุ่มใหญ่ กดง่าย -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t-2 border-gray-200 flex z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+            <button id="nav-calendar" onclick="switchTab('calendar')" class="flex-1 py-3.5 px-2 flex flex-col items-center justify-center gap-1 text-indigo-600 bg-indigo-50/60 font-bold transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <span class="text-base">ปฏิทินเวร</span>
+            </button>
+            <button id="nav-settings" onclick="switchTab('settings')" class="flex-1 py-3.5 px-2 flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-gray-800 font-bold transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <span class="text-base">ตั้งค่ารหัส &amp; รูปแบบ</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- สคริปต์หลักและเชื่อมต่อฐานข้อมูล Firebase Firestore -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 1. การตั้งค่าตัวแปรพื้นฐานและจัดการเวลาท้องถิ่น (ไทย)
+        // ==========================================
+        const COLOR_PALETTE = [
+            { hex: '#FACC15', name: 'เหลือง', textDark: true },
+            { hex: '#FB923C', name: 'ส้ม', textDark: true },
+            { hex: '#4ADE80', name: 'เขียว', textDark: true },
+            { hex: '#38BDF8', name: 'ฟ้า', textDark: true },
+            { hex: '#F472B6', name: 'ชมพู', textDark: true },
+            { hex: '#A78BFA', name: 'ม่วง', textDark: false },
+            { hex: '#F87171', name: 'แดง', textDark: false },
+            { hex: '#2DD4BF', name: 'เขียวมิ้นท์', textDark: true },
+            { hex: '#94A3B8', name: 'เทา', textDark: false },
+            { hex: '#6366F1', name: 'น้ำเงิน', textDark: false }
+        ];
+
+        const THAI_MONTHS = [
+            "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+            "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+        ];
+
+        // ฟังก์ชันช่วยจัดการวันที่ตามเวลาท้องถิ่นในเครื่อง (ไม่ใช้ UTC เพื่อป้องกันวันที่คลาดเคลื่อน)
+        function getLocalDateObj(date = new Date()) {
+            return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        }
+
+        function formatDateKey(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseDateKey(dateStr) {
+            if (!dateStr) return null;
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function formatThaiDateFull(dateStr) {
+            const d = parseDateKey(dateStr);
+            if (!d) return '';
+            const dayNames = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+            return `วัน${dayNames[d.getDay()]}ที่ ${d.getDate()} ${THAI_MONTHS[d.getMonth()]} ${d.getFullYear() + 543}`;
+        }
+
+        // สร้างข้อมูลตัวอย่าง (ไม่บันทึกลงฐานข้อมูล)
+        function createSampleData() {
+            const today = getLocalDateObj();
+            // ให้รอบเริ่มต้นย้อนหลังไป 2 วัน เพื่อให้เห็นตัวอย่างหลากหลายในสัปดาห์นี้
+            const startObj = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 2);
+            const overrideObj = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 4);
+
+            return {
+                shiftCodes: [
+                    { id: 's_morning', name: 'เช้า', color: '#FACC15', startTime: '09:00', endTime: '18:00', isOff: false },
+                    { id: 's_afternoon', name: 'บ่าย', color: '#FB923C', startTime: '13:00', endTime: '21:00', isOff: false },
+                    { id: 's_off', name: 'หยุด', color: '#4ADE80', startTime: '', endTime: '', isOff: true }
+                ],
+                patternStartDate: formatDateKey(startObj),
+                patternSequence: ['s_morning', 's_morning', 's_afternoon', 's_afternoon', 's_off', 's_off'],
+                overrides: {
+                    [formatDateKey(overrideObj)]: 's_morning' // ตัวอย่างวันที่แก้เอง 1 วัน
+                }
+            };
+        }
+
+        // สถานะของแอปพลิเคชัน
+        let state = {
+            isSampleMode: true,
+            userData: {
+                shiftCodes: [],
+                patternStartDate: formatDateKey(getLocalDateObj()),
+                patternSequence: [],
+                overrides: {}
+            },
+            draftPatternSequence: [],
+            viewYear: getLocalDateObj().getFullYear(),
+            viewMonth: getLocalDateObj().getMonth(),
+            selectedEditDateKey: null
+        };
+
+        // ตัวแปร Firebase
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'shift-schedule-app';
+
+        // ==========================================
+        // 2. การเชื่อมต่อฐานข้อมูลและโหลดข้อมูลส่วนตัว
+        // ==========================================
+        async function initApp() {
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    // ต้องยืนยันตัวตนก่อนเข้าถึงฐานข้อมูลเสมอ (ตามกฎระบบ)
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                }
+
+                await loadUserDataFromCloud();
+            } catch (error) {
+                console.error("เกิดข้อผิดพลาดในการเชื่อมต่อ:", error);
+                // หากเชื่อมต่อไม่สำเร็จ ให้แสดงโหมดตัวอย่างเพื่อให้แอปยังใช้งานได้
+                activateSampleMode();
+            } finally {
+                // ซ่อนหน้าจอโหลดข้อมูล
+                document.getElementById('loading-screen').classList.add('hidden');
+            }
+        }
+
+        async function loadUserDataFromCloud() {
+            if (!db || !currentUser) {
+                activateSampleMode();
+                return;
+            }
+
+            try {
+                // ใช้ Path ส่วนตัวของผู้ใช้แต่ละคน: /artifacts/{appId}/users/{userId}/schedule/main
+                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'schedule', 'main');
+                const docSnap = await getDoc(docRef);
+
+                if (docSnap.exists() && docSnap.data().initialized) {
+                    const data = docSnap.data();
+                    state.isSampleMode = false;
+                    state.userData = {
+                        shiftCodes: data.shiftCodes || [],
+                        patternStartDate: data.patternStartDate || formatDateKey(getLocalDateObj()),
+                        patternSequence: data.patternSequence || [],
+                        overrides: data.overrides || {}
+                    };
+                    state.draftPatternSequence = [...state.userData.patternSequence];
+                    updateUIForMode();
+                } else {
+                    // เปิดครั้งแรก ยังไม่มีข้อมูลในฐานข้อมูล -> แสดงโหมดตัวอย่างโดยไม่บันทึกลงฐานข้อมูล
+                    activateSampleMode();
+                }
+            } catch (err) {
+                console.error("โหลดข้อมูลล้มเหลว:", err);
+                activateSampleMode();
+            }
+        }
+
+        async function saveUserDataToCloud() {
+            // ห้ามบันทึกข้อมูลตัวอย่างลงฐานข้อมูลเด็ดขาด
+            if (state.isSampleMode) return;
+            if (!db || !currentUser) return;
+
+            const statusEl = document.getElementById('save-status');
+            statusEl.textContent = 'กำลังบันทึก...';
+            statusEl.className = 'text-xs bg-amber-500 text-white px-2.5 py-1 rounded-full font-medium';
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'schedule', 'main');
+                await setDoc(docRef, {
+                    initialized: true,
+                    shiftCodes: state.userData.shiftCodes,
+                    patternStartDate: state.userData.patternStartDate,
+                    patternSequence: state.userData.patternSequence,
+                    overrides: state.userData.overrides,
+                    updatedAt: new Date().toISOString()
+                });
+
+                statusEl.textContent = 'บันทึกแล้ว ✓';
+                statusEl.className = 'text-xs bg-emerald-600 text-white px-2.5 py-1 rounded-full font-medium';
+            } catch (err) {
+                console.error("บันทึกข้อมูลผิดพลาด:", err);
+                statusEl.textContent = 'บันทึกไม่สำเร็จ';
+                statusEl.className = 'text-xs bg-red-600 text-white px-2.5 py-1 rounded-full font-medium';
+            }
+        }
+
+        function activateSampleMode() {
+            state.isSampleMode = true;
+            const sample = createSampleData();
+            state.userData = sample;
+            state.draftPatternSequence = [...sample.patternSequence];
+            updateUIForMode();
+        }
+
+        function updateUIForMode() {
+            const banner = document.getElementById('sample-banner');
+            const statusEl = document.getElementById('save-status');
+            const guideEl = document.getElementById('onboarding-guide');
+
+            if (state.isSampleMode) {
+                banner.classList.remove('hidden');
+                guideEl.classList.add('hidden');
+                statusEl.textContent = 'โหมดตัวอย่าง';
+                statusEl.className = 'text-xs bg-amber-400 text-amber-950 px-2.5 py-1 rounded-full font-bold';
+            } else {
+                banner.classList.add('hidden');
+                statusEl.textContent = 'ข้อมูลส่วนตัว ✓';
+                statusEl.className = 'text-xs bg-emerald-600 text-white px-2.5 py-1 rounded-full font-medium';
+                
+                // ถ้ายังไม่มีรหัสเวรเลย ให้แสดงกล่องแนะนำวิธีเพิ่มรายการแรก
+                if (state.userData.shiftCodes.length === 0) {
+                    guideEl.classList.remove('hidden');
+                } else {
+                    guideEl.classList.add('hidden');
+                }
+            }
+
+            renderAll();
+        }
+
+        // ปุ่ม "เริ่มใช้งานของฉัน" ล้างตัวอย่าง เริ่มจากว่างเปล่า
+        window.startMyOwnData = async function() {
+            state.isSampleMode = false;
+            state.userData = {
+                shiftCodes: [],
+                patternStartDate: formatDateKey(getLocalDateObj()),
+                patternSequence: [],
+                overrides: {}
+            };
+            state.draftPatternSequence = [];
+            updateUIForMode();
+            await saveUserDataToCloud();
+        };
+
+        // ปุ่ม "ดูข้อมูลตัวอย่างอีกครั้ง"
+        window.viewSampleAgain = function() {
+            activateSampleMode();
+            switchTab('calendar');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // ปุ่ม "ล้างข้อมูลทั้งหมด" (ถามยืนยันก่อนลบ)
+        window.confirmClearAllData = function() {
+            showModal(
+                'ยืนยันการล้างข้อมูลทั้งหมด?',
+                'รหัสเวร รูปแบบหมุนเวียน และวันที่แก้ไขทั้งหมดของคุณจะถูกลบออกอย่างถาวร ไม่สามารถกู้คืนได้ คุณแน่ใจหรือไม่?',
+                [
+                    { text: 'ยกเลิก', class: 'bg-gray-200 text-gray-800', onClick: closeModal },
+                    {
+                        text: 'ลบทิ้งทั้งหมด',
+                        class: 'bg-red-600 text-white',
+                        onClick: async () => {
+                            closeModal();
+                            state.isSampleMode = false;
+                            state.userData = {
+                                shiftCodes: [],
+                                patternStartDate: formatDateKey(getLocalDateObj()),
+                                patternSequence: [],
+                                overrides: {}
+                            };
+                            state.draftPatternSequence = [];
+                            updateUIForMode();
+                            await saveUserDataToCloud();
+                            switchTab('calendar');
+                        }
+                    }
+                ]
+            );
+        };
+
+        // ==========================================
+        // 3. ตรรกะการคำนวณเวรในแต่ละวัน
+        // ==========================================
+        function getShiftForDate(dateStr) {
+            const { shiftCodes, patternStartDate, patternSequence, overrides } = state.userData;
+            if (!shiftCodes || shiftCodes.length === 0) return { shift: null, isOverride: false };
+
+            // 1. ตรวจสอบว่ามีการแก้เวรเฉพาะวันหรือไม่
+            if (overrides && overrides[dateStr]) {
+                const found = shiftCodes.find(s => s.id === overrides[dateStr]);
+                if (found) return { shift: found, isOverride: true };
+            }
+
+            // 2. คำนวณจากรูปแบบหมุนเวียน
+            if (patternStartDate && patternSequence && patternSequence.length > 0) {
+                const start = parseDateKey(patternStartDate);
+                const target = parseDateKey(dateStr);
+                
+                // คำนวณส่วนต่างจำนวนวันแบบ Local Date (ใช้ Math.round ป้องกันปัญหาเวลาเหลื่อมเสี้ยววินาที)
+                const diffTime = target.getTime() - start.getTime();
+                const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays >= 0) {
+                    const index = diffDays % patternSequence.length;
+                    const shiftId = patternSequence[index];
+                    const found = shiftCodes.find(s => s.id === shiftId);
+                    if (found) return { shift: found, isOverride: false };
+                }
+            }
+
+            return { shift: null, isOverride: false };
+        }
+
+        function isTextDark(hexColor) {
+            const found = COLOR_PALETTE.find(c => c.hex.toLowerCase() === (hexColor || '').toLowerCase());
+            return found ? found.textDark : true;
+        }
+
+        // ==========================================
+        // 4. การแสดงผลหน้าปฏิทิน และ วันนี้/พรุ่งนี้
+        // ==========================================
+        function renderAll() {
+            renderTodayTomorrow();
+            renderCalendar();
+            renderShiftCodesList();
+            renderPatternBuilder();
+        }
+
+        function renderTodayTomorrow() {
+            const todayObj = getLocalDateObj();
+            const tomorrowObj = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate() + 1);
+
+            const todayKey = formatDateKey(todayObj);
+            const tomorrowKey = formatDateKey(tomorrowObj);
+
+            document.getElementById('today-date-label').textContent = formatThaiDateFull(todayKey);
+            document.getElementById('tomorrow-date-label').textContent = formatThaiDateFull(tomorrowKey);
+
+            // แสดงผลวันนี้
+            const todayInfo = getShiftForDate(todayKey);
+            const todayDisplay = document.getElementById('today-shift-display');
+            if (todayInfo.shift) {
+                if (todayInfo.shift.isOff) {
+                    todayDisplay.textContent = `วันนี้: ${todayInfo.shift.name} (หยุด)`;
+                } else {
+                    todayDisplay.textContent = `วันนี้: ${todayInfo.shift.name} เข้างาน ${todayInfo.shift.startTime}`;
+                }
+            } else {
+                todayDisplay.textContent = 'วันนี้: ยังไม่มีตารางเวร';
+            }
+
+            // แสดงผลพรุ่งนี้
+            const tomorrowInfo = getShiftForDate(tomorrowKey);
+            const tomorrowDisplay = document.getElementById('tomorrow-shift-display');
+            if (tomorrowInfo.shift) {
+                if (tomorrowInfo.shift.isOff) {
+                    tomorrowDisplay.textContent = `พรุ่งนี้: ${tomorrowInfo.shift.name} (หยุด)`;
+                } else {
+                    tomorrowDisplay.textContent = `พรุ่งนี้: ${tomorrowInfo.shift.name} เข้างาน ${tomorrowInfo.shift.startTime}`;
+                }
+            } else {
+                tomorrowDisplay.textContent = 'พรุ่งนี้: ยังไม่มีตารางเวร';
+            }
+        }
+
+        function renderCalendar() {
+            const year = state.viewYear;
+            const month = state.viewMonth;
+
+            document.getElementById('calendar-month-year').textContent = `${THAI_MONTHS[month]} ${year + 543}`;
+
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            const firstDayOfMonth = new Date(year, month, 1).getDay(); // 0 = อาทิตย์
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const todayKey = formatDateKey(getLocalDateObj());
+
+            // ช่องว่างก่อนวันที่ 1 ของเดือน
+            for (let i = 0; i < firstDayOfMonth; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'h-16 sm:h-20 rounded-2xl bg-gray-50/50';
+                grid.appendChild(emptyCell);
+            }
+
+            // สร้างช่องวันที่ 1 ถึงสิ้นเดือน
+            for (let day = 1; day <= daysInMonth; day++) {
+                const currentDate = new Date(year, month, day);
+                const dateKey = formatDateKey(currentDate);
+                const { shift, isOverride } = getShiftForDate(dateKey);
+                const isToday = (dateKey === todayKey);
+
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.onclick = () => openDayEditModal(dateKey);
+
+                // สไตล์พื้นฐานของช่องวันที่
+                let baseClasses = 'h-16 sm:h-20 rounded-2xl p-1 flex flex-col items-center justify-between relative transition active:scale-95 ';
+                
+                // กรอบหนาล้อมรอบสำหรับวันนี้
+                if (isToday) {
+                    baseClasses += 'ring-4 ring-gray-900 z-10 ';
+                } else {
+                    baseClasses += 'border border-gray-200 ';
+                }
+
+                if (shift) {
+                    cell.style.backgroundColor = shift.color;
+                    const darkText = isTextDark(shift.color);
+                    baseClasses += darkText ? 'text-gray-950 ' : 'text-white ';
+                } else {
+                    baseClasses += 'bg-white text-gray-700 hover:bg-gray-50 ';
+                }
+
+                cell.className = baseClasses;
+
+                // จุดแดงกำกับวันที่แก้เวรเอง
+                const overrideDot = isOverride 
+                    ? `<span class="w-2.5 h-2.5 rounded-full bg-red-600 ring-2 ring-white absolute top-1.5 right-1.5" title="แก้ไขเฉพาะวันนี้"></span>` 
+                    : '';
+
+                // ชื่อรหัสเวรในช่อง
+                const shiftLabel = shift 
+                    ? `<span class="text-xs sm:text-sm font-bold leading-tight truncate w-full text-center px-0.5">${escapeHTML(shift.name)}</span>`
+                    : `<span class="text-xs text-gray-300">-</span>`;
+
+                cell.innerHTML = `
+                    ${overrideDot}
+                    <span class="text-base sm:text-lg font-bold leading-none mt-0.5">${day}</span>
+                    ${shiftLabel}
+                `;
+
+                grid.appendChild(cell);
+            }
+        }
+
+        window.changeMonth = function(delta) {
+            state.viewMonth += delta;
+            if (state.viewMonth > 11) {
+                state.viewMonth = 0;
+                state.viewYear++;
+            } else if (state.viewMonth < 0) {
+                state.viewMonth = 11;
+                state.viewYear--;
+            }
+            renderCalendar();
+        };
+
+        window.goToToday = function() {
+            const now = getLocalDateObj();
+            state.viewYear = now.getFullYear();
+            state.viewMonth = now.getMonth();
+            renderCalendar();
+        };
+
+        // ==========================================
+        // 5. การแก้ไขเวรเฉพาะวัน (Modal)
+        // ==========================================
+        window.openDayEditModal = function(dateKey) {
+            if (state.userData.shiftCodes.length === 0) {
+                showModal(
+                    'ยังไม่มีรหัสเวร',
+                    'กรุณาเพิ่มรหัสเวรของคุณก่อน (เช่น เช้า, บ่าย, หยุด) จึงจะสามารถกำหนดเวรในปฏิทินได้ครับ',
+                    [
+                        { text: 'ปิด', class: 'bg-gray-200 text-gray-800', onClick: closeModal },
+                        { text: 'ไปเพิ่มรหัสเวร', class: 'bg-indigo-600 text-white', onClick: () => { closeModal(); switchTab('settings'); } }
+                    ]
+                );
+                return;
+            }
+
+            state.selectedEditDateKey = dateKey;
+            document.getElementById('edit-day-title').textContent = formatThaiDateFull(dateKey);
+
+            const optionsContainer = document.getElementById('day-shift-options');
+            optionsContainer.innerHTML = '';
+
+            const currentInfo = getShiftForDate(dateKey);
+
+            state.userData.shiftCodes.forEach(shift => {
+                const isSelected = currentInfo.shift && currentInfo.shift.id === shift.id;
+                const timeText = shift.isOff ? 'วันหยุด (ไม่มีเวลา)' : `เวลา ${shift.startTime} - ${shift.endTime}`;
+                
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectShiftForSpecificDay(shift.id);
+                btn.className = `w-full p-4 rounded-2xl border-2 flex items-center justify-between transition active:scale-98 ${isSelected ? 'border-indigo-600 bg-indigo-50' : 'border-gray-200 bg-white'}`;
+                
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full shrink-0 border border-black/10" style="background-color: ${shift.color}"></span>
+                        <div class="text-left">
+                            <div class="text-lg font-bold text-gray-900">${escapeHTML(shift.name)}</div>
+                            <div class="text-sm text-gray-500">${timeText}</div>
+                        </div>
+                    </div>
+                    ${isSelected ? '<span class="text-indigo-600 font-bold text-sm bg-indigo-100 px-3 py-1 rounded-full">เลือกอยู่</span>' : ''}
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // แสดงหรือซ่อนปุ่ม "กลับไปใช้ตามรูปแบบ"
+            const revertBtn = document.getElementById('btn-revert-pattern');
+            if (state.userData.overrides && state.userData.overrides[dateKey]) {
+                revertBtn.classList.remove('hidden');
+            } else {
+                revertBtn.classList.add('hidden');
+            }
+
+            document.getElementById('day-edit-modal').classList.remove('hidden');
+        };
+
+        window.closeDayModal = function() {
+            document.getElementById('day-edit-modal').classList.add('hidden');
+            state.selectedEditDateKey = null;
+        };
+
+        async function selectShiftForSpecificDay(shiftId) {
+            if (!state.selectedEditDateKey) return;
+            if (!state.userData.overrides) state.userData.overrides = {};
+            
+            state.userData.overrides[state.selectedEditDateKey] = shiftId;
+            closeDayModal();
+            renderAll();
+            await saveUserDataToCloud();
+        }
+
+        window.revertDayToPattern = async function() {
+            if (!state.selectedEditDateKey) return;
+            if (state.userData.overrides && state.userData.overrides[state.selectedEditDateKey]) {
+                delete state.userData.overrides[state.selectedEditDateKey];
+            }
+            closeDayModal();
+            renderAll();
+            await saveUserDataToCloud();
+        };
+
+        // ==========================================
+        // 6. การจัดการรหัสเวร (เพิ่ม แก้ ลบ)
+        // ==========================================
+        function renderShiftCodesList() {
+            const container = document.getElementById('shift-codes-list');
+            container.innerHTML = '';
+
+            if (state.userData.shiftCodes.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center p-6 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-300">
+                        <p class="text-gray-500 text-base font-medium">ยังไม่มีรหัสเวร</p>
+                        <p class="text-gray-400 text-sm mt-1">กดปุ่ม "+ เพิ่มรหัส" ด้านบนเพื่อสร้างรหัสเวรแรกของคุณ</p>
+                    </div>
+                `;
+                return;
+            }
+
+            state.userData.shiftCodes.forEach(shift => {
+                const timeText = shift.isOff ? 'วันหยุด (ไม่มีเวลาเข้า-ออก)' : `${shift.startTime} - ${shift.endTime} น.`;
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border-2 border-gray-100 bg-gray-50 flex items-center justify-between gap-2';
+                
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-full shrink-0 shadow-sm border border-black/10" style="background-color: ${shift.color}"></span>
+                        <div class="truncate">
+                            <div class="text-lg font-bold text-gray-900 truncate">${escapeHTML(shift.name)}</div>
+                            <div class="text-sm text-gray-600">${timeText}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="openShiftFormModal('${shift.id}')" class="p-3 bg-white border border-gray-200 rounded-xl text-indigo-600 active:bg-indigo-50" aria-label="แก้ไข">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </button>
+                        <button type="button" onclick="confirmDeleteShift('${shift.id}')" class="p-3 bg-white border border-gray-200 rounded-xl text-red-600 active:bg-red-50" aria-label="ลบ">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.openShiftFormModal = function(shiftId = null) {
+            const modal = document.getElementById('shift-form-modal');
+            const title = document.getElementById('shift-form-title');
+            const idInput = document.getElementById('shift-id');
+            const nameInput = document.getElementById('shift-name');
+            const colorInput = document.getElementById('shift-color');
+            const isOffInput = document.getElementById('shift-is-off');
+            const startInput = document.getElementById('shift-start');
+            const endInput = document.getElementById('shift-end');
+
+            if (shiftId) {
+                const shift = state.userData.shiftCodes.find(s => s.id === shiftId);
+                if (!shift) return;
+                title.textContent = 'แก้ไขรหัสเวร';
+                idInput.value = shift.id;
+                nameInput.value = shift.name;
+                colorInput.value = shift.color;
+                isOffInput.checked = shift.isOff;
+                startInput.value = shift.startTime || '09:00';
+                endInput.value = shift.endTime || '18:00';
+            } else {
+                title.textContent = 'เพิ่มรหัสเวรใหม่';
+                idInput.value = '';
+                nameInput.value = '';
+                colorInput.value = COLOR_PALETTE[0].hex;
+                isOffInput.checked = false;
+                startInput.value = '09:00';
+                endInput.value = '18:00';
+            }
+
+            renderColorPicker(colorInput.value);
+            toggleTimeInputs();
+            modal.classList.remove('hidden');
+        };
+
+        window.closeShiftFormModal = function() {
+            document.getElementById('shift-form-modal').classList.add('hidden');
+        };
+
+        function renderColorPicker(selectedHex) {
+            const grid = document.getElementById('color-picker-grid');
+            grid.innerHTML = '';
+            COLOR_PALETTE.forEach(c => {
+                const isSelected = c.hex.toLowerCase() === selectedHex.toLowerCase();
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => {
+                    document.getElementById('shift-color').value = c.hex;
+                    renderColorPicker(c.hex);
+                };
+                btn.className = `h-12 rounded-2xl flex items-center justify-center transition ${isSelected ? 'ring-4 ring-gray-900 scale-105' : 'border border-black/10'}`;
+                btn.style.backgroundColor = c.hex;
+                btn.innerHTML = isSelected ? `<svg class="w-6 h-6 ${c.textDark ? 'text-gray-900' : 'text-white'}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>` : '';
+                grid.appendChild(btn);
+            });
+        }
+
+        window.toggleTimeInputs = function() {
+            const isOff = document.getElementById('shift-is-off').checked;
+            const container = document.getElementById('time-inputs-container');
+            if (isOff) {
+                container.classList.add('opacity-40', 'pointer-events-none');
+            } else {
+                container.classList.remove('opacity-40', 'pointer-events-none');
+            }
+        };
+
+        window.saveShiftCode = async function(event) {
+            event.preventDefault();
+            const id = document.getElementById('shift-id').value;
+            const name = document.getElementById('shift-name').value.trim();
+            const color = document.getElementById('shift-color').value;
+            const isOff = document.getElementById('shift-is-off').checked;
+            const startTime = isOff ? '' : document.getElementById('shift-start').value;
+            const endTime = isOff ? '' : document.getElementById('shift-end').value;
+
+            if (!name) return;
+
+            if (id) {
+                // แก้ไขรหัสเดิม
+                const idx = state.userData.shiftCodes.findIndex(s => s.id === id);
+                if (idx !== -1) {
+                    state.userData.shiftCodes[idx] = { id, name, color, startTime, endTime, isOff };
+                }
+            } else {
+                // เพิ่มรหัสใหม่
+                const newId = 'shift_' + Date.now();
+                state.userData.shiftCodes.push({ id: newId, name, color, startTime, endTime, isOff });
+            }
+
+            closeShiftFormModal();
+            renderAll();
+            await saveUserDataToCloud();
+        };
+
+        window.confirmDeleteShift = function(shiftId) {
+            const shift = state.userData.shiftCodes.find(s => s.id === shiftId);
+            if (!shift) return;
+
+            showModal(
+                `ลบรหัสเวร "${shift.name}"?`,
+                'หากลบรหัสเวรนี้ วันที่เคยใช้รหัสนี้ในปฏิทินจะกลายเป็นวันว่าง คุณต้องการลบใช่หรือไม่?',
+                [
+                    { text: 'ยกเลิก', class: 'bg-gray-200 text-gray-800', onClick: closeModal },
+                    {
+                        text: 'ลบรหัสเวร',
+                        class: 'bg-red-600 text-white',
+                        onClick: async () => {
+                            closeModal();
+                            state.userData.shiftCodes = state.userData.shiftCodes.filter(s => s.id !== shiftId);
+                            state.userData.patternSequence = state.userData.patternSequence.filter(id => id !== shiftId);
+                            state.draftPatternSequence = state.draftPatternSequence.filter(id => id !== shiftId);
+                            
+                            // ลบออกจาก overrides ด้วย
+                            for (const dateKey in state.userData.overrides) {
+                                if (state.userData.overrides[dateKey] === shiftId) {
+                                    delete state.userData.overrides[dateKey];
+                                }
+                            }
+
+                            renderAll();
+                            await saveUserDataToCloud();
+                        }
+                    }
+                ]
+            );
+        };
+
+        // ==========================================
+        // 7. การตั้งรูปแบบเวรหมุนเวียน
+        // ==========================================
+        function renderPatternBuilder() {
+            const startDateInput = document.getElementById('pattern-start-date');
+            if (!startDateInput.value && state.userData.patternStartDate) {
+                startDateInput.value = state.userData.patternStartDate;
+            }
+
+            const btnContainer = document.getElementById('pattern-builder-buttons');
+            btnContainer.innerHTML = '';
+
+            if (state.userData.shiftCodes.length === 0) {
+                btnContainer.innerHTML = '<p class="text-sm text-gray-400">กรุณาเพิ่มรหัสเวรในข้อ 1 ก่อน</p>';
+            } else {
+                state.userData.shiftCodes.forEach(shift => {
+                    const darkText = isTextDark(shift.color);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => addToDraftPattern(shift.id);
+                    btn.style.backgroundColor = shift.color;
+                    btn.className = `py-3 px-4 rounded-2xl font-bold text-lg shadow-sm border border-black/10 active:scale-95 transition flex items-center gap-1.5 ${darkText ? 'text-gray-950' : 'text-white'}`;
+                    btn.innerHTML = `<span>+ ${escapeHTML(shift.name)}</span>`;
+                    btnContainer.appendChild(btn);
+                });
+            }
+
+            // แสดงลำดับที่เลือกไว้
+            const seqDisplay = document.getElementById('pattern-sequence-display');
+            const countSpan = document.getElementById('pattern-count');
+            countSpan.textContent = state.draftPatternSequence.length;
+
+            if (state.draftPatternSequence.length === 0) {
+                seqDisplay.innerHTML = '<span class="text-gray-400 text-sm">ยังไม่ได้เลือกลำดับเวร...</span>';
+            } else {
+                seqDisplay.innerHTML = '';
+                state.draftPatternSequence.forEach((shiftId, idx) => {
+                    const shift = state.userData.shiftCodes.find(s => s.id === shiftId);
+                    if (!shift) return;
+                    const darkText = isTextDark(shift.color);
+                    
+                    const badge = document.createElement('button');
+                    badge.type = 'button';
+                    badge.onclick = () => removeFromDraftPattern(idx);
+                    badge.style.backgroundColor = shift.color;
+                    badge.title = 'แตะเพื่อลบรายการนี้';
+                    badge.className = `py-2 px-3 rounded-xl font-bold text-base flex items-center gap-1.5 shadow-sm border border-black/10 ${darkText ? 'text-gray-950' : 'text-white'}`;
+                    badge.innerHTML = `
+                        <span class="opacity-70 text-xs">${idx + 1}.</span>
+                        <span>${escapeHTML(shift.name)}</span>
+                        <span class="ml-1 opacity-75 text-sm">×</span>
+                    `;
+                    seqDisplay.appendChild(badge);
+                });
+            }
+        }
+
+        function addToDraftPattern(shiftId) {
+            state.draftPatternSequence.push(shiftId);
+            renderPatternBuilder();
+        }
+
+        function removeFromDraftPattern(index) {
+            state.draftPatternSequence.splice(index, 1);
+            renderPatternBuilder();
+        }
+
+        window.clearDraftPattern = function() {
+            state.draftPatternSequence = [];
+            renderPatternBuilder();
+        };
+
+        window.applyRotationPattern = async function() {
+            const startDateVal = document.getElementById('pattern-start-date').value;
+            if (!startDateVal) {
+                showModal('กรุณาเลือกวันเริ่มต้น', 'กรุณาระบุวันเริ่มต้นรอบเวร (วันที่ 1 ของรูปแบบ) ก่อนกดปุ่มใช้รูปแบบนี้ครับ', [
+                    { text: 'ตกลง', class: 'bg-indigo-600 text-white', onClick: closeModal }
+                ]);
+                return;
+            }
+
+            if (state.draftPatternSequence.length === 0) {
+                showModal('ยังไม่ได้เลือกลำดับเวร', 'กรุณาแตะเลือกรหัสเวรเพื่อเรียงลำดับอย่างน้อย 1 วันครับ', [
+                    { text: 'ตกลง', class: 'bg-indigo-600 text-white', onClick: closeModal }
+                ]);
+                return;
+            }
+
+            state.userData.patternStartDate = startDateVal;
+            state.userData.patternSequence = [...state.draftPatternSequence];
+            
+            renderAll();
+            await saveUserDataToCloud();
+
+            showModal(
+                'บันทึกและใช้รูปแบบเรียบร้อย!',
+                `ระบบได้จัดตารางเวรวนซ้ำ ${state.userData.patternSequence.length} วัน เริ่มตั้งแต่วันที่ ${formatThaiDateFull(startDateVal)} เรียบร้อยแล้ว`,
+                [
+                    {
+                        text: 'ดูปฏิทินเวรเลย',
+                        class: 'bg-indigo-600 text-white',
+                        onClick: () => {
+                            closeModal();
+                            switchTab('calendar');
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                    }
+                ]
+            );
+        };
+
+        // ==========================================
+        // 8. ส่งออกไฟล์ปฏิทิน .ics (เขตเวลา Asia/Bangkok)
+        // ==========================================
+        window.exportMonthToICS = function() {
+            const year = state.viewYear;
+            const month = state.viewMonth;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            let events = [];
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const currentDate = new Date(year, month, day);
+                const dateKey = formatDateKey(currentDate);
+                const { shift } = getShiftForDate(dateKey);
+
+                // เฉพาะวันที่มีเวลาเข้างาน (ไม่ใช่วันหยุด และมี startTime)
+                if (shift && !shift.isOff && shift.startTime) {
+                    const endTimeStr = shift.endTime || shift.startTime;
+                    const [startH, startM] = shift.startTime.split(':').map(Number);
+                    const [endH, endM] = endTimeStr.split(':').map(Number);
+
+                    const startYMD = `${year}${String(month + 1).padStart(2, '0')}${String(day).padStart(2, '0')}`;
+                    const startHMS = `${String(startH).padStart(2, '0')}${String(startM).padStart(2, '0')}00`;
+
+                    // ตรวจสอบกรณีเข้ากะดึกข้ามเที่ยงคืน (เช่น เข้า 22:00 ออก 06:00)
+                    let endDateObj = new Date(year, month, day);
+                    if (endH < startH || (endH === startH && endM < startM)) {
+                        endDateObj = new Date(year, month, day + 1);
+                    }
+                    const endYMD = `${endDateObj.getFullYear()}${String(endDateObj.getMonth() + 1).padStart(2, '0')}${String(endDateObj.getDate()).padStart(2, '0')}`;
+                    const endHMS = `${String(endH).padStart(2, '0')}${String(endM).padStart(2, '0')}00`;
+
+                    const uid = `shift-${dateKey}-${shift.id}@thai-shift-app`;
+                    const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+                    events.push([
+                        'BEGIN:VEVENT',
+                        `UID:${uid}`,
+                        `DTSTAMP:${nowStamp}`,
+                        `DTSTART;TZID=Asia/Bangkok:${startYMD}T${startHMS}`,
+                        `DTEND;TZID=Asia/Bangkok:${endYMD}T${endHMS}`,
+                        `SUMMARY:${shift.name}`,
+                        `DESCRIPTION:ตารางเวรทำงาน: ${shift.name} (${shift.startTime} - ${endTimeStr})`,
+                        'END:VEVENT'
+                    ].join('\r\n'));
+                }
+            }
+
+            if (events.length === 0) {
+                showModal(
+                    'ไม่มีวันทำงานในเดือนนี้',
+                    `ไม่พบรายการเวรที่มีเวลาเข้างานในเดือน${THAI_MONTHS[month]} ${year + 543} (วันหยุดจะไม่ถูกส่งเข้าปฏิทิน)`,
+                    [{ text: 'ตกลง', class: 'bg-indigo-600 text-white', onClick: closeModal }]
+                );
+                return;
+            }
+
+            // โครงสร้างมาตรฐานไฟล์ iCalendar (.ics) พร้อม Timezone Asia/Bangkok
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Thai Shift Schedule App//TH',
+                'CALSCALE:GREGORIAN',
+                'BEGIN:VTIMEZONE',
+                'TZID:Asia/Bangkok',
+                'BEGIN:STANDARD',
+                'TZOFFSETFROM:+0700',
+                'TZOFFSETTO:+0700',
+                'TZNAME:+07',
+                'DTSTART:19700101T000000',
+                'END:STANDARD',
+                'END:VTIMEZONE',
+                ...events,
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            // สร้างไฟล์และสั่งดาวน์โหลด
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const monthStr = String(month + 1).padStart(2, '0');
+            link.href = url;
+            link.download = `ตารางเวร_${year + 543}_${monthStr}.ics`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        };
+
+        // ==========================================
+        // 9. การสลับแท็บและฟังก์ชันเสริม (UI Helpers)
+        // ==========================================
+        window.switchTab = function(tabName) {
+            const tabCal = document.getElementById('tab-calendar');
+            const tabSet = document.getElementById('tab-settings');
+            const navCal = document.getElementById('nav-calendar');
+            const navSet = document.getElementById('nav-settings');
+
+            if (tabName === 'calendar') {
+                tabCal.classList.remove('hidden');
+                tabSet.classList.add('hidden');
+                
+                navCal.className = 'flex-1 py-3.5 px-2 flex flex-col items-center justify-center gap-1 text-indigo-600 bg-indigo-50/60 font-bold transition';
+                navSet.className = 'flex-1 py-3.5 px-2 flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-gray-800 font-bold transition';
+                renderAll();
+            } else {
+                tabCal.classList.add('hidden');
+                tabSet.classList.remove('hidden');
+                
+                navSet.className = 'flex-1 py-3.5 px-2 flex flex-col items-center justify-center gap-1 text-indigo-600 bg-indigo-50/60 font-bold transition';
+                navCal.className = 'flex-1 py-3.5 px-2 flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-gray-800 font-bold transition';
+                
+                // อัปเดตวันที่เริ่มต้นในช่อง input ให้ตรงกับข้อมูลปัจจุบัน
+                document.getElementById('pattern-start-date').value = state.userData.patternStartDate || formatDateKey(getLocalDateObj());
+                renderAll();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        function showModal(title, message, buttons) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const btnContainer = document.getElementById('modal-buttons');
+            btnContainer.innerHTML = '';
+
+            buttons.forEach(b => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = b.text;
+                btn.className = `py-3 px-5 rounded-2xl font-bold text-base transition active:scale-95 ${b.class}`;
+                btn.onclick = b.onClick;
+                btnContainer.appendChild(btn);
+            });
+
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('DOMContentLoaded', () => {
+            initApp();
+        });
+    </script>
+
+</body></html>
