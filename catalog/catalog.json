@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "generated": "2026-12-08T14:00:01.656Z",
+ "generated": "2026-12-08T14:00:46.082Z",
  "lib": {
-  "version": "ab314e528f09",
-  "url": "bundles/lib-ab314e528f09.zip",
-  "sha256": "ab314e528f09526b46e3073b31d74a27cdbaa5bd6c3755dc2f893478bd5fc6a8",
-  "size": 2921766
+  "version": "afafbb1fc791",
+  "url": "bundles/lib-afafbb1fc791.zip",
+  "sha256": "afafbb1fc7917861edb5da13f87390285d16af414c835f1de6cf74f9d1648ccf",
+  "size": 3554078
  },
  "apps": [
   {
@@ -547,6 +547,28 @@
    "added": "2026-12-08",
    "code": "https://github.com/jabmueai/jabmue-apps/blob/main/shift/index.html",
    "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/shift/prompt.txt"
+  },
+  {
+   "id": "expense",
+   "name": "จดรายจ่ายรายวัน",
+   "emoji": "💰",
+   "cat": "money",
+   "ep": "ตอน 22",
+   "desc": "จดรายจ่ายแยกหมวดและช่องทางจ่าย ดูสรุปรายเดือน",
+   "art": "money_bag",
+   "bg": [
+    "#DCFCE7",
+    "#BBF7D0"
+   ],
+   "clip": "https://www.youtube.com/@jabmueai",
+   "version": "7eb4b54e3d6c",
+   "url": "bundles/expense-7eb4b54e3d6c.zip",
+   "sha256": "7eb4b54e3d6c7bf62f1f090e9e48a0624e2e522d0111ad4991cc107b026ab41f",
+   "size": 20059,
+   "icon": "icons/expense-496ac750.png",
+   "added": "2026-12-08",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/expense/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/expense/prompt.txt"
   }
  ]
 }
