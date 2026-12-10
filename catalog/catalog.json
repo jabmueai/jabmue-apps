@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-08T14:02:18.589Z",
+ "generated": "2026-12-10T11:22:14.078Z",
  "lib": {
   "version": "afafbb1fc791",
   "url": "bundles/lib-afafbb1fc791.zip",
@@ -572,7 +572,7 @@
   },
   {
    "id": "appointments",
-   "name": "ตารางจองคิวร้านค้า",
+   "name": "ตารางจองคิวร้าน",
    "emoji": "📅",
    "cat": "home",
    "ep": "ตอน 23",
