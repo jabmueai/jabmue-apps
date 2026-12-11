@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>รายการซื้อของ &amp; เมนูสัปดาห์</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ภาษาไทย Prompt ที่อ่านง่ายและทันสมัย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- โหลด Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+        /* ซ่อน Scrollbar แต่ยังเลื่อนได้ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin 1.5s linear infinite;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.inset-x-4{left:1rem;right:1rem}.bottom-0{bottom:0px}.top-0{top:0px}.top-5{top:1.25rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-px{height:1px}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-16{width:4rem}.w-3{width:0.75rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-full{width:100%}.w-8{width:2rem}.min-w-0{min-width:0px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-orange-100{--tw-border-opacity:1;border-color:rgb(255 237 213 / var(--tw-border-opacity, 1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170 / var(--tw-border-opacity, 1))}.border-orange-300{--tw-border-opacity:1;border-color:rgb(253 186 116 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-orange-400{--tw-border-opacity:1;border-color:rgb(251 146 60 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-t-orange-500{--tw-border-opacity:1;border-top-color:rgb(249 115 22 / var(--tw-border-opacity, 1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-900\/30{background-color:rgb(120 53 15 / 0.3)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.bg-orange-50\/60{background-color:rgb(255 247 237 / 0.6)}.bg-orange-500{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-orange-400{--tw-bg-opacity:1;background-color:rgb(251 146 60 / var(--tw-bg-opacity, 1))}.bg-orange-50\/50{background-color:rgb(255 247 237 / 0.5)}.bg-pink-400{--tw-bg-opacity:1;background-color:rgb(244 114 182 / var(--tw-bg-opacity, 1))}.bg-purple-400{--tw-bg-opacity:1;background-color:rgb(192 132 252 / var(--tw-bg-opacity, 1))}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-orange-500{--tw-gradient-from:#f97316 var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.stroke-\[3\]{stroke-width:3}.p-0{padding:0px}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-28{padding-bottom:7rem}.pb-3{padding-bottom:0.75rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-orange-100{--tw-text-opacity:1;color:rgb(255 237 213 / var(--tw-text-opacity, 1))}.text-orange-500{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-orange-950{--tw-text-opacity:1;color:rgb(67 20 7 / var(--tw-text-opacity, 1))}.text-pink-950{--tw-text-opacity:1;color:rgb(80 7 36 / var(--tw-text-opacity, 1))}.text-purple-950{--tw-text-opacity:1;color:rgb(59 7 100 / var(--tw-text-opacity, 1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25 / var(--tw-text-opacity, 1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-yellow-950{--tw-text-opacity:1;color:rgb(66 32 6 / var(--tw-text-opacity, 1))}.opacity-75{opacity:0.75}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_20px_rgba\(0\2c 0\2c 0\2c 0\.06\)\]{--tw-shadow:0 -4px 20px rgba(0,0,0,0.06);--tw-shadow-colored:0 -4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-200{--tw-shadow-color:#a7f3d0;--tw-shadow:var(--tw-shadow-colored)}.shadow-orange-200{--tw-shadow-color:#fed7aa;--tw-shadow:var(--tw-shadow-colored)}.shadow-rose-200{--tw-shadow-color:#fecdd3;--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-orange-200:hover{--tw-border-opacity:1;border-color:rgb(254 215 170 / var(--tw-border-opacity, 1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-600:hover{--tw-bg-opacity:1;background-color:rgb(234 88 12 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-200:hover{--tw-bg-opacity:1;background-color:rgb(254 205 211 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-600:hover{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-50\/70:hover{background-color:rgb(255 247 237 / 0.7)}.hover\:text-rose-500:hover{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:border-orange-500:focus{--tw-border-opacity:1;border-color:rgb(249 115 22 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-orange-50:active{--tw-bg-opacity:1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:w-auto{width:auto}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}.sm\:text-left{text-align:left}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}</style></head>
+<body class="bg-orange-50/60 text-slate-800 min-h-screen flex flex-col select-none">
+
+    <!-- หน้าจอโหลดข้อมูล (แสดงตอนเริ่มต้น) -->
+    <div id="loading-screen" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center hidden">
+        <div class="w-16 h-16 border-4 border-orange-200 border-t-orange-500 rounded-full animate-spin mb-4"></div>
+        <h2 class="text-2xl font-bold text-slate-800">กำลังโหลดข้อมูล...</h2>
+        <p class="text-slate-500 text-lg mt-1">กรุณารอสักครู่</p>
+    </div>
+
+    <!-- แถบแจ้งเตือนโหมดตัวอย่าง (Sample Mode Banner) -->
+    <div id="sample-banner" class="hidden bg-amber-300 border-b-2 border-amber-400 px-4 py-3 shadow-sm sticky top-0 z-30">
+        <div class="max-w-lg mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-amber-950 font-bold text-base sm:text-lg text-center sm:text-left">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-triangle" aria-hidden="true" class="lucide lucide-alert-triangle w-6 h-6 shrink-0 text-amber-800"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                <span>นี่คือข้อมูลตัวอย่าง ยังไม่ใช่ข้อมูลของคุณ</span>
+            </div>
+            <button onclick="startMyOwnData()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition text-white font-bold text-lg px-5 py-2.5 rounded-2xl shadow-md flex items-center justify-center gap-2 shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-5 h-5"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                <span>เริ่มใช้งานของฉัน</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ส่วนหัวแอป -->
+    <header class="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-5 py-4 shadow-md">
+        <div class="max-w-lg mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2.5 rounded-2xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-basket" aria-hidden="true" class="lucide lucide-shopping-basket w-7 h-7 text-white"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>
+                </div>
+                <div>
+                    <h1 id="header-title" class="text-2xl font-bold tracking-tight">รายการซื้อของ</h1>
+                    <p id="header-subtitle" class="text-orange-100 text-sm font-medium">จดง่าย ซื้อครบ ไม่ลืมของ</p>
+                </div>
+            </div>
+            <span id="mode-badge" class="hidden bg-amber-900/30 text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/30">
+                โหมดตัวอย่าง
+            </span>
+        </div>
+    </header>
+
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-5 pb-28">
+
+        <!-- ==================== หน้า 1: ซื้อของ ==================== -->
+        <section id="tab-shopping" class="space-y-5">
+            
+            <!-- กล่องเพิ่มรายการ -->
+            <form onsubmit="handleAddShoppingItem(event)" class="bg-white p-4 rounded-3xl shadow-sm border border-orange-100 space-y-3">
+                <label for="shopping-input" class="block text-lg font-bold text-slate-700">เพิ่มของที่ต้องซื้อ</label>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input type="text" id="shopping-input" placeholder="เช่น ไข่ไก่, น้ำปลา, หมูสับ..." class="flex-1 bg-slate-50 border-2 border-slate-200 focus:border-orange-500 focus:bg-white rounded-2xl px-4 py-3.5 text-xl outline-none transition" autocomplete="off" style="">
+                    <button type="submit" class="bg-orange-500 hover:bg-orange-600 active:scale-95 transition text-white font-bold text-xl px-6 py-3.5 rounded-2xl shadow-md shadow-orange-200 flex items-center justify-center gap-2 shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" aria-hidden="true" class="lucide lucide-plus w-6 h-6 stroke-[3]"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                        <span>เพิ่ม</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- แถบสถานะจำนวนคงเหลือ & ปุ่มลบที่ซื้อแล้ว -->
+            <div class="flex items-center justify-between bg-white px-4 py-3.5 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+                    <span id="remaining-count" class="text-lg font-bold text-slate-700">เหลืออีก 4 อย่าง</span>
+                </div>
+                <button id="clear-bought-btn" onclick="clearBoughtItems()" class="hidden bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-700 font-bold text-base px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2 w-4 h-4"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span>ลบที่ซื้อแล้ว</span>
+                </button>
+            </div>
+
+            <!-- คำแนะนำเมื่อรายการว่างเปล่า -->
+            <div id="empty-shopping-guide" class="hidden bg-white border-2 border-dashed border-orange-300 rounded-3xl p-7 text-center space-y-3">
+                <div class="w-16 h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="list-plus" aria-hidden="true" class="lucide lucide-list-plus w-9 h-9"><path d="M16 5H3"></path><path d="M11 12H3"></path><path d="M16 19H3"></path><path d="M18 9v6"></path><path d="M21 12h-6"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">ยังไม่มีรายการซื้อของ</h3>
+                <p class="text-slate-600 text-lg leading-relaxed">
+                    พิมพ์ชื่อของในช่องด้านบน แล้วกดปุ่ม <span class="font-bold text-orange-600">"+ เพิ่ม"</span> เพื่อเริ่มจดรายการแรกของคุณได้เลย!
+                </p>
+            </div>
+
+            <!-- รายการที่ยังไม่ได้ซื้อ -->
+            <div id="unbought-list" class="space-y-2.5"></div>
+
+            <!-- รายการที่ซื้อแล้ว (ขีดฆ่า ย้ายลงล่าง) -->
+            <div id="bought-section" class="hidden pt-3 space-y-2.5">
+                <div class="flex items-center gap-2 px-1">
+                    <span class="text-sm font-bold text-slate-400 uppercase tracking-wider">ซื้อแล้ว</span>
+                    <div class="h-px bg-slate-200 flex-1"></div>
+                </div>
+                <div id="bought-list" class="space-y-2 opacity-75"></div>
+            </div>
+        </section>
+
+        <!-- ==================== หน้า 2: เมนูสัปดาห์ ==================== -->
+        <section id="tab-meals" class="hidden space-y-4">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center gap-3 text-emerald-900">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="info" aria-hidden="true" class="lucide lucide-info w-6 h-6 text-emerald-600 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                <p class="text-base font-medium">กดที่มื้ออาหารเพื่อพิมพ์ชื่อเมนู และส่งวัตถุดิบไปหน้าซื้อของได้ทันที</p>
+            </div>
+
+            <!-- รายการ 7 วัน จันทร์ - อาทิตย์ -->
+            <div id="weekly-meals-container" class="space-y-4"></div>
+        </section>
+
+        <!-- ==================== หน้า 3: ตั้งค่า ==================== -->
+        <section id="tab-settings" class="hidden space-y-5">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-indigo-100 text-indigo-600 p-3 rounded-2xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check w-7 h-7"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">ข้อมูลส่วนตัวของคุณ</h2>
+                        <p class="text-slate-500 text-base">บันทึกอัตโนมัติ แยกเฉพาะเครื่องของคุณ</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <p class="text-xs text-slate-400 font-medium mb-1">รหัสผู้ใช้งานส่วนตัว (User ID)</p>
+                    <p id="display-user-id" class="text-sm font-mono text-slate-700 break-all"></p>
+                </div>
+            </div>
+
+            <!-- ปุ่มจัดการข้อมูล -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-4">
+                <h3 class="text-lg font-bold text-slate-700">จัดการข้อมูลในแอป</h3>
+                
+                <button onclick="viewSampleAgain()" class="w-full bg-amber-400 hover:bg-amber-500 active:scale-95 transition text-amber-950 font-bold text-xl py-4 px-5 rounded-2xl shadow-sm flex items-center justify-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="eye" aria-hidden="true" class="lucide lucide-eye w-6 h-6"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span>ดูข้อมูลตัวอย่างอีกครั้ง</span>
+                </button>
+
+                <button onclick="openClearAllModal()" class="w-full bg-rose-500 hover:bg-rose-600 active:scale-95 transition text-white font-bold text-xl py-4 px-5 rounded-2xl shadow-md shadow-rose-200 flex items-center justify-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2 w-6 h-6"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span>ล้างข้อมูลทั้งหมด</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- แถบนำทางด้านล่าง (Bottom Navigation Bar) -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] z-30 pb-safe">
+        <div class="max-w-lg mx-auto grid grid-cols-3 p-2 gap-1.5">
+            <button onclick="switchTab('shopping')" id="nav-shopping" class="nav-btn flex flex-col items-center justify-center py-2.5 rounded-2xl bg-orange-500 text-white font-bold transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-cart" aria-hidden="true" class="lucide lucide-shopping-cart w-6 h-6 mb-1"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"></path><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"></path><circle cx="18" cy="20" r="2"></circle><circle cx="8" cy="20" r="2"></circle></svg>
+                <span class="text-base">ซื้อของ</span>
+            </button>
+            <button onclick="switchTab('meals')" id="nav-meals" class="nav-btn flex flex-col items-center justify-center py-2.5 rounded-2xl text-slate-500 hover:bg-slate-100 font-bold transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-days" aria-hidden="true" class="lucide lucide-calendar-days w-6 h-6 mb-1"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg>
+                <span class="text-base">เมนูสัปดาห์</span>
+            </button>
+            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center justify-center py-2.5 rounded-2xl text-slate-500 hover:bg-slate-100 font-bold transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="settings" aria-hidden="true" class="lucide lucide-settings w-6 h-6 mb-1"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span class="text-base">ตั้งค่า</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== Modal แก้ไขเมนู & ส่งวัตถุดิบ ==================== -->
+    <div id="meal-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 space-y-5 shadow-2xl animate-slide-up">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <span id="modal-day-badge" class="text-sm font-bold text-orange-600 bg-orange-100 px-3 py-1 rounded-full">วันจันทร์</span>
+                    <h3 id="modal-meal-title" class="text-2xl font-bold text-slate-800 mt-1">มื้อเช้า</h3>
+                </div>
+                <button onclick="closeMealModal()" class="p-2.5 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-6 h-6"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- ช่องพิมพ์ชื่อเมนู -->
+            <div class="space-y-2">
+                <label class="block text-lg font-bold text-slate-700">ชื่อเมนูอาหาร</label>
+                <input type="text" id="modal-meal-input" placeholder="เช่น ข้าวผัดกะเพราไข่ดาว..." class="w-full bg-slate-50 border-2 border-slate-200 focus:border-orange-500 focus:bg-white rounded-2xl px-4 py-3.5 text-xl outline-none" style="">
+            </div>
+
+            <!-- ส่วนส่งวัตถุดิบไปซื้อของ -->
+            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl space-y-3">
+                <label class="block text-lg font-bold text-emerald-900 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="carrot" aria-hidden="true" class="lucide lucide-carrot w-5 h-5 text-emerald-600"><path d="M15 16a1 1 0 0 0-7-7q-4 4-5.987 12.385a.5.5 0 0 0 .602.602Q11 20 15 16l-3-3"></path><path d="M15 9q4 4 7 0-3-4-7 0 4-4 0-7-4 3 0 7"></path><path d="m8 15-2.58-2.58"></path></svg>
+                    <span>วัตถุดิบที่ต้องซื้อ (คั่นด้วยจุลภาค ,)</span>
+                </label>
+                <input type="text" id="modal-ingredients-input" placeholder="เช่น หมูสับ, ใบกะเพรา, พริก, ไข่ไก่" class="w-full bg-white border-2 border-emerald-200 focus:border-emerald-500 rounded-2xl px-4 py-3 text-lg outline-none" style="">
+                <button type="button" onclick="sendIngredientsToShopping()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition text-white font-bold text-lg py-3.5 px-4 rounded-2xl shadow-md shadow-emerald-200 flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-cart" aria-hidden="true" class="lucide lucide-shopping-cart w-5 h-5"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"></path><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"></path><circle cx="18" cy="20" r="2"></circle><circle cx="8" cy="20" r="2"></circle></svg>
+                    <span>ส่งวัตถุดิบไปซื้อของ</span>
+                </button>
+            </div>
+
+            <!-- ปุ่มบันทึกเมนู -->
+            <div class="flex gap-3 pt-1">
+                <button onclick="closeMealModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xl py-4 rounded-2xl transition">
+                    ยกเลิก
+                </button>
+                <button onclick="saveMealFromModal()" class="flex-1 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-bold text-xl py-4 rounded-2xl shadow-md shadow-orange-200 transition">
+                    บันทึกเมนู
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Modal ยืนยันการล้างข้อมูลทั้งหมด ==================== -->
+    <div id="confirm-clear-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-5 shadow-2xl text-center">
+            <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-octagon" aria-hidden="true" class="lucide lucide-alert-octagon w-9 h-9"><path d="M12 16h.01"></path><path d="M12 8v4"></path><path d="M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"></path></svg>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-2xl font-bold text-slate-800">ยืนยันล้างข้อมูลทั้งหมด?</h3>
+                <p class="text-slate-600 text-lg">รายการซื้อของและเมนูสัปดาห์ของคุณทั้งหมดจะถูกลบออกและกู้คืนไม่ได้</p>
+            </div>
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeClearAllModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xl py-4 rounded-2xl transition">
+                    ยกเลิก
+                </button>
+                <button onclick="confirmClearAllData()" class="flex-1 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xl py-4 rounded-2xl shadow-md transition">
+                    ลบทั้งหมด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast แจ้งเตือนสั้นๆ ด้านบน -->
+    <div id="toast-box" class="hidden fixed top-5 inset-x-4 max-w-md mx-auto bg-slate-800 text-white px-5 py-3.5 rounded-2xl shadow-xl z-50 flex items-center gap-3 text-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" id="toast-icon" class="lucide lucide-check-circle-2 w-6 h-6 text-emerald-400 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+        <span id="toast-message">บันทึกเรียบร้อย</span>
+    </div>
+
+    <!-- Firebase SDK & Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ตัวแปรระบบ Firebase
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        
+        let app, auth, db;
+        let currentUser = null;
+        let unsubscribeSnapshot = null;
+
+        // ข้อมูลคงที่สำหรับวันและมื้ออาหาร
+        const DAYS = [
+            { key: 'mon', name: 'วันจันทร์', color: 'bg-yellow-400 text-yellow-950' },
+            { key: 'tue', name: 'วันอังคาร', color: 'bg-pink-400 text-pink-950' },
+            { key: 'wed', name: 'วันพุธ', color: 'bg-emerald-400 text-emerald-950' },
+            { key: 'thu', name: 'วันพฤหัสบดี', color: 'bg-orange-400 text-orange-950' },
+            { key: 'fri', name: 'วันศุกร์', color: 'bg-sky-400 text-sky-950' },
+            { key: 'sat', name: 'วันเสาร์', color: 'bg-purple-400 text-purple-950' },
+            { key: 'sun', name: 'วันอาทิตย์', color: 'bg-rose-400 text-rose-950' }
+        ];
+
+        const MEALS = [
+            { key: 'breakfast', label: 'เช้า', icon: 'sunrise' },
+            { key: 'lunch', label: 'เที่ยง', icon: 'sun' },
+            { key: 'dinner', label: 'เย็น', icon: 'moon' }
+        ];
+
+        // ข้อมูลตัวอย่าง (ไม่บันทึกลงฐานข้อมูล)
+        const SAMPLE_DATA = {
+            shoppingItems: [
+                { id: 's1', name: 'ไข่ไก่ 1 แผง', bought: false },
+                { id: 's2', name: 'หมูสับ 500 กรัม', bought: false },
+                { id: 's3', name: 'ใบกะเพรา', bought: false },
+                { id: 's4', name: 'พริกขี้หนูและกระเทียม', bought: false },
+                { id: 's5', name: 'ข้าวหอมมะลิ 5 กก.', bought: true },
+                { id: 's6', name: 'น้ำปลาแท้', bought: true }
+            ],
+            meals: {
+                mon: { breakfast: 'โจ๊กหมูสับใส่ไข่', lunch: 'ข้าวกะเพราหมูสับไข่ดาว', dinner: 'ต้มจืดเต้าหู้หมูสับ' },
+                tue: { breakfast: 'แซนด์วิชทูน่า', lunch: 'ก๋วยเตี๋ยวเส้นเล็กน้ำใส', dinner: 'ปลาทูทอด + น้ำพริกกะปิ' },
+                wed: { breakfast: 'ข้าวต้มกุ้ง', lunch: 'ข้าวผัดอเมริกัน', dinner: 'แกงเขียวหวานไก่' },
+                thu: { breakfast: 'ไข่กระทะ + ขนมปัง', lunch: 'ผัดซีอิ๊วหมู', dinner: 'ยำวุ้นเส้นทะเล' },
+                fri: { breakfast: 'น้ำเต้าหู้ + ปาท่องโก๋', lunch: 'ข้าวมันไก่ต้ม', dinner: 'หมูกระทะทำเองที่บ้าน' },
+                sat: { breakfast: 'แพนเค้กกล้วยหอม', lunch: 'ส้มตำไทย + ไก่ย่าง', dinner: 'ต้มยำกุ้งน้ำข้น' },
+                sun: { breakfast: 'ข้าวเหนียวหมูปิ้ง', lunch: 'ราดหน้าหมูหมัก', dinner: 'ไข่เจียวหมูสับ + แกงส้ม' }
+            }
+        };
+
+        // สถานะของแอปพลิเคชัน
+        let appState = {
+            isSampleMode: false,
+            shoppingItems: [],
+            meals: {},
+            editingDay: null,
+            editingMeal: null,
+            currentTab: 'shopping'
+        };
+
+        // ฟังก์ชันเริ่มต้นระบบ
+        async function initApp() {
+            lucide.createIcons();
+
+            if (!firebaseConfig) {
+                // กรณีรันนอกสภาพแวดล้อมที่มี Firebase Config
+                enterSampleMode(false);
+                hideLoading();
+                return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // ทำตามกฎ: ล็อกอินให้เสร็จก่อนทำคำสั่งฐานข้อมูลใดๆ
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                if (currentUser) {
+                    document.getElementById('display-user-id').textContent = currentUser.uid;
+                    await checkInitialUserData();
+                } else {
+                    throw new Error("ไม่สามารถยืนยันตัวตนได้");
+                }
+            } catch (error) {
+                console.error("Init error:", error);
+                showToast("เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล", "error");
+                enterSampleMode(false);
+                hideLoading();
+            }
+        }
+
+        // ตรวจสอบว่าผู้ใช้เคยมีข้อมูลในฐานข้อมูลหรือยัง
+        async function checkInitialUserData() {
+            if (!currentUser) return;
+
+            const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'plannerData', 'main');
+            
+            try {
+                const docSnap = await getDoc(userDocRef);
+                
+                if (!docSnap.exists()) {
+                    // เปิดครั้งแรก: แสดงข้อมูลตัวอย่างโดยไม่บันทึกลงฐานข้อมูล
+                    enterSampleMode(false);
+                    hideLoading();
+                } else {
+                    // มีข้อมูลอยู่แล้ว: โหลดข้อมูลจริงและฟังการเปลี่ยนแปลงแบบเรียลไทม์
+                    subscribeToUserData();
+                }
+            } catch (err) {
+                console.error("Error checking user data:", err);
+                enterSampleMode(false);
+                hideLoading();
+            }
+        }
+
+        // เชื่อมต่อฐานข้อมูลแบบเรียลไทม์
+        function subscribeToUserData() {
+            if (!currentUser) return;
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+            const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'plannerData', 'main');
+
+            unsubscribeSnapshot = onSnapshot(userDocRef, (docSnap) => {
+                appState.isSampleMode = false;
+                updateSampleBannerUI();
+
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    appState.shoppingItems = Array.isArray(data.shoppingItems) ? data.shoppingItems : [];
+                    appState.meals = data.meals && typeof data.meals === 'object' ? data.meals : {};
+                } else {
+                    appState.shoppingItems = [];
+                    appState.meals = {};
+                }
+
+                renderAll();
+                hideLoading();
+            }, (error) => {
+                console.error("Snapshot error:", error);
+                showToast("ไม่สามารถซิงค์ข้อมูลได้", "error");
+                hideLoading();
+            });
+        }
+
+        // บันทึกข้อมูลลง Firestore (ทำงานเฉพาะเมื่อไม่ได้อยู่ในโหมดตัวอย่าง)
+        async function saveUserData() {
+            if (appState.isSampleMode) return;
+            if (!currentUser || !db) return;
+
+            try {
+                const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'plannerData', 'main');
+                await setDoc(userDocRef, {
+                    shoppingItems: appState.shoppingItems,
+                    meals: appState.meals,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (error) {
+                console.error("Save error:", error);
+                showToast("บันทึกข้อมูลไม่สำเร็จ กรุณาลองใหม่", "error");
+            }
+        }
+
+        // เข้าสู่โหมดแสดงข้อมูลตัวอย่าง
+        function enterSampleMode(fromSettings = false) {
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+            appState.isSampleMode = true;
+            // คัดลอกข้อมูลตัวอย่างแบบ Deep Clone
+            appState.shoppingItems = JSON.parse(JSON.stringify(SAMPLE_DATA.shoppingItems));
+            appState.meals = JSON.parse(JSON.stringify(SAMPLE_DATA.meals));
+            
+            updateSampleBannerUI();
+            renderAll();
+
+            if (fromSettings) {
+                switchTab('shopping');
+                showToast("กำลังแสดงข้อมูลตัวอย่าง");
+            }
+        }
+
+        // กดปุ่ม "เริ่มใช้งานของฉัน" จากแถบตัวอย่าง
+        window.startMyOwnData = async function() {
+            if (!currentUser && firebaseConfig) {
+                showToast("กำลังเตรียมพื้นที่ส่วนตัว...", "info");
+                return;
+            }
+
+            // ล้างตัวอย่าง เริ่มจากว่างเปล่า
+            appState.isSampleMode = false;
+            appState.shoppingItems = [];
+            appState.meals = {};
+            updateSampleBannerUI();
+            renderAll();
+
+            // สร้างเอกสารเปล่าในฐานข้อมูลเพื่อจำว่าผู้ใช้เริ่มใช้งานแล้ว
+            await saveUserData();
+            subscribeToUserData();
+            
+            switchTab('shopping');
+            showToast("เริ่มใช้งานพื้นที่ส่วนตัวของคุณแล้ว!");
+        };
+
+        window.viewSampleAgain = function() {
+            enterSampleMode(true);
+        };
+
+        function updateSampleBannerUI() {
+            const banner = document.getElementById('sample-banner');
+            const badge = document.getElementById('mode-badge');
+            if (appState.isSampleMode) {
+                banner.classList.remove('hidden');
+                badge.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+                badge.classList.add('hidden');
+            }
+        }
+
+        function hideLoading() {
+            document.getElementById('loading-screen').classList.add('hidden');
+        }
+
+        // ==================== การจัดการหน้าซื้อของ ====================
+        window.handleAddShoppingItem = async function(e) {
+            e.preventDefault();
+            const input = document.getElementById('shopping-input');
+            const rawName = input.value.trim();
+            if (!rawName) return;
+
+            const newItem = {
+                id: 'item_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+                name: rawName,
+                bought: false
+            };
+
+            appState.shoppingItems.unshift(newItem);
+            input.value = '';
+            renderShoppingList();
+            await saveUserData();
+        };
+
+        window.toggleShoppingItem = async function(id) {
+            const item = appState.shoppingItems.find(i => i.id === id);
+            if (!item) return;
+
+            item.bought = !item.bought;
+            renderShoppingList();
+            await saveUserData();
+        };
+
+        window.deleteSingleShoppingItem = async function(id, event) {
+            event.stopPropagation();
+            appState.shoppingItems = appState.shoppingItems.filter(i => i.id !== id);
+            renderShoppingList();
+            await saveUserData();
+        };
+
+        window.clearBoughtItems = async function() {
+            appState.shoppingItems = appState.shoppingItems.filter(i => !i.bought);
+            renderShoppingList();
+            await saveUserData();
+            showToast("ลบรายการที่ซื้อแล้วเรียบร้อย");
+        };
+
+        function renderShoppingList() {
+            const unboughtListEl = document.getElementById('unbought-list');
+            const boughtListEl = document.getElementById('bought-list');
+            const boughtSectionEl = document.getElementById('bought-section');
+            const remainingCountEl = document.getElementById('remaining-count');
+            const clearBoughtBtn = document.getElementById('clear-bought-btn');
+            const emptyGuideEl = document.getElementById('empty-shopping-guide');
+
+            const unbought = appState.shoppingItems.filter(i => !i.bought);
+            const bought = appState.shoppingItems.filter(i => i.bought);
+
+            // อัปเดตตัวเลขคงเหลือ
+            remainingCountEl.textContent = `เหลืออีก ${unbought.length} อย่าง`;
+
+            // แสดง/ซ่อนปุ่ม "ลบที่ซื้อแล้ว"
+            if (bought.length > 0) {
+                clearBoughtBtn.classList.remove('hidden');
+                boughtSectionEl.classList.remove('hidden');
+            } else {
+                clearBoughtBtn.classList.add('hidden');
+                boughtSectionEl.classList.add('hidden');
+            }
+
+            // แสดงคำแนะนำหากไม่มีรายการเลย
+            if (appState.shoppingItems.length === 0) {
+                emptyGuideEl.classList.remove('hidden');
+            } else {
+                emptyGuideEl.classList.add('hidden');
+            }
+
+            // วาดรายการที่ยังไม่ซื้อ
+            unboughtListEl.innerHTML = unbought.map(item => `
+                <div onclick="toggleShoppingItem('${item.id}')" class="bg-white active:bg-orange-50 border-2 border-slate-100 hover:border-orange-200 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 cursor-pointer transition">
+                    <div class="flex items-center gap-4 flex-1 min-w-0">
+                        <div class="w-8 h-8 rounded-xl border-2 border-orange-400 bg-orange-50/50 flex items-center justify-center shrink-0"></div>
+                        <span class="text-xl font-semibold text-slate-800 break-words">${escapeHTML(item.name)}</span>
+                    </div>
+                    <button onclick="deleteSingleShoppingItem('${item.id}', event)" class="p-2 text-slate-300 hover:text-rose-500 rounded-xl transition shrink-0" title="ลบรายการนี้">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            // วาดรายการที่ซื้อแล้ว (ขีดฆ่า ย้ายลงล่าง)
+            boughtListEl.innerHTML = bought.map(item => `
+                <div onclick="toggleShoppingItem('${item.id}')" class="bg-slate-100 border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer transition">
+                    <div class="flex items-center gap-4 flex-1 min-w-0">
+                        <div class="w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="check" class="w-5 h-5 stroke-[3]"></i>
+                        </div>
+                        <span class="text-xl font-medium text-slate-500 line-through break-words">${escapeHTML(item.name)}</span>
+                    </div>
+                    <button onclick="deleteSingleShoppingItem('${item.id}', event)" class="p-2 text-slate-400 hover:text-rose-500 rounded-xl transition shrink-0" title="ลบรายการนี้">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==================== การจัดการหน้าเมนูสัปดาห์ ====================
+        function renderWeeklyMeals() {
+            const container = document.getElementById('weekly-meals-container');
+            
+            container.innerHTML = DAYS.map(day => {
+                const dayMeals = appState.meals[day.key] || {};
+                
+                const mealsHtml = MEALS.map(meal => {
+                    const dishName = dayMeals[meal.key] || '';
+                    return `
+                        <button 
+                            onclick="openMealModal('${day.key}', '${meal.key}')" 
+                            class="w-full text-left bg-slate-50 hover:bg-orange-50/70 active:scale-[0.99] border border-slate-200/80 rounded-2xl p-3.5 transition flex items-center justify-between gap-3"
+                        >
+                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                                <span class="bg-white border border-slate-200 text-slate-600 font-bold text-sm px-3 py-1.5 rounded-xl shrink-0 w-16 text-center shadow-2xs">
+                                    ${meal.label}
+                                </span>
+                                ${dishName 
+                                    ? `<span class="text-lg font-bold text-slate-800 truncate">${escapeHTML(dishName)}</span>`
+                                    : `<span class="text-base text-slate-400 italic">แตะเพื่อใส่เมนู...</span>`
+                                }
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0"></i>
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                        <div class="${day.color} px-5 py-3 flex items-center justify-between">
+                            <h3 class="text-xl font-bold">${day.name}</h3>
+                            <i data-lucide="utensils" class="w-5 h-5 opacity-75"></i>
+                        </div>
+                        <div class="p-3.5 space-y-2.5">
+                            ${mealsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // เปิด Modal แก้ไขเมนู
+        window.openMealModal = function(dayKey, mealKey) {
+            appState.editingDay = dayKey;
+            appState.editingMeal = mealKey;
+
+            const dayObj = DAYS.find(d => d.key === dayKey);
+            const mealObj = MEALS.find(m => m.key === mealKey);
+            const currentDish = (appState.meals[dayKey] && appState.meals[dayKey][mealKey]) || '';
+
+            document.getElementById('modal-day-badge').textContent = dayObj.name;
+            document.getElementById('modal-meal-title').textContent = `มื้อ${mealObj.label}`;
+            document.getElementById('modal-meal-input').value = currentDish;
+            document.getElementById('modal-ingredients-input').value = '';
+
+            document.getElementById('meal-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('modal-meal-input').focus(), 100);
+        };
+
+        window.closeMealModal = function() {
+            document.getElementById('meal-modal').classList.add('hidden');
+            appState.editingDay = null;
+            appState.editingMeal = null;
+        };
+
+        // บันทึกชื่อเมนูลงตารางสัปดาห์
+        window.saveMealFromModal = async function() {
+            const { editingDay, editingMeal } = appState;
+            if (!editingDay || !editingMeal) return;
+
+            const dishName = document.getElementById('modal-meal-input').value.trim();
+            
+            if (!appState.meals[editingDay]) {
+                appState.meals[editingDay] = {};
+            }
+            appState.meals[editingDay][editingMeal] = dishName;
+
+            renderWeeklyMeals();
+            closeMealModal();
+            await saveUserData();
+            showToast("บันทึกเมนูเรียบร้อย");
+        };
+
+        // ส่งวัตถุดิบไปหน้าซื้อของ (คั่นด้วยจุลภาค และไม่เพิ่มซ้ำ)
+        window.sendIngredientsToShopping = async function() {
+            const rawText = document.getElementById('modal-ingredients-input').value;
+            // แยกด้วยจุลภาค (ทั้ง , อังกฤษ และ ฯ เผื่อพิมพ์)
+            const ingredients = rawText
+                .split(/[,，]/)
+                .map(s => s.trim())
+                .filter(s => s.length > 0);
+
+            if (ingredients.length === 0) {
+                showToast("กรุณาพิมพ์ชื่อวัตถุดิบก่อน", "error");
+                return;
+            }
+
+            // ตรวจสอบรายชื่อที่มีอยู่แล้วในหน้าซื้อของ (เฉพาะที่ยังไม่ได้ซื้อ หรือทั้งหมดเพื่อกันซ้ำ)
+            const existingNames = new Set(
+                appState.shoppingItems
+                    .filter(item => !item.bought)
+                    .map(item => item.name.toLowerCase())
+            );
+
+            let addedCount = 0;
+            let skippedCount = 0;
+
+            ingredients.forEach(ing => {
+                if (!existingNames.has(ing.toLowerCase())) {
+                    appState.shoppingItems.unshift({
+                        id: 'item_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+                        name: ing,
+                        bought: false
+                    });
+                    existingNames.add(ing.toLowerCase());
+                    addedCount++;
+                } else {
+                    skippedCount++;
+                }
+            });
+
+            document.getElementById('modal-ingredients-input').value = '';
+            renderShoppingList();
+            await saveUserData();
+
+            if (addedCount > 0 && skippedCount > 0) {
+                showToast(`เพิ่ม ${addedCount} อย่าง (ข้ามที่ซ้ำ ${skippedCount} อย่าง)`);
+            } else if (addedCount > 0) {
+                showToast(`ส่งวัตถุดิบ ${addedCount} อย่างไปหน้าซื้อของแล้ว`);
+            } else {
+                showToast("วัตถุดิบทั้งหมดมีในรายการซื้อของอยู่แล้ว", "info");
+            }
+        };
+
+        // ==================== การล้างข้อมูลทั้งหมด ====================
+        window.openClearAllModal = function() {
+            document.getElementById('confirm-clear-modal').classList.remove('hidden');
+        };
+
+        window.closeClearAllModal = function() {
+            document.getElementById('confirm-clear-modal').classList.add('hidden');
+        };
+
+        window.confirmClearAllData = async function() {
+            appState.isSampleMode = false;
+            appState.shoppingItems = [];
+            appState.meals = {};
+            
+            updateSampleBannerUI();
+            renderAll();
+            closeClearAllModal();
+            
+            await saveUserData();
+            subscribeToUserData();
+            
+            switchTab('shopping');
+            showToast("ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว");
+        };
+
+        // ==================== การสลับแท็บและการแสดงผลทั่วไป ====================
+        window.switchTab = function(tabName) {
+            appState.currentTab = tabName;
+
+            // ซ่อนทุกหน้า
+            document.getElementById('tab-shopping').classList.add('hidden');
+            document.getElementById('tab-meals').classList.add('hidden');
+            document.getElementById('tab-settings').classList.add('hidden');
+
+            // รีเซ็ตปุ่มนำทาง
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-orange-500', 'text-white');
+                btn.classList.add('text-slate-500', 'hover:bg-slate-100');
+            });
+
+            // แสดงหน้าที่เลือก
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.remove('text-slate-500', 'hover:bg-slate-100');
+            activeBtn.classList.add('bg-orange-500', 'text-white');
+
+            // อัปเดตหัวข้อด้านบน
+            const titles = {
+                shopping: ['รายการซื้อของ', 'จดง่าย ซื้อครบ ไม่ลืมของ'],
+                meals: ['เมนูสัปดาห์', 'วางแผนมื้ออร่อย 7 วัน'],
+                settings: ['ตั้งค่า', 'จัดการข้อมูลส่วนตัวของคุณ']
+            };
+            document.getElementById('header-title').textContent = titles[tabName][0];
+            document.getElementById('header-subtitle').textContent = titles[tabName][1];
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        function renderAll() {
+            renderShoppingList();
+            renderWeeklyMeals();
+        }
+
+        // แจ้งเตือนแบบ Toast
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            try {
+                const toast = document.getElementById('toast-box');
+                const msgEl = document.getElementById('toast-message');
+                const iconEl = document.getElementById('toast-icon');
+
+                if (!toast || !msgEl) return;
+
+                msgEl.textContent = message;
+                
+                if (iconEl) {
+                    if (type === 'error') {
+                        iconEl.setAttribute('data-lucide', 'alert-circle');
+                        iconEl.setAttribute('class', 'w-6 h-6 text-rose-400 shrink-0');
+                    } else if (type === 'info') {
+                        iconEl.setAttribute('data-lucide', 'info');
+                        iconEl.setAttribute('class', 'w-6 h-6 text-amber-400 shrink-0');
+                    } else {
+                        iconEl.setAttribute('data-lucide', 'check-circle-2');
+                        iconEl.setAttribute('class', 'w-6 h-6 text-emerald-400 shrink-0');
+                    }
+                    lucide.createIcons();
+                }
+
+                toast.classList.remove('hidden');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3000);
+            } catch (err) {
+                console.error("Toast error:", err);
+            }
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // เริ่มทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+
+</body></html>
