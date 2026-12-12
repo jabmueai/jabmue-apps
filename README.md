@@ -39,6 +39,7 @@
 | จับมือทำแอป ตอน 23: ตารางจองคิวร้าน 📒 (Gemini Canvas · ชื่อลูกค้าในแอปเป็นตัวอย่าง · เปิดเล่นผ่านลิงก์แชร์ของ Gemini ต้องล็อกอิน Google ข้อมูลเก็บในบัญชีของคุณ) | [เล่นเลย (Gemini)](https://share.gemini.google/pbbYqe4VnZ5Z) | [appointments/index.html](appointments/index.html) | [appointments/prompt.txt](appointments/prompt.txt) |
 | จับมือทำแอป ตอน 24: รายการซื้อของและเมนูสัปดาห์ 🛒 (Gemini Canvas · ข้อมูลในแอปเป็นตัวอย่าง · เปิดเล่นผ่านลิงก์แชร์ของ Gemini ต้องล็อกอิน Google ข้อมูลเก็บในบัญชีของคุณ) | [เล่นเลย (Gemini)](https://share.gemini.google/l0qWNiZdr1Sl) | [shopping/index.html](shopping/index.html) | [shopping/prompt.txt](shopping/prompt.txt) |
 | จับมือทำแอป ตอน 25: ค่าเรียนรายเดือน 🧮 (Gemini Canvas · ข้อมูลในแอปเป็นตัวอย่าง · เปิดเล่นผ่านลิงก์แชร์ของ Gemini ต้องล็อกอิน Google ข้อมูลเก็บในบัญชีของคุณ) | [เล่นเลย (Gemini)](https://share.gemini.google/LOeb95jsrm3A) | [tuition/index.html](tuition/index.html) | [tuition/prompt.txt](tuition/prompt.txt) |
+| จับมือทำแอป ตอน 26: จดวันหมดประกันของใช้ 🛡️ (Gemini Canvas · ข้อมูลในแอปเป็นตัวอย่าง · เปิดเล่นผ่านลิงก์แชร์ของ Gemini ต้องล็อกอิน Google ข้อมูลเก็บในบัญชีของคุณ) | [เล่นเลย (Gemini)](https://share.gemini.google/XL1w4xBy3IeX) | [warranty/index.html](warranty/index.html) | [warranty/prompt.txt](warranty/prompt.txt) |
 
 แอปที่กดเล่นจากลิงก์ในนี้ (index.html) เก็บข้อมูลไว้ในเครื่องของคนเล่นเท่านั้น (localStorage) ไม่ส่งไปที่ไหน (ยกเว้นแอปรถมาหรือยัง ที่ต้องส่งตำแหน่งรถผ่านเซิร์ฟเวอร์)
 

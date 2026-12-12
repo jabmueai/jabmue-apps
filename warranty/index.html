@@ -1,0 +1,1127 @@
+<!DOCTYPE html><html lang="th"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>จดวันหมดประกันของใช้ในบ้าน</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun สำหรับภาษาไทยที่อ่านง่ายและทันสมัย -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <!-- Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* ปรับแต่ง Scrollbar ให้ดูสะอาดตา */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        /* ปรับแต่ง Input Date บนมือถือให้กดง่าย */
+        input[type="date"] {
+            min-height: 3.5rem;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.left-1\/2{left:50%}.left-4{left:1rem}.right-3{right:0.75rem}.top-0{top:0px}.top-1\/2{top:50%}.top-20{top:5rem}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.m-4{margin:1rem}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.-mt-4{margin-top:-1rem}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-3\.5{margin-top:0.875rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-16{height:4rem}.h-20{height:5rem}.h-3{height:0.75rem}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-16{width:4rem}.w-20{width:5rem}.w-3{width:0.75rem}.w-full{width:100%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.whitespace-nowrap{white-space:nowrap}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.rounded-b-3xl{border-bottom-right-radius:1.5rem;border-bottom-left-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-l{border-left-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175 / var(--tw-border-opacity, 1))}.border-t-indigo-600{--tw-border-opacity:1;border-top-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.p-3\.5{padding:0.875rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.pb-24{padding-bottom:6rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pl-12{padding-left:3rem}.pr-10{padding-right:2.5rem}.pt-3{padding-top:0.75rem}.pt-5{padding-top:1.25rem}.pl-3{padding-left:0.75rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.tracking-tight{letter-spacing:-0.025em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_15px_rgba\(0\2c 0\2c 0\2c 0\.05\)\]{--tw-shadow:0 -4px 15px rgba(0,0,0,0.05);--tw-shadow-colored:0 -4px 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}</style></head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex justify-center">
+
+    <!-- กรอบหลักจำลองขนาดหน้าจอมือถือบนจอใหญ่ และเต็มจอบนมือถือ -->
+    <div id="app-container" class="w-full max-w-md bg-slate-50 min-h-screen shadow-2xl flex flex-col relative pb-24">
+
+        <!-- หน้าจอ Loading ระหว่างเชื่อมต่อฐานข้อมูล -->
+        <div id="loading-screen" class="fixed inset-0 bg-white/95 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-6 text-center hidden">
+            <div class="w-16 h-16 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mb-4"></div>
+            <h2 class="text-2xl font-bold text-indigo-900">กำลังโหลดข้อมูล...</h2>
+            <p class="text-slate-500 mt-2 text-base">กรุณารอสักครู่ ระบบกำลังเตรียมข้อมูลส่วนตัวของคุณ</p>
+        </div>
+
+        <!-- ส่วนหัว (Header) -->
+        <header class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-5 rounded-b-3xl shadow-md sticky top-0 z-20">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 p-2.5 rounded-2xl">
+                        <i class="fa-solid fa-shield-halved text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-wide">สมุดจดประกัน</h1>
+                        <p class="text-indigo-100 text-xs">เช็กวันหมดประกันของใช้ในบ้าน</p>
+                    </div>
+                </div>
+                <span id="header-badge" class="bg-white/20 px-3 py-1 rounded-full text-sm font-semibold">3 รายการ</span>
+            </div>
+        </header>
+
+        <!-- แถบแจ้งเตือนโหมดตัวอย่าง (Sample Mode Banner) -->
+        <div id="sample-banner" class="bg-amber-100 border-b-2 border-amber-300 p-4 m-4 rounded-2xl shadow-sm">
+            <div class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-info text-amber-600 text-2xl mt-0.5"></i>
+                <div class="flex-1">
+                    <p class="font-bold text-amber-900 text-lg leading-snug">
+                        นี่คือข้อมูลตัวอย่าง ยังไม่ใช่ข้อมูลของคุณ
+                    </p>
+                    <p class="text-amber-800 text-sm mt-1">
+                        ลองกดดูรายละเอียดได้ เมื่อพร้อมใช้งานจริงให้กดปุ่มด้านล่าง
+                    </p>
+                    <button onclick="exitSampleMode()" class="mt-3 w-full bg-amber-500 hover:bg-amber-600 active:scale-95 transition text-white font-bold py-3.5 px-4 rounded-xl text-lg shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rocket"></i> เริ่มใช้งานของฉัน
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= หน้า 1: รายการ (LIST VIEW) ================= -->
+        <main id="view-list" class="flex-1 px-4 pt-3 space-y-4">
+            
+            <!-- แถบสรุปสถานะ 3 สี -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <!-- สีเขียว -->
+                <button onclick="filterByStatus('green')" id="stat-btn-green" class="stat-card bg-emerald-50 border-2 border-emerald-200 p-3 rounded-2xl text-center transition active:scale-95 shadow-sm">
+                    <div class="w-3 h-3 rounded-full bg-emerald-500 mx-auto mb-1"></div>
+                    <div id="count-green" class="text-2xl font-extrabold text-emerald-700 leading-none">1</div>
+                    <div class="text-xs font-semibold text-emerald-800 mt-1">เกิน 90 วัน</div>
+                </button>
+                <!-- สีเหลือง -->
+                <button onclick="filterByStatus('yellow')" id="stat-btn-yellow" class="stat-card bg-amber-50 border-2 border-amber-200 p-3 rounded-2xl text-center transition active:scale-95 shadow-sm">
+                    <div class="w-3 h-3 rounded-full bg-amber-500 mx-auto mb-1"></div>
+                    <div id="count-yellow" class="text-2xl font-extrabold text-amber-700 leading-none">1</div>
+                    <div class="text-xs font-semibold text-amber-800 mt-1">ไม่เกิน 90 วัน</div>
+                </button>
+                <!-- สีแดง -->
+                <button onclick="filterByStatus('red')" id="stat-btn-red" class="stat-card bg-rose-50 border-2 border-rose-200 p-3 rounded-2xl text-center transition active:scale-95 shadow-sm">
+                    <div class="w-3 h-3 rounded-full bg-rose-500 mx-auto mb-1"></div>
+                    <div id="count-red" class="text-2xl font-extrabold text-rose-700 leading-none">1</div>
+                    <div class="text-xs font-semibold text-rose-800 mt-1">หมดประกัน</div>
+                </button>
+            </div>
+
+            <!-- แสดงตัวกรองที่เลือกอยู่ (ถ้ามี) -->
+            <div id="active-filter-bar" class="hidden flex items-center justify-between bg-indigo-50 text-indigo-800 px-4 py-2 rounded-xl text-sm font-semibold">
+                <span id="active-filter-text">กำลังแสดง: ทั้งหมด</span>
+                <button onclick="filterByStatus('all')" class="text-indigo-600 underline font-bold">แสดงทั้งหมด</button>
+            </div>
+
+            <!-- ช่องค้นหาชื่อของ -->
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                <input type="text" id="search-input" oninput="renderItems()" placeholder="ค้นหาชื่อของ เช่น พัดลม, แอร์..." class="w-full bg-white border-2 border-slate-200 focus:border-indigo-500 focus:outline-none rounded-2xl py-3.5 pl-12 pr-10 text-base shadow-sm" style="">
+                <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-circle-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- พื้นที่แสดงรายการการ์ด -->
+            <div id="items-container" class="space-y-3.5 pb-6">
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border-2 border-rose-300 transition">
+                        <!-- ชื่อของ -->
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-xl font-extrabold text-slate-800 leading-snug">สมาร์ททีวี 55 นิ้ว (ตัวอย่าง)</h3>
+                            <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2.5 py-1 rounded-lg whitespace-nowrap">
+                                ประกัน 12 ด.
+                            </span>
+                        </div>
+
+                        <!-- แถบใหญ่แสดงจำนวนวันคงเหลือ -->
+                        <div class="mt-3 bg-rose-100 text-rose-900 rounded-2xl p-3.5 flex items-center gap-3">
+                            <i class="fa-solid fa-circle-xmark text-rose-600 text-2xl"></i>
+                            <span class="text-xl font-extrabold tracking-tight">หมดประกันแล้ว 61 วัน</span>
+                        </div>
+
+                        <!-- รายละเอียดวันที่ -->
+                        <div class="mt-3.5 grid grid-cols-2 gap-2 text-sm bg-slate-50 p-3 rounded-2xl">
+                            <div>
+                                <span class="text-slate-400 text-xs block">วันที่ซื้อ</span>
+                                <span class="font-bold text-slate-700">12 ต.ค. 2568</span>
+                            </div>
+                            <div class="border-l border-slate-200 pl-3">
+                                <span class="text-slate-400 text-xs block">วันหมดประกัน</span>
+                                <span class="font-bold text-slate-900">12 ต.ค. 2569</span>
+                            </div>
+                        </div>
+
+                        <!-- หมายเหตุ (ถ้ามี) -->
+                        
+                            <div class="mt-2.5 flex items-start gap-2 text-sm text-slate-600 px-1">
+                                <i class="fa-solid fa-note-sticky text-slate-400 mt-1"></i>
+                                <span>สั่งซื้อออนไลน์ เก็บใบเสร็จในลิ้นชัก</span>
+                            </div>
+                        
+
+                        
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex justify-end">
+                        <span class="text-xs text-amber-700 font-semibold bg-amber-50 px-2.5 py-1 rounded-lg">
+                            รายการตัวอย่าง
+                        </span>
+                    </div>
+                
+                    </div>
+                
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border-2 border-amber-300 transition">
+                        <!-- ชื่อของ -->
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-xl font-extrabold text-slate-800 leading-snug">หม้อหุงข้าวดิจิทัล (ตัวอย่าง)</h3>
+                            <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2.5 py-1 rounded-lg whitespace-nowrap">
+                                ประกัน 12 ด.
+                            </span>
+                        </div>
+
+                        <!-- แถบใหญ่แสดงจำนวนวันคงเหลือ -->
+                        <div class="mt-3 bg-amber-100 text-amber-900 rounded-2xl p-3.5 flex items-center gap-3">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600 text-2xl"></i>
+                            <span class="text-xl font-extrabold tracking-tight">เหลืออีก 62 วัน</span>
+                        </div>
+
+                        <!-- รายละเอียดวันที่ -->
+                        <div class="mt-3.5 grid grid-cols-2 gap-2 text-sm bg-slate-50 p-3 rounded-2xl">
+                            <div>
+                                <span class="text-slate-400 text-xs block">วันที่ซื้อ</span>
+                                <span class="font-bold text-slate-700">12 ก.พ. 2569</span>
+                            </div>
+                            <div class="border-l border-slate-200 pl-3">
+                                <span class="text-slate-400 text-xs block">วันหมดประกัน</span>
+                                <span class="font-bold text-slate-900">12 ก.พ. 2570</span>
+                            </div>
+                        </div>
+
+                        <!-- หมายเหตุ (ถ้ามี) -->
+                        
+                            <div class="mt-2.5 flex items-start gap-2 text-sm text-slate-600 px-1">
+                                <i class="fa-solid fa-note-sticky text-slate-400 mt-1"></i>
+                                <span>ห้างสรรพสินค้า ชั้น 2</span>
+                            </div>
+                        
+
+                        
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex justify-end">
+                        <span class="text-xs text-amber-700 font-semibold bg-amber-50 px-2.5 py-1 rounded-lg">
+                            รายการตัวอย่าง
+                        </span>
+                    </div>
+                
+                    </div>
+                
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border-2 border-emerald-200 transition">
+                        <!-- ชื่อของ -->
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-xl font-extrabold text-slate-800 leading-snug">พัดลมตั้งพื้น (ตัวอย่าง)</h3>
+                            <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2.5 py-1 rounded-lg whitespace-nowrap">
+                                ประกัน 12 ด.
+                            </span>
+                        </div>
+
+                        <!-- แถบใหญ่แสดงจำนวนวันคงเหลือ -->
+                        <div class="mt-3 bg-emerald-100 text-emerald-800 rounded-2xl p-3.5 flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-600 text-2xl"></i>
+                            <span class="text-xl font-extrabold tracking-tight">เหลืออีก 304 วัน</span>
+                        </div>
+
+                        <!-- รายละเอียดวันที่ -->
+                        <div class="mt-3.5 grid grid-cols-2 gap-2 text-sm bg-slate-50 p-3 rounded-2xl">
+                            <div>
+                                <span class="text-slate-400 text-xs block">วันที่ซื้อ</span>
+                                <span class="font-bold text-slate-700">12 ต.ค. 2569</span>
+                            </div>
+                            <div class="border-l border-slate-200 pl-3">
+                                <span class="text-slate-400 text-xs block">วันหมดประกัน</span>
+                                <span class="font-bold text-slate-900">12 ต.ค. 2570</span>
+                            </div>
+                        </div>
+
+                        <!-- หมายเหตุ (ถ้ามี) -->
+                        
+                            <div class="mt-2.5 flex items-start gap-2 text-sm text-slate-600 px-1">
+                                <i class="fa-solid fa-note-sticky text-slate-400 mt-1"></i>
+                                <span>ร้านเครื่องใช้ไฟฟ้าใกล้บ้าน</span>
+                            </div>
+                        
+
+                        
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex justify-end">
+                        <span class="text-xs text-amber-700 font-semibold bg-amber-50 px-2.5 py-1 rounded-lg">
+                            รายการตัวอย่าง
+                        </span>
+                    </div>
+                
+                    </div>
+                </div>
+
+            <!-- หน้าจอว่าง (Empty State) เมื่อยังไม่มีรายการ -->
+            <div id="empty-state" class="hidden bg-white border-2 border-dashed border-slate-300 rounded-3xl p-8 text-center my-4">
+                <div class="w-20 h-20 bg-indigo-50 text-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">ยังไม่มีรายการของใช้</h3>
+                <p class="text-slate-500 text-base mt-2 leading-relaxed">
+                    เริ่มจดประกันของใช้ชิ้นแรกของคุณได้เลย!<br>
+                    กดปุ่ม <span class="font-bold text-indigo-600">"+ เพิ่มรายการ"</span> ด้านล่างเพื่อบันทึก
+                </p>
+                <button onclick="switchTab('add')" class="mt-5 w-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition text-white font-bold py-4 px-6 rounded-2xl text-lg shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-plus-circle text-xl"></i> เพิ่มรายการแรกเลย
+                </button>
+            </div>
+        </main>
+
+        <!-- ================= หน้า 2: เพิ่ม / แก้ไขรายการ (ADD/EDIT VIEW) ================= -->
+        <main id="view-add" class="hidden flex-1 px-4 pt-5 pb-8">
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 id="form-title" class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-plus text-indigo-600"></i> เพิ่มรายการใหม่
+                    </h2>
+                    <button id="cancel-edit-btn" onclick="cancelEdit()" class="hidden text-slate-500 font-semibold text-sm bg-slate-100 px-3 py-1.5 rounded-xl">
+                        ยกเลิกแก้ไข
+                    </button>
+                </div>
+
+                <form id="warranty-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                    <input type="hidden" id="item-id" style="">
+
+                    <!-- ชื่อของ -->
+                    <div>
+                        <label class="block text-base font-bold text-slate-700 mb-1.5">
+                            ชื่อของใช้ <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="item-name" required="" placeholder="เช่น ตู้เย็น, เครื่องซักผ้า, มือถือ" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none rounded-2xl p-4 text-lg" style="">
+                    </div>
+
+                    <!-- วันที่ซื้อ -->
+                    <div>
+                        <label class="block text-base font-bold text-slate-700 mb-1.5">
+                            วันที่ซื้อ <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="date" id="purchase-date" required="" onchange="updatePreviewExpiry()" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none rounded-2xl p-4 text-lg" style="">
+                    </div>
+
+                    <!-- ระยะประกัน (เดือน) -->
+                    <div>
+                        <label class="block text-base font-bold text-slate-700 mb-1.5">
+                            ระยะประกัน (จำนวนเดือน) <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="number" id="warranty-months" required="" min="1" max="240" value="12" oninput="updatePreviewExpiry()" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none rounded-2xl p-4 text-lg font-bold text-indigo-700" style="">
+                        
+                        <!-- ปุ่มลัดเลือกจำนวนเดือน -->
+                        <div class="grid grid-cols-4 gap-2 mt-2.5">
+                            <button type="button" onclick="setMonths(6)" class="bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 font-bold py-2.5 rounded-xl text-sm border border-indigo-200">6 เดือน</button>
+                            <button type="button" onclick="setMonths(12)" class="bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 font-bold py-2.5 rounded-xl text-sm border border-indigo-200">1 ปี (12)</button>
+                            <button type="button" onclick="setMonths(24)" class="bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 font-bold py-2.5 rounded-xl text-sm border border-indigo-200">2 ปี (24)</button>
+                            <button type="button" onclick="setMonths(36)" class="bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 font-bold py-2.5 rounded-xl text-sm border border-indigo-200">3 ปี (36)</button>
+                        </div>
+                    </div>
+
+                    <!-- กล่องแสดงตัวอย่างวันหมดประกันที่คำนวณได้ -->
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-indigo-600 block">วันหมดประกัน (คำนวณอัตโนมัติ)</span>
+                            <span id="preview-expiry-date" class="text-lg font-extrabold text-indigo-950">12 ธ.ค. 2570</span>
+                        </div>
+                        <i class="fa-solid fa-calendar-check text-2xl text-indigo-500"></i>
+                    </div>
+
+                    <!-- หมายเหตุสั้นๆ -->
+                    <div>
+                        <label class="block text-base font-bold text-slate-700 mb-1.5">
+                            หมายเหตุสั้นๆ (ถ้ามี)
+                        </label>
+                        <input type="text" id="item-note" placeholder="เช่น ซื้อที่ห้าง, ร้านค้าออนไลน์, สีขาว" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none rounded-2xl p-4 text-base" style="">
+                    </div>
+
+                    <!-- ปุ่มบันทึก -->
+                    <button type="submit" id="submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition text-white font-bold py-4 px-6 rounded-2xl text-xl shadow-lg flex items-center justify-center gap-2 mt-4">
+                        <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล
+                    </button>
+                </form>
+            </div>
+        </main>
+
+        <!-- ================= หน้า 3: ตั้งค่า (SETTINGS VIEW) ================= -->
+        <main id="view-settings" class="hidden flex-1 px-4 pt-5 pb-8 space-y-4">
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-gear text-indigo-600"></i> ตั้งค่าและจัดการข้อมูล
+                </h2>
+                
+                <div class="space-y-4">
+                    <!-- ปุ่มดูข้อมูลตัวอย่างอีกครั้ง -->
+                    <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200">
+                        <h3 class="font-bold text-amber-900 text-lg">โหมดข้อมูลตัวอย่าง</h3>
+                        <p class="text-amber-800 text-sm mt-1 mb-3">
+                            ดูหน้าตาแอปพร้อมข้อมูลตัวอย่าง (ข้อมูลจริงของคุณจะไม่ถูกลบ)
+                        </p>
+                        <button onclick="enableSampleMode()" class="w-full bg-amber-500 hover:bg-amber-600 active:scale-95 transition text-white font-bold py-3.5 px-4 rounded-xl text-base shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-eye"></i> ดูข้อมูลตัวอย่างอีกครั้ง
+                        </button>
+                    </div>
+
+                    <!-- ปุ่มล้างข้อมูลทั้งหมด -->
+                    <div class="p-4 bg-rose-50 rounded-2xl border border-rose-200">
+                        <h3 class="font-bold text-rose-900 text-lg">ล้างข้อมูลทั้งหมด</h3>
+                        <p class="text-rose-800 text-sm mt-1 mb-3">
+                            ลบรายการของใช้ทั้งหมดที่คุณบันทึกไว้ (ไม่สามารถกู้คืนได้)
+                        </p>
+                        <button onclick="confirmClearAllData()" class="w-full bg-rose-600 hover:bg-rose-700 active:scale-95 transition text-white font-bold py-3.5 px-4 rounded-xl text-base shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-trash-can"></i> ล้างข้อมูลทั้งหมด
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ข้อมูลระบบส่วนตัว -->
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 text-center">
+                <i class="fa-solid fa-lock text-emerald-600 text-2xl mb-2"></i>
+                <h3 class="font-bold text-slate-800 text-base">พื้นที่เก็บข้อมูลส่วนตัว</h3>
+                <p class="text-slate-500 text-xs mt-1 leading-relaxed">
+                    ข้อมูลของคุณถูกบันทึกแยกเป็นส่วนตัวอัตโนมัติ ผู้อื่นที่เปิดลิงก์เดียวกันจะไม่สามารถเห็นข้อมูลของคุณได้
+                </p>
+                <div class="mt-3 bg-slate-100 p-2 rounded-xl text-[11px] text-slate-500 break-all">
+                    รหัสผู้ใช้: <span id="display-user-id">13485083252942583183</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- แถบเมนูด้านล่าง (Bottom Navigation Bar) -->
+        <nav class="fixed bottom-0 w-full max-w-md bg-white border-t border-slate-200 shadow-[0_-4px_15px_rgba(0,0,0,0.05)] grid grid-cols-3 z-30 pb-safe">
+            <button onclick="switchTab('list')" id="nav-list" class="nav-btn py-3 flex flex-col items-center justify-center text-indigo-600 font-bold">
+                <i class="fa-solid fa-list-check text-2xl mb-1"></i>
+                <span class="text-sm">รายการ</span>
+            </button>
+            <button onclick="switchTab('add')" id="nav-add" class="nav-btn py-3 flex flex-col items-center justify-center text-slate-400 font-medium">
+                <div class="bg-indigo-600 text-white w-11 h-11 rounded-2xl flex items-center justify-center shadow-md -mt-4 mb-0.5 border-4 border-white">
+                    <i class="fa-solid fa-plus text-xl"></i>
+                </div>
+                <span class="text-sm text-slate-600 font-bold">เพิ่ม</span>
+            </button>
+            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn py-3 flex flex-col items-center justify-center text-slate-400 font-medium">
+                <i class="fa-solid fa-gear text-2xl mb-1"></i>
+                <span class="text-sm">ตั้งค่า</span>
+            </button>
+        </nav>
+
+        <!-- กล่องข้อความแจ้งเตือนแบบกำหนดเอง (Custom Modal แทน alert/confirm) -->
+        <div id="custom-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl transform transition-all">
+                <div id="modal-icon" class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl"></div>
+                <h3 id="modal-title" class="text-xl font-bold text-center text-slate-800"></h3>
+                <p id="modal-message" class="text-slate-600 text-center text-base mt-2 leading-relaxed"></p>
+                <div id="modal-buttons" class="mt-6 flex gap-3"></div>
+            </div>
+        </div>
+
+        <!-- Toast แจ้งเตือนสั้นๆ ด้านบน -->
+        <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl z-50 text-base font-semibold flex items-center gap-2 whitespace-nowrap">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-text">บันทึกเรียบร้อย</span>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDK & Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ตั้งค่า Firebase จากตัวแปรระบบ
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'warranty-tracker-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let app, auth, db;
+        let currentUser = null;
+        let userItems = []; // ข้อมูลจริงจากฐานข้อมูล
+        let isSampleMode = false; // สถานะโหมดข้อมูลตัวอย่าง
+        let currentFilter = 'all'; // ตัวกรองสีสถานะ ('all', 'green', 'yellow', 'red')
+        let unsubscribeSnapshot = null;
+
+        // ชื่อเดือนภาษาไทยแบบย่อ
+        const THAI_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+
+        // ฟังก์ชันจัดการวันที่ตามเวลาในเครื่องผู้ใช้ (Local Timezone - ไม่ใช้ UTC)
+        function getLocalToday() {
+            const now = new Date();
+            return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        }
+
+        function formatDateToYYYYMMDD(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseLocalYYYYMMDD(dateStr) {
+            if (!dateStr) return getLocalToday();
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        // คำนวณวันหมดประกันจากวันที่ซื้อ + จำนวนเดือน (ตามเวลาท้องถิ่น)
+        function calculateExpiryDate(purchaseDateStr, months) {
+            const pDate = parseLocalYYYYMMDD(purchaseDateStr);
+            const targetMonth = pDate.getMonth() + parseInt(months, 10);
+            const expiry = new Date(pDate.getFullYear(), targetMonth, pDate.getDate());
+            
+            // ป้องกันกรณีวันที่เกินจำนวนวันในเดือนเป้าหมาย (เช่น 31 ม.ค. + 1 เดือน -> 28/29 ก.พ.)
+            const expectedMonth = ((targetMonth % 12) + 12) % 12;
+            if (expiry.getMonth() !== expectedMonth) {
+                expiry.setDate(0); // ถอยกลับเป็นวันสุดท้ายของเดือนก่อนหน้า
+            }
+            return expiry;
+        }
+
+        // แปลงวันที่เป็นรูปแบบไทย เช่น "12 ธ.ค. 2569"
+        function formatThaiDate(dateObj) {
+            const d = dateObj.getDate();
+            const m = THAI_MONTHS[dateObj.getMonth()];
+            const y = dateObj.getFullYear() + 543;
+            return `${d} ${m} ${y}`;
+        }
+
+        // คำนวณจำนวนวันคงเหลือเทียบกับวันนี้ในเครื่องผู้ใช้
+        function getDaysRemaining(expiryDateObj) {
+            const today = getLocalToday();
+            const diffTime = expiryDateObj.getTime() - today.getTime();
+            return Math.round(diffTime / (1000 * 60 * 60 * 24));
+        }
+
+        // สร้างข้อมูลตัวอย่างแบบไดนามิกอิงจากวันที่ปัจจุบันในเครื่องผู้ใช้
+        function generateSampleItems() {
+            const today = getLocalToday();
+            
+            // ตัวอย่าง 1: เหลือเกิน 90 วัน (สีเขียว) - ซื้อเมื่อ 2 เดือนที่แล้ว ประกัน 12 เดือน
+            const d1 = new Date(today.getFullYear(), today.getMonth() - 2, today.getDate());
+            // ตัวอย่าง 2: เหลือไม่เกิน 90 วัน (สีเหลือง) - ซื้อเมื่อ 10 เดือนที่แล้ว ประกัน 12 เดือน (เหลือประมาณ 60 วัน)
+            const d2 = new Date(today.getFullYear(), today.getMonth() - 10, today.getDate());
+            // ตัวอย่าง 3: หมดประกันแล้ว (สีแดง) - ซื้อเมื่อ 14 เดือนที่แล้ว ประกัน 12 เดือน (หมดไปประมาณ 60 วัน)
+            const d3 = new Date(today.getFullYear(), today.getMonth() - 14, today.getDate());
+
+            return [
+                {
+                    id: 'sample-1',
+                    name: 'พัดลมตั้งพื้น (ตัวอย่าง)',
+                    purchaseDate: formatDateToYYYYMMDD(d1),
+                    months: 12,
+                    note: 'ร้านเครื่องใช้ไฟฟ้าใกล้บ้าน'
+                },
+                {
+                    id: 'sample-2',
+                    name: 'หม้อหุงข้าวดิจิทัล (ตัวอย่าง)',
+                    purchaseDate: formatDateToYYYYMMDD(d2),
+                    months: 12,
+                    note: 'ห้างสรรพสินค้า ชั้น 2'
+                },
+                {
+                    id: 'sample-3',
+                    name: 'สมาร์ททีวี 55 นิ้ว (ตัวอย่าง)',
+                    purchaseDate: formatDateToYYYYMMDD(d3),
+                    months: 12,
+                    note: 'สั่งซื้อออนไลน์ เก็บใบเสร็จในลิ้นชัก'
+                }
+            ];
+        }
+
+        // เริ่มต้นเชื่อมต่อระบบฐานข้อมูล
+        async function initApp() {
+            // ตั้งค่าวันที่เริ่มต้นในฟอร์มเป็นวันนี้
+            document.getElementById('purchase-date').value = formatDateToYYYYMMDD(getLocalToday());
+            updatePreviewExpiry();
+
+            if (!firebaseConfig) {
+                hideLoading();
+                showCustomModal('ข้อผิดพลาด', 'ไม่พบการตั้งค่าฐานข้อมูล กรุณาลองใหม่อีกครั้ง', 'error');
+                return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // ยืนยันตัวตนก่อนใช้งานฐานข้อมูลเสมอ (ตามกฎข้อที่ 3)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUser = user;
+                        document.getElementById('display-user-id').textContent = user.uid;
+                        listenToUserData(user.uid);
+                    }
+                });
+            } catch (error) {
+                console.error("Auth Error:", error);
+                hideLoading();
+                showCustomModal('เชื่อมต่อไม่สำเร็จ', 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้าจอ', 'error');
+            }
+        }
+
+        // ดึงข้อมูลส่วนตัวของผู้ใช้แบบ Real-time
+        function listenToUserData(userId) {
+            if (!userId) return;
+
+            // ใช้ Path ส่วนตัวของแต่ละคน: /artifacts/{appId}/users/{userId}/warranties
+            const itemsCol = collection(db, 'artifacts', appId, 'users', userId, 'warranties');
+            // ตรวจสอบการตั้งค่าผู้ใช้ (ว่าเคยกดเริ่มใช้งานหรือยัง)
+            const settingsDoc = doc(db, 'artifacts', appId, 'users', userId, 'settings', 'preferences');
+
+            let initialLoadDone = false;
+
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+            unsubscribeSnapshot = onSnapshot(itemsCol, async (snapshot) => {
+                userItems = [];
+                snapshot.forEach((docSnap) => {
+                    userItems.push({ id: docSnap.id, ...docSnap.data() });
+                });
+
+                // ตรวจสอบครั้งแรกที่โหลดเสร็จ
+                if (!initialLoadDone) {
+                    initialLoadDone = true;
+                    // ถ้าไม่มีข้อมูลในฐานข้อมูลเลย ให้เปิดโหมดข้อมูลตัวอย่างอัตโนมัติ (โดยไม่บันทึกลงฐานข้อมูล)
+                    if (userItems.length === 0) {
+                        isSampleMode = true;
+                    } else {
+                        isSampleMode = false;
+                    }
+                    hideLoading();
+                }
+
+                updateSampleBannerUI();
+                renderItems();
+            }, (error) => {
+                console.error("Firestore Error:", error);
+                hideLoading();
+                showToast('เกิดข้อผิดพลาดในการโหลดข้อมูล', 'error');
+            });
+        }
+
+        function hideLoading() {
+            const loader = document.getElementById('loading-screen');
+            if (loader) loader.classList.add('hidden');
+        }
+
+        // แสดง/ซ่อน แถบแจ้งเตือนโหมดตัวอย่าง
+        function updateSampleBannerUI() {
+            const banner = document.getElementById('sample-banner');
+            if (isSampleMode) {
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        // ออกจากโหมดตัวอย่างเพื่อเริ่มใช้งานจริง
+        window.exitSampleMode = function() {
+            isSampleMode = false;
+            updateSampleBannerUI();
+            renderItems();
+            showToast('พร้อมใช้งานแล้ว! เพิ่มรายการแรกของคุณได้เลย');
+        };
+
+        // เปิดดูข้อมูลตัวอย่างอีกครั้ง (จากหน้าตั้งค่า)
+        window.enableSampleMode = function() {
+            isSampleMode = true;
+            updateSampleBannerUI();
+            switchTab('list');
+            renderItems();
+            showToast('กำลังแสดงข้อมูลตัวอย่าง');
+        };
+
+        // แสดงผลรายการการ์ดทั้งหมด
+        window.renderItems = function() {
+            const container = document.getElementById('items-container');
+            const emptyState = document.getElementById('empty-state');
+            const searchInput = document.getElementById('search-input');
+            const clearSearchBtn = document.getElementById('clear-search-btn');
+            const searchQuery = searchInput.value.trim().toLowerCase();
+
+            // แสดงปุ่มล้างคำค้นหา
+            if (searchQuery.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+
+            // เลือกแหล่งข้อมูล (ตัวอย่าง หรือ ข้อมูลจริง)
+            const sourceList = isSampleMode ? generateSampleItems() : userItems;
+
+            // คำนวณวันหมดประกันและสถานะสีของแต่ละชิ้น
+            let greenCount = 0;
+            let yellowCount = 0;
+            let redCount = 0;
+
+            const enrichedItems = sourceList.map(item => {
+                const expiryDate = calculateExpiryDate(item.purchaseDate, item.months);
+                const daysLeft = getDaysRemaining(expiryDate);
+                
+                let status = 'green';
+                if (daysLeft < 0) {
+                    status = 'red';
+                    redCount++;
+                } else if (daysLeft <= 90) {
+                    status = 'yellow';
+                    yellowCount++;
+                } else {
+                    status = 'green';
+                    greenCount++;
+                }
+
+                return {
+                    ...item,
+                    expiryDate,
+                    daysLeft,
+                    status
+                };
+            });
+
+            // อัปเดตตัวเลขสรุปด้านบน
+            document.getElementById('count-green').textContent = greenCount;
+            document.getElementById('count-yellow').textContent = yellowCount;
+            document.getElementById('count-red').textContent = redCount;
+            document.getElementById('header-badge').textContent = `${sourceList.length} รายการ`;
+
+            // เรียงลำดับตามวันที่ใกล้หมดก่อน (น้อยไปมาก: หมดแล้วจะอยู่บนสุด ตามด้วยใกล้หมด)
+            enrichedItems.sort((a, b) => a.daysLeft - b.daysLeft);
+
+            // กรองตามสีสถานะและคำค้นหา
+            const filteredItems = enrichedItems.filter(item => {
+                const matchesStatus = currentFilter === 'all' || item.status === currentFilter;
+                const matchesSearch = item.name.toLowerCase().includes(searchQuery) || 
+                                      (item.note && item.note.toLowerCase().includes(searchQuery));
+                return matchesStatus && matchesSearch;
+            });
+
+            // จัดการหน้าจอว่าง
+            if (sourceList.length === 0 && !isSampleMode) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            if (filteredItems.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+                        <i class="fa-solid fa-magnifying-glass text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-lg font-bold text-slate-600">ไม่พบรายการที่ค้นหา</p>
+                        <p class="text-sm text-slate-400 mt-1">ลองเปลี่ยนคำค้นหา หรือกดแสดงทั้งหมด</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // สร้าง HTML ของการ์ดแต่ละใบ
+            container.innerHTML = filteredItems.map(item => {
+                const pDateThai = formatThaiDate(parseLocalYYYYMMDD(item.purchaseDate));
+                const eDateThai = formatThaiDate(item.expiryDate);
+
+                // กำหนดธีมสีตามสถานะ
+                let cardBorder = 'border-emerald-200';
+                let badgeBg = 'bg-emerald-100 text-emerald-800';
+                let statusText = `เหลืออีก ${item.daysLeft.toLocaleString()} วัน`;
+                let statusIcon = 'fa-circle-check text-emerald-600';
+
+                if (item.status === 'yellow') {
+                    cardBorder = 'border-amber-300';
+                    badgeBg = 'bg-amber-100 text-amber-900';
+                    statusText = item.daysLeft === 0 ? 'หมดประกันวันนี้!' : `เหลืออีก ${item.daysLeft.toLocaleString()} วัน`;
+                    statusIcon = 'fa-triangle-exclamation text-amber-600';
+                } else if (item.status === 'red') {
+                    cardBorder = 'border-rose-300';
+                    badgeBg = 'bg-rose-100 text-rose-900';
+                    statusText = `หมดประกันแล้ว ${Math.abs(item.daysLeft).toLocaleString()} วัน`;
+                    statusIcon = 'fa-circle-xmark text-rose-600';
+                }
+
+                // ปุ่มแก้ไข/ลบ (ซ่อนปุ่มแก้ไข/ลบจริงในโหมดตัวอย่าง หรือแจ้งเตือนให้เริ่มใช้งานก่อน)
+                const actionButtons = isSampleMode ? `
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex justify-end">
+                        <span class="text-xs text-amber-700 font-semibold bg-amber-50 px-2.5 py-1 rounded-lg">
+                            รายการตัวอย่าง
+                        </span>
+                    </div>
+                ` : `
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex gap-2">
+                        <button onclick="editItem('${item.id}')" class="flex-1 bg-slate-100 hover:bg-indigo-50 active:scale-95 text-slate-700 hover:text-indigo-700 font-bold py-2.5 px-3 rounded-xl text-sm transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square"></i> แก้ไข
+                        </button>
+                        <button onclick="confirmDeleteItem('${item.id}', '${escapeHtml(item.name)}')" class="flex-1 bg-slate-100 hover:bg-rose-50 active:scale-95 text-slate-700 hover:text-rose-700 font-bold py-2.5 px-3 rounded-xl text-sm transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-trash"></i> ลบ
+                        </button>
+                    </div>
+                `;
+
+                return `
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border-2 ${cardBorder} transition">
+                        <!-- ชื่อของ -->
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-xl font-extrabold text-slate-800 leading-snug">${escapeHtml(item.name)}</h3>
+                            <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2.5 py-1 rounded-lg whitespace-nowrap">
+                                ประกัน ${item.months} ด.
+                            </span>
+                        </div>
+
+                        <!-- แถบใหญ่แสดงจำนวนวันคงเหลือ -->
+                        <div class="mt-3 ${badgeBg} rounded-2xl p-3.5 flex items-center gap-3">
+                            <i class="fa-solid ${statusIcon} text-2xl"></i>
+                            <span class="text-xl font-extrabold tracking-tight">${statusText}</span>
+                        </div>
+
+                        <!-- รายละเอียดวันที่ -->
+                        <div class="mt-3.5 grid grid-cols-2 gap-2 text-sm bg-slate-50 p-3 rounded-2xl">
+                            <div>
+                                <span class="text-slate-400 text-xs block">วันที่ซื้อ</span>
+                                <span class="font-bold text-slate-700">${pDateThai}</span>
+                            </div>
+                            <div class="border-l border-slate-200 pl-3">
+                                <span class="text-slate-400 text-xs block">วันหมดประกัน</span>
+                                <span class="font-bold text-slate-900">${eDateThai}</span>
+                            </div>
+                        </div>
+
+                        <!-- หมายเหตุ (ถ้ามี) -->
+                        ${item.note ? `
+                            <div class="mt-2.5 flex items-start gap-2 text-sm text-slate-600 px-1">
+                                <i class="fa-solid fa-note-sticky text-slate-400 mt-1"></i>
+                                <span>${escapeHtml(item.note)}</span>
+                            </div>
+                        ` : ''}
+
+                        ${actionButtons}
+                    </div>
+                `;
+            }).join('');
+        };
+
+        // กรองตามสีสถานะเมื่อกดที่กล่องสรุปด้านบน
+        window.filterByStatus = function(status) {
+            if (currentFilter === status && status !== 'all') {
+                currentFilter = 'all';
+            } else {
+                currentFilter = status;
+            }
+
+            const filterBar = document.getElementById('active-filter-bar');
+            const filterText = document.getElementById('active-filter-text');
+
+            // รีเซ็ต Ring ของปุ่มสถิติทั้งหมด
+            ['green', 'yellow', 'red'].forEach(s => {
+                document.getElementById(`stat-btn-${s}`).classList.remove('ring-4', 'ring-indigo-400');
+            });
+
+            if (currentFilter === 'all') {
+                filterBar.classList.add('hidden');
+            } else {
+                filterBar.classList.remove('hidden');
+                document.getElementById(`stat-btn-${currentFilter}`).classList.add('ring-4', 'ring-indigo-400');
+                
+                const labels = {
+                    green: 'เหลือเกิน 90 วัน (สีเขียว)',
+                    yellow: 'เหลือไม่เกิน 90 วัน (สีเหลือง)',
+                    red: 'หมดประกันแล้ว (สีแดง)'
+                };
+                filterText.textContent = `กำลังแสดง: ${labels[currentFilter]}`;
+            }
+
+            renderItems();
+        };
+
+        window.clearSearch = function() {
+            document.getElementById('search-input').value = '';
+            renderItems();
+        };
+
+        // สลับหน้าแท็บ (รายการ / เพิ่ม / ตั้งค่า)
+        window.switchTab = function(tabName) {
+            // ซ่อนทุกหน้า
+            document.getElementById('view-list').classList.add('hidden');
+            document.getElementById('view-add').classList.add('hidden');
+            document.getElementById('view-settings').classList.add('hidden');
+
+            // รีเซ็ตสีปุ่มเมนู
+            document.getElementById('nav-list').className = 'nav-btn py-3 flex flex-col items-center justify-center text-slate-400 font-medium';
+            document.getElementById('nav-settings').className = 'nav-btn py-3 flex flex-col items-center justify-center text-slate-400 font-medium';
+
+            // แสดงหน้าที่เลือก
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+            if (tabName === 'list') {
+                document.getElementById('nav-list').className = 'nav-btn py-3 flex flex-col items-center justify-center text-indigo-600 font-bold';
+                resetForm();
+            } else if (tabName === 'settings') {
+                document.getElementById('nav-settings').className = 'nav-btn py-3 flex flex-col items-center justify-center text-indigo-600 font-bold';
+                resetForm();
+            } else if (tabName === 'add') {
+                // ถ้าเปิดหน้าเพิ่มขณะที่อยู่โหมดตัวอย่าง ให้เปลี่ยนเป็นโหมดใช้งานจริงทันที
+                if (isSampleMode) {
+                    isSampleMode = false;
+                    updateSampleBannerUI();
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // ปุ่มลัดเลือกจำนวนเดือน
+        window.setMonths = function(m) {
+            document.getElementById('warranty-months').value = m;
+            updatePreviewExpiry();
+        };
+
+        // อัปเดตตัวอย่างวันหมดประกันในหน้าฟอร์ม
+        window.updatePreviewExpiry = function() {
+            const pDate = document.getElementById('purchase-date').value;
+            const months = document.getElementById('warranty-months').value;
+            const previewEl = document.getElementById('preview-expiry-date');
+
+            if (pDate && months && months > 0) {
+                const exp = calculateExpiryDate(pDate, months);
+                previewEl.textContent = formatThaiDate(exp);
+            } else {
+                previewEl.textContent = '-';
+            }
+        };
+
+        // บันทึกข้อมูล (เพิ่มใหม่ หรือ แก้ไข)
+        window.handleFormSubmit = async function(e) {
+            e.preventDefault();
+            if (!currentUser) {
+                showToast('กรุณารอการเชื่อมต่อสักครู่', 'error');
+                return;
+            }
+
+            const itemId = document.getElementById('item-id').value;
+            const name = document.getElementById('item-name').value.trim();
+            const purchaseDate = document.getElementById('purchase-date').value;
+            const months = parseInt(document.getElementById('warranty-months').value, 10);
+            const note = document.getElementById('item-note').value.trim();
+
+            if (!name || !purchaseDate || isNaN(months) || months <= 0) {
+                showToast('กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังบันทึก...';
+
+            try {
+                const itemsCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'warranties');
+                const payload = {
+                    name,
+                    purchaseDate,
+                    months,
+                    note,
+                    updatedAt: Date.now()
+                };
+
+                if (itemId) {
+                    // แก้ไขรายการเดิม
+                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'warranties', itemId);
+                    await updateDoc(docRef, payload);
+                    showToast('แก้ไขข้อมูลเรียบร้อยแล้ว');
+                } else {
+                    // เพิ่มรายการใหม่
+                    payload.createdAt = Date.now();
+                    await addDoc(itemsCol, payload);
+                    showToast('บันทึกรายการใหม่เรียบร้อย');
+                }
+
+                isSampleMode = false;
+                updateSampleBannerUI();
+                resetForm();
+                switchTab('list');
+            } catch (err) {
+                console.error("Save Error:", err);
+                showToast('บันทึกไม่สำเร็จ กรุณาลองใหม่', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล';
+            }
+        };
+
+        // เตรียมข้อมูลสำหรับแก้ไข
+        window.editItem = function(id) {
+            const item = userItems.find(x => x.id === id);
+            if (!item) return;
+
+            switchTab('add');
+            document.getElementById('form-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-500"></i> แก้ไขรายการ';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+            document.getElementById('item-id').value = item.id;
+            document.getElementById('item-name').value = item.name;
+            document.getElementById('purchase-date').value = item.purchaseDate;
+            document.getElementById('warranty-months').value = item.months;
+            document.getElementById('item-note').value = item.note || '';
+            updatePreviewExpiry();
+        };
+
+        window.cancelEdit = function() {
+            resetForm();
+            switchTab('list');
+        };
+
+        function resetForm() {
+            document.getElementById('warranty-form').reset();
+            document.getElementById('item-id').value = '';
+            document.getElementById('purchase-date').value = formatDateToYYYYMMDD(getLocalToday());
+            document.getElementById('warranty-months').value = 12;
+            document.getElementById('form-title').innerHTML = '<i class="fa-solid fa-circle-plus text-indigo-600"></i> เพิ่มรายการใหม่';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            updatePreviewExpiry();
+        }
+
+        // ยืนยันการลบทีละรายการ
+        window.confirmDeleteItem = function(id, name) {
+            showCustomModal(
+                'ยืนยันการลบรายการ?',
+                `คุณต้องการลบ "${name}" ออกจากสมุดจดใช่หรือไม่?`,
+                'warning',
+                [
+                    { text: 'ยกเลิก', style: 'bg-slate-200 text-slate-800', action: closeModal },
+                    { text: 'ลบรายการ', style: 'bg-rose-600 text-white', action: () => deleteSingleItem(id) }
+                ]
+            );
+        };
+
+        async function deleteSingleItem(id) {
+            closeModal();
+            if (!currentUser) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'warranties', id);
+                await deleteDoc(docRef);
+                showToast('ลบรายการเรียบร้อยแล้ว');
+            } catch (err) {
+                console.error("Delete Error:", err);
+                showToast('เกิดข้อผิดพลาดในการลบ', 'error');
+            }
+        }
+
+        // ยืนยันการล้างข้อมูลทั้งหมด (ในหน้าตั้งค่า)
+        window.confirmClearAllData = function() {
+            if (userItems.length === 0) {
+                showCustomModal('ไม่มีข้อมูลให้ลบ', 'ขณะนี้คุณยังไม่มีรายการของใช้ที่บันทึกไว้ในระบบ', 'info');
+                return;
+            }
+
+            showCustomModal(
+                'ล้างข้อมูลทั้งหมด?',
+                `ข้อมูลของใช้ทั้ง ${userItems.length} รายการจะถูกลบถาวรและไม่สามารถกู้คืนได้ ยืนยันหรือไม่?`,
+                'danger',
+                [
+                    { text: 'ยกเลิก', style: 'bg-slate-200 text-slate-800', action: closeModal },
+                    { text: 'ยืนยันลบทั้งหมด', style: 'bg-rose-600 text-white', action: clearAllUserData }
+                ]
+            );
+        };
+
+        async function clearAllUserData() {
+            closeModal();
+            if (!currentUser) return;
+
+            try {
+                const itemsCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'warranties');
+                const snapshot = await getDocs(itemsCol);
+                
+                const deletePromises = [];
+                snapshot.forEach((docSnap) => {
+                    deletePromises.push(deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'warranties', docSnap.id)));
+                });
+
+                await Promise.all(deletePromises);
+                isSampleMode = false;
+                updateSampleBannerUI();
+                showToast('ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว');
+                switchTab('list');
+            } catch (err) {
+                console.error("Clear All Error:", err);
+                showToast('เกิดข้อผิดพลาดในการล้างข้อมูล', 'error');
+            }
+        }
+
+        // ระบบ Modal แจ้งเตือนแบบกำหนดเอง (ไม่ใช้ alert/confirm)
+        function showCustomModal(title, message, type = 'info', buttons = null) {
+            const modal = document.getElementById('custom-modal');
+            const iconEl = document.getElementById('modal-icon');
+            const titleEl = document.getElementById('modal-title');
+            const msgEl = document.getElementById('modal-message');
+            const btnContainer = document.getElementById('modal-buttons');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            if (type === 'danger' || type === 'warning') {
+                iconEl.className = 'w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl bg-rose-100 text-rose-600';
+                iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            } else if (type === 'error') {
+                iconEl.className = 'w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl bg-rose-100 text-rose-600';
+                iconEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+            } else {
+                iconEl.className = 'w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl bg-indigo-100 text-indigo-600';
+                iconEl.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+            }
+
+            btnContainer.innerHTML = '';
+            const actionButtons = buttons || [{ text: 'ตกลง', style: 'bg-indigo-600 text-white', action: closeModal }];
+
+            actionButtons.forEach(btn => {
+                const b = document.createElement('button');
+                b.textContent = btn.text;
+                b.className = `flex-1 py-3.5 px-4 rounded-2xl font-bold text-base active:scale-95 transition ${btn.style}`;
+                b.onclick = btn.action;
+                btnContainer.appendChild(b);
+            });
+
+            modal.classList.remove('hidden');
+        }
+
+        window.closeModal = function() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        };
+
+        // ระบบ Toast แจ้งเตือนสั้นๆ
+        let toastTimeout;
+        function showToast(text, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const textEl = document.getElementById('toast-text');
+
+            textEl.textContent = text;
+            if (type === 'error') {
+                icon.className = 'fa-solid fa-circle-exclamation text-rose-400';
+            } else {
+                icon.className = 'fa-solid fa-circle-check text-emerald-400';
+            }
+
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // ป้องกัน XSS เมื่อแสดงข้อความที่ผู้ใช้พิมพ์
+        function escapeHtml(unsafe) {
+            if (!unsafe) return '';
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // เริ่มทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+
+</body></html>
