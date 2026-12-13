@@ -41,6 +41,7 @@
 | จับมือทำแอป ตอน 25: ค่าเรียนรายเดือน 🧮 (Gemini Canvas · ข้อมูลในแอปเป็นตัวอย่าง · เปิดเล่นผ่านลิงก์แชร์ของ Gemini ต้องล็อกอิน Google ข้อมูลเก็บในบัญชีของคุณ) | [เล่นเลย (Gemini)](https://share.gemini.google/LOeb95jsrm3A) | [tuition/index.html](tuition/index.html) | [tuition/prompt.txt](tuition/prompt.txt) |
 | จับมือทำแอป ตอน 26: จดวันหมดประกันของใช้ 🛡️ (Gemini Canvas · ข้อมูลในแอปเป็นตัวอย่าง · เปิดเล่นผ่านลิงก์แชร์ของ Gemini ต้องล็อกอิน Google ข้อมูลเก็บในบัญชีของคุณ) | [เล่นเลย (Gemini)](https://share.gemini.google/XL1w4xBy3IeX) | [warranty/index.html](warranty/index.html) | [warranty/prompt.txt](warranty/prompt.txt) |
 | จับมือทำแอป ตอน 27: จดของกินหมดอายุ ถ่ายรูปให้ AI ช่วยอ่าน 🥫 (Gemini Canvas · ข้อมูลในแอปเป็นตัวอย่าง · เปิดเล่นผ่านลิงก์แชร์ของ Gemini ต้องล็อกอิน Google ข้อมูลเก็บในบัญชีของคุณ · ปุ่มถ่ายรูปใช้ได้เฉพาะเมื่อเปิดจาก Gemini และ AI อ่านผิดได้ · ไม่มีแจ้งเตือนมือถือ) | [เล่นเลย (Gemini)](https://share.gemini.google/eiIFHYX0ySBI) | [food/index.html](food/index.html) | [food/prompt.txt](food/prompt.txt) |
+| เครื่องคำนวณภาษีเงินได้บุคคลธรรมดา ปีภาษี 2569 🧾 (มนุษย์เงินเดือน · ประมาณการเท่านั้น ไม่ใช่คำแนะนำภาษี · ตัวเลขตรวจแล้วกับเอกสารกรมสรรพากร ดูข้อจำกัดในหน้า) | [เปิดใช้งาน](https://jabmueai.github.io/jabmue-apps/tax/) | [tax/index.html](tax/index.html) | [tax/rules.md](tax/rules.md) (ที่มาของตัวเลข) |
 
 แอปที่กดเล่นจากลิงก์ในนี้ (index.html) เก็บข้อมูลไว้ในเครื่องของคนเล่นเท่านั้น (localStorage) ไม่ส่งไปที่ไหน (ยกเว้นแอปรถมาหรือยัง ที่ต้องส่งตำแหน่งรถผ่านเซิร์ฟเวอร์)
 
