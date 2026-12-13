@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "generated": "2026-12-13T13:05:11.810Z",
+ "generated": "2026-12-13T13:06:32.431Z",
  "lib": {
-  "version": "afafbb1fc791",
-  "url": "bundles/lib-afafbb1fc791.zip",
-  "sha256": "afafbb1fc7917861edb5da13f87390285d16af414c835f1de6cf74f9d1648ccf",
-  "size": 3554078
+  "version": "664cd6815160",
+  "url": "bundles/lib-664cd6815160.zip",
+  "sha256": "664cd68151606af3fd7d3cf0ff1ef8506b076f5bff78fc2c3bf88f6f46bb6baf",
+  "size": 3712450
  },
  "apps": [
   {
@@ -635,6 +635,28 @@
    "added": "2026-12-13",
    "code": "https://github.com/jabmueai/jabmue-apps/blob/main/tuition/index.html",
    "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/tuition/prompt.txt"
+  },
+  {
+   "id": "warranty",
+   "name": "จดวันหมดประกันของใช้",
+   "emoji": "🛡️",
+   "cat": "home",
+   "ep": "ตอน 26",
+   "desc": "จดวันซื้อและวันหมดประกันของใช้ ดูว่าเหลืออีกกี่วัน",
+   "art": "shield",
+   "bg": [
+    "#E0F2FE",
+    "#DBEAFE"
+   ],
+   "clip": "https://www.youtube.com/@jabmueai",
+   "version": "23f58a1b1e4e",
+   "url": "bundles/warranty-23f58a1b1e4e.zip",
+   "sha256": "23f58a1b1e4eeaa7c44c5dd6d6c09e085ebbd28796d0a20dc47a2c7083ed9307",
+   "size": 17933,
+   "icon": "icons/warranty-db7cab1a.png",
+   "added": "2026-12-13",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/warranty/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/warranty/prompt.txt"
   }
  ]
 }
