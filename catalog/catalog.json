@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-13T13:03:46.562Z",
+ "generated": "2026-12-13T13:05:11.810Z",
  "lib": {
   "version": "afafbb1fc791",
   "url": "bundles/lib-afafbb1fc791.zip",
@@ -613,6 +613,28 @@
    "added": "2026-12-13",
    "code": "https://github.com/jabmueai/jabmue-apps/blob/main/shopping/index.html",
    "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/shopping/prompt.txt"
+  },
+  {
+   "id": "tuition",
+   "name": "ค่าเรียนรายเดือน",
+   "emoji": "🎓",
+   "cat": "money",
+   "ep": "ตอน 25",
+   "desc": "จดชั่วโมงเรียนของนักเรียนแต่ละคน และสรุปค่าเรียนรายเดือน",
+   "art": "graduation_cap",
+   "bg": [
+    "#E0F2FE",
+    "#DBEAFE"
+   ],
+   "clip": "https://www.youtube.com/@jabmueai",
+   "version": "7e2ff69349f6",
+   "url": "bundles/tuition-7e2ff69349f6.zip",
+   "sha256": "7e2ff69349f62cb4a0555c5a23dc413a28dbf1b090adc6c267ad832403ad7a35",
+   "size": 20075,
+   "icon": "icons/tuition-aa9fee68.png",
+   "added": "2026-12-13",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/tuition/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/tuition/prompt.txt"
   }
  ]
 }
