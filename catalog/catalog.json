@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-13T13:06:32.431Z",
+ "generated": "2026-12-13T13:07:47.310Z",
  "lib": {
   "version": "664cd6815160",
   "url": "bundles/lib-664cd6815160.zip",
@@ -657,6 +657,28 @@
    "added": "2026-12-13",
    "code": "https://github.com/jabmueai/jabmue-apps/blob/main/warranty/index.html",
    "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/warranty/prompt.txt"
+  },
+  {
+   "id": "foodexpiry",
+   "name": "จดของกินหมดอายุ",
+   "emoji": "🥫",
+   "cat": "home",
+   "ep": "ตอน 27",
+   "desc": "จดของกินในบ้านว่าหมดอายุเมื่อไหร่ ดูของที่ต้องรีบกิน พิมพ์เองได้",
+   "art": "canned_food",
+   "bg": [
+    "#E0F2FE",
+    "#DBEAFE"
+   ],
+   "clip": "https://www.youtube.com/@jabmueai",
+   "version": "47202ccb88de",
+   "url": "bundles/foodexpiry-47202ccb88de.zip",
+   "sha256": "47202ccb88de27dfa6d8e138d2a9b874e0a8bf30b289961879195e6a092c7ee7",
+   "size": 20666,
+   "icon": "icons/foodexpiry-8187fb7c.png",
+   "added": "2026-12-13",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/foodexpiry/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/foodexpiry/prompt.txt"
   }
  ]
 }
