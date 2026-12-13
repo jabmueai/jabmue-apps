@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-10T11:22:14.078Z",
+ "generated": "2026-12-13T13:03:46.562Z",
  "lib": {
   "version": "afafbb1fc791",
   "url": "bundles/lib-afafbb1fc791.zip",
@@ -591,6 +591,28 @@
    "added": "2026-12-08",
    "code": "https://github.com/jabmueai/jabmue-apps/blob/main/appointments/index.html",
    "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/appointments/prompt.txt"
+  },
+  {
+   "id": "shopping",
+   "name": "รายการซื้อของและเมนูสัปดาห์",
+   "emoji": "🛒",
+   "cat": "home",
+   "ep": "ตอน 24",
+   "desc": "จดรายการซื้อของ ติ๊กเมื่อซื้อแล้ว และวางเมนูอาหารทั้งสัปดาห์",
+   "art": "shopping_cart",
+   "bg": [
+    "#E0F2FE",
+    "#DBEAFE"
+   ],
+   "clip": "https://www.youtube.com/@jabmueai",
+   "version": "3e29ff965a7a",
+   "url": "bundles/shopping-3e29ff965a7a.zip",
+   "sha256": "3e29ff965a7aaf331a66db15e91cb5a0a4e5c9c8765b730a37972ba224be8dff",
+   "size": 16787,
+   "icon": "icons/shopping-5229f4c1.png",
+   "added": "2026-12-13",
+   "code": "https://github.com/jabmueai/jabmue-apps/blob/main/shopping/index.html",
+   "prompt": "https://github.com/jabmueai/jabmue-apps/blob/main/shopping/prompt.txt"
   }
  ]
 }
