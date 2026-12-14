@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5fb8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>สมุดภาษี 2569</title>
+<style>
+:root{--bg:#f0f6fe;--ink:#10243a;--mut:#4a6078;--line:#dbe7f5;--blue:#0b63c5;--blue2:#0a4fa3;--green:#0f8a4a;--greenbg:#d9f4e5;--amber:#9a5200;--amberbg:#fff0cf;--red:#b3261e;--redbg:#fde4e1;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,"Sarabun","Noto Sans Thai","Thonburi",system-ui,sans-serif;font-size:18px;line-height:1.45;background:var(--bg);color:var(--ink);padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}
+.hide{display:none!important}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+header{background:linear-gradient(135deg,#0a4fa3,#0b6bcb);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header>div,main,.disc>div,.sample{max-width:560px;margin-left:auto;margin-right:auto}
+header h1{margin:0;font-size:24px;letter-spacing:.2px}
+header .sub{font-size:15px;opacity:.95;margin-top:2px}
+.disc{background:var(--amberbg);border-bottom:2px solid #e0a800;color:#4d3600;padding:8px 14px;font-size:14px;line-height:1.4}
+.disc b{font-weight:800}
+.sample{background:#ffe14d;border:3px solid #c79a00;color:#3a2c00;margin:12px auto;padding:12px 14px;border-radius:16px}
+.sample{width:calc(100% - 24px)}
+.sample .sT{font-weight:800;font-size:19px}
+.sample .sS{font-size:15px;margin-top:2px}
+.sample button{display:block;width:100%;margin-top:10px}
+main{padding:12px}
+.spin{display:inline-block;width:22px;height:22px;border:4px solid #c9dcf3;border-top-color:var(--blue);border-radius:50%;vertical-align:-5px;margin-right:8px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}*{transition:none!important}}
+/* tabs */
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:20;box-shadow:0 -4px 14px rgba(11,60,120,.08)}
+.tabs button{flex:1;max-width:187px;border:0;background:none;padding:8px 4px 8px;font-size:15px;font-weight:700;color:#4a6078;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px}
+.tabs button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--blue)}
+.tabs button.on span{border-bottom:3px solid var(--blue)}
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:21;border:0;background:var(--green);color:#fff;font-size:34px;font-weight:700;line-height:1;width:60px;height:60px;border-radius:30px;box-shadow:0 6px 16px rgba(10,80,40,.4);display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+/* cards */
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(11,60,120,.09)}
+h2{margin:0 0 4px;font-size:21px}
+h2 .em{margin-right:6px}
+.note,small{color:var(--mut);font-size:14px;line-height:1.4}
+label{display:block;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;font-size:19px;padding:12px;min-height:50px;border:2px solid #aac2dc;border-radius:14px;background:#fff;color:var(--ink);font-family:inherit}
+input[type=checkbox]{width:24px;min-height:24px;vertical-align:-5px;margin-right:8px}
+input[type=range]{padding:0;min-height:36px;accent-color:var(--blue);border:0;background:none}
+.row2{display:flex;gap:10px}.row2>*{flex:1;min-width:0}
+.money{position:relative}.money:before{content:"฿";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--mut)}.money input{padding-left:34px}
+button.big{font-size:20px;font-weight:800;padding:14px;min-height:54px;border:0;border-radius:16px;background:var(--green);color:#fff;width:100%;margin-top:12px}
+button.blue{background:var(--blue)}button.red{background:var(--red)}button.gray{background:#5b7088}
+button.ghost{background:#e6effa;color:var(--blue2)}
+button.small{font-size:16px;padding:8px 14px;min-height:42px;border:0;border-radius:12px;background:#e3edf8;color:#0a4388;font-weight:700}
+button.small.del{background:var(--redbg);color:#8f1c14}
+.seg{display:flex;gap:6px;margin:6px 0 10px}
+.seg button{flex:1;padding:10px 6px;min-height:48px;border:2px solid #aac2dc;background:#fff;border-radius:14px;font-size:17px;font-weight:700;color:var(--mut)}
+.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* list */
+.item{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .ic{font-size:26px;width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;background:#eaf2fc;border-radius:12px}
+.item .t{flex:1;min-width:0}.item .t b{display:block;font-size:17px}.item .t span{font-size:14px;color:var(--mut);display:block}
+.item .acts{display:flex;flex-direction:column;gap:6px}
+.empty{text-align:center;padding:18px 8px;color:var(--mut)}
+.empty .big-ic{font-size:44px;display:block}
+.steps{text-align:left;margin:10px auto 0;padding-left:22px;max-width:380px;font-size:16px;color:var(--ink)}
+.steps li{margin:4px 0}
+.addrow{display:flex;gap:10px;margin-bottom:14px}.addrow button{margin:0;font-size:18px}
+.tot{display:flex;gap:10px;margin-bottom:14px}.tot>div{flex:1;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 2px 10px rgba(11,60,120,.09)}
+.tot small{display:block}.tot b{font-size:22px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0a4fa3,#0b78dc);color:#fff;border-radius:24px;padding:18px 16px;margin-bottom:14px;box-shadow:0 8px 22px rgba(10,79,163,.35)}
+.hero .hl{font-size:16px;opacity:.95}
+.hero .hl small{color:#dcecff}
+.hero-num{font-size:48px;font-weight:800;line-height:1.1;margin:2px 0 8px}
+.pill{display:inline-block;padding:7px 14px;border-radius:20px;font-weight:800;font-size:17px;background:#fff;color:var(--blue2)}
+.pill.pay{background:var(--amberbg);color:var(--amber)}
+.pill.ref{background:var(--greenbg);color:#0a5d31}
+.stats{display:flex;gap:8px;margin-top:14px}
+.stats>div{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:8px 8px;min-width:0}
+.stats small{display:block;color:#e4f0ff;font-size:13px}
+.stats b{font-size:17px;word-break:break-word}
+details{margin-top:10px}
+details summary{cursor:pointer;font-weight:700;color:var(--blue2);min-height:40px;display:flex;align-items:center}
+.hero+details,.card details{margin-top:6px}
+.dl .row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dl .row:last-child{border:0}
+/* chart */
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:inherit}
+/* rings */
+.rc{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rc:last-child{border:0}
+.ring{width:68px;height:68px;flex:none}
+.ring text{font-family:inherit}
+.rc .rt{flex:1;min-width:0}.rc .rt .nm{font-weight:800;font-size:18px}
+.rc .rt .us{font-size:14px;color:var(--mut)}
+.rc .rt .lf{font-size:17px;font-weight:800;color:var(--green)}
+.rc .rt .lf.full{color:var(--blue2)}.rc .rt .lf.near{color:var(--amber)}
+.mini{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.mini:last-child{border:0}
+/* what-if */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chips button{border:2px solid #aac2dc;background:#fff;color:var(--blue2);border-radius:20px;padding:8px 14px;font-size:16px;font-weight:700;min-height:44px}
+.result{background:var(--greenbg);border:2px solid #34b36f;border-radius:16px;padding:12px 14px;margin-top:10px}
+.result .wbig{font-size:20px}.result .wbig b{font-size:30px;color:#0a5d31;display:block}
+.warn{color:var(--red);font-size:15px;font-weight:700;margin-top:6px}
+.msg{background:#e3edf8;padding:8px 12px;border-radius:12px;margin:10px 0;font-size:16px}
+.msg.err{background:var(--redbg);color:#7d1710}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheetBg{position:absolute;inset:0;background:rgba(8,28,56,.6)}
+.sheetBody{position:relative;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.grab{width:44px;height:5px;background:#c3d3e6;border-radius:3px;margin:0 auto 8px}
+.shHead{display:flex;justify-content:space-between;align-items:center}
+.shHead h2{margin:0}
+.x{border:0;background:#e6effa;color:var(--blue2);width:44px;height:44px;border-radius:22px;font-size:24px;font-weight:700;line-height:1}
+.hint{background:#eef5ff;border-radius:12px;padding:8px 12px;margin-top:6px;font-size:15px;color:#27425f}
+.preview{background:var(--greenbg);color:#0a5d31;border-radius:12px;padding:8px 12px;margin-top:10px;font-weight:700;font-size:16px}
+/* toast */
+.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:536px;margin:0 auto;background:#10243a;color:#fff;border-radius:16px;padding:12px 14px;z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:17px}
+.toast button{border:0;background:#fff;color:#10243a;border-radius:12px;padding:8px 14px;font-weight:800;font-size:16px;min-height:40px;flex:none}
+</style>
+</head>
+<body>
+<header><div><h1>สมุดภาษี 2569</h1><div class="sub">จดรายรับ ค่าลดหย่อน แล้วดูว่าเหลือสิทธิอีกเท่าไร</div></div></header>
+<div class="disc" id="disc"><div><b>ประมาณการ ไม่ใช่คำปรึกษาภาษี ตรวจกับกรมสรรพากรหรือผู้เชี่ยวชาญ</b> · กรมสรรพากรยังไม่ออกแบบฟอร์มปี 2569 ตัวเลขใช้เกณฑ์ล่าสุดที่กรมประกาศ</div></div>
+<div class="sample hide" id="sampleBox"><div class="sT">นี่คือข้อมูลตัวอย่าง ยังไม่ใช่ข้อมูลของคุณ</div><div class="sS">ลองเลื่อนดูหน้าจอได้เลย พร้อมเมื่อไรกดปุ่มด้านล่างเพื่อเริ่มจดของคุณเอง</div><button class="big" id="startMine">เริ่มใช้งานของฉัน</button></div>
+<main id="loading"><div class="card"><span class="spin"></span>กำลังโหลดข้อมูล...</div></main>
+
+<!-- ===== สรุป (หน้าแรก) ===== -->
+<main id="pSum" class="hide">
+  <div class="seg" role="group" aria-label="ช่วงเวลาที่คำนวณ"><button id="mYear" class="on">ทั้งปี (ตามที่วางไว้)</button><button id="mNow">ถึงเดือนนี้</button></div>
+  <div class="card hide" id="sumEmpty">
+    <div class="empty"><span class="big-ic">📒</span><h2>เริ่มจดรายการแรกกันเลย</h2>
+    <ol class="steps"><li>กดปุ่มเขียวกลมที่มุมขวาล่าง <b>+</b></li><li>เลือก <b>รายได้</b> หมวด เงินเดือน ใส่จำนวนต่อเดือน</li><li>เพิ่ม <b>ค่าลดหย่อน</b> เช่น ประกัน กองทุน</li><li>กลับมาหน้านี้ดูภาษีและสิทธิที่เหลือ</li></ol></div>
+    <button class="big" id="emptyAdd">+ จดรายได้ตัวแรก</button>
+  </div>
+  <div id="sumBody">
+    <section class="hero" aria-label="ภาษีที่ประมาณได้">
+      <div class="hl">ภาษีที่ประมาณได้ <small id="modeLbl"></small></div>
+      <div class="hero-num" id="sTax">฿0</div>
+      <div class="pill" id="sBal"></div>
+      <div class="stats">
+        <div><small>เงินได้รวม</small><b id="stInc">฿0</b></div>
+        <div><small>ถูกหักไว้แล้ว</small><b id="stWh">฿0</b></div>
+        <div><small>เงินได้สุทธิ</small><b id="stNet">฿0</b></div>
+      </div>
+    </section>
+    <div class="card">
+      <h2><span class="em">📊</span>รายได้ต่อเดือน</h2>
+      <div class="chart" id="chart"></div>
+      <div class="note" id="chartNote"></div>
+    </div>
+    <div class="card">
+      <h2><span class="em">🎯</span>เหลือสิทธิลดหย่อนอีกเท่าไร</h2>
+      <div class="note">วงกลมคือสัดส่วนที่ใช้แล้วเทียบกับเพดานของหมวดนั้น นับจากที่จดไว้</div>
+      <div id="rooms"></div>
+    </div>
+    <div class="card">
+      <h2><span class="em">🧮</span>ลองเพิ่มดู ภาษีลดลงเท่าไร</h2>
+      <label for="wCat">หมวด</label><select id="wCat"></select>
+      <label for="wAmt">จำนวนที่อยากลองเพิ่ม</label>
+      <div class="money"><input id="wAmt" inputmode="decimal" placeholder="เช่น 20000"></div>
+      <input type="range" id="wRange" min="0" max="100000" step="1000" value="0" aria-label="เลื่อนเพื่อลองจำนวนเงิน">
+      <div class="chips" id="wChips"></div>
+      <div class="result hide" id="wRes"></div>
+      <div class="note" style="margin-top:8px">เป็นตัวเลขเปรียบเทียบเท่านั้น แอปไม่ได้ชี้ว่าควรเลือกผลิตภัณฑ์ใด ตรวจเงื่อนไขของแต่ละหมวด (เช่น ระยะเวลาถือครองกองทุน) ก่อนตัดสินใจ</div>
+    </div>
+    <div class="card">
+      <details><summary>ดูรายละเอียดการคำนวณ</summary>
+        <div class="dl" id="sLines"></div>
+        <div class="note" id="sNotes"></div>
+      </details>
+    </div>
+  </div>
+</main>
+
+<!-- ===== สมุด ===== -->
+<main id="pLog" class="hide">
+  <div class="tot"><div><small>รายได้ทั้งปีที่จดไว้</small><b id="totInc">฿0</b></div><div><small>ค่าลดหย่อนที่จดไว้</small><b id="totDed">฿0</b></div></div>
+  <div class="addrow"><button class="big" id="addInc">+ จดรายได้</button><button class="big blue" id="addDed">+ จดค่าลดหย่อน</button></div>
+  <div class="card"><h2><span class="em">💼</span>รายได้ที่จดไว้</h2><div id="listInc"></div></div>
+  <div class="card"><h2><span class="em">🛡️</span>ค่าลดหย่อนที่จดไว้</h2><div id="listDed"></div></div>
+</main>
+
+<!-- ===== ตั้งค่า ===== -->
+<main id="pSet" class="hide">
+  <div class="card">
+    <h2><span class="em">👨‍👩‍👧</span>ข้อมูลครอบครัว</h2><div class="note">ใช้คำนวณค่าลดหย่อนส่วนตัว</div>
+    <label><input type="checkbox" id="spouse"> คู่สมรสไม่มีเงินได้</label>
+    <label for="parents">จำนวนบิดามารดาที่อุปการะ (0-4)</label><input id="parents" inputmode="numeric" placeholder="0">
+    <label for="kids">ปีเกิดบุตร (พ.ศ. คั่นด้วยจุลภาค เช่น 2557,2562)</label><input id="kids" placeholder="เว้นว่างถ้าไม่มี">
+    <button class="big blue" id="saveProf">บันทึกข้อมูลครอบครัว</button>
+  </div>
+  <div class="card">
+    <h2><span class="em">💾</span>สำรองข้อมูล</h2>
+    <button class="big blue" id="exportBtn">ดาวน์โหลดไฟล์สำรอง</button>
+    <button class="big blue" id="copyBtn">คัดลอกข้อมูลสำรองเป็นข้อความ</button>
+    <label for="restoreTxt">วางข้อมูลสำรองเพื่อกู้คืน</label><textarea id="restoreTxt" rows="3"></textarea>
+    <button class="big gray" id="restoreBtn">กู้คืนจากข้อความ</button>
+    <div class="msg hide" id="setMsg" role="status"></div>
+    <div class="note" style="margin-top:8px">บางเครื่องดาวน์โหลดไฟล์ไม่ได้ในแอป ถ้าเป็นแบบนั้นให้ใช้ "คัดลอกเป็นข้อความ" ไปเก็บไว้ในโน้ต ข้อมูลเก็บในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ใด</div>
+  </div>
+  <div class="card">
+    <h2><span class="em">🗂️</span>ข้อมูล</h2>
+    <button class="big red" id="clearBtn">ล้างข้อมูลทั้งหมด</button>
+    <button class="big gray" id="sampleBtn">ดูข้อมูลตัวอย่างอีกครั้ง</button>
+  </div>
+  <div class="card note">เครื่องคำนวณนี้รองรับเงินเดือนและเงินได้ 40(1)/(2) เท่านั้น ไม่รวมผู้อายุ 65 ปีขึ้นไป ฟรีแลนซ์/ค่าเช่า/ธุรกิจ และเงินได้แยกยื่น กติกาตรวจเมื่อ <span id="chk"></span></div>
+</main>
+
+<button class="fab" id="fab" aria-label="จดรายการใหม่" title="จดรายการใหม่">+</button>
+
+<nav class="tabs" aria-label="เมนูหลัก">
+  <button id="tSum" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>สรุป</span></button>
+  <button id="tLog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V3zM9 8h6M9 12h6"/></svg><span>สมุด</span></button>
+  <button id="tSet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>ตั้งค่า</span></button>
+</nav>
+
+<!-- ===== ฟอร์มจดรายการ (แผ่นเลื่อนขึ้น) ===== -->
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="sheetBg" id="sheetBg"></div>
+  <div class="sheetBody">
+    <div class="grab"></div>
+    <div class="shHead"><h2 id="formTitle">จดรายการใหม่</h2><button class="x" id="closeSheet" aria-label="ปิด">×</button></div>
+    <div class="seg" id="kindSeg" role="group" aria-label="ประเภทรายการ"><button id="kInc" class="on">💼 รายได้</button><button id="kDed">🛡️ ค่าลดหย่อน</button></div>
+    <label for="cat">หมวด</label><select id="cat"></select>
+    <div class="hint" id="catHint"></div>
+    <label>จ่าย/ได้รับแบบไหน</label>
+    <div class="seg" role="group" aria-label="ความถี่"><button id="fOnce">ครั้งเดียว</button><button id="fMonthly" class="on">ทุกเดือน</button></div>
+    <label for="amount" id="lblAmt">จำนวนเงินต่อเดือน</label>
+    <div class="money"><input id="amount" inputmode="decimal" placeholder="เช่น 30000"></div>
+    <div id="wh"><label for="withheld" id="lblWh">ภาษีที่ถูกหักไว้ต่อเดือน (ดูจากสลิปเงินเดือน)</label><div class="money"><input id="withheld" inputmode="decimal" placeholder="0"></div></div>
+    <div class="row2"><div><label for="m1" id="lblM1">เริ่มเดือน</label><select id="m1"></select></div><div id="m2wrap"><label for="m2">ถึงเดือน</label><select id="m2"></select></div></div>
+    <div class="note" id="freqNote">ถ้าเงินเดือนขึ้นกลางปี ให้จบรายการเก่า แล้วเพิ่มรายการใหม่</div>
+    <div class="preview hide" id="preview"></div>
+    <label for="note">บันทึกช่วยจำ (ไม่บังคับ)</label><input id="note" placeholder="เช่น เบี้ยประกัน บริษัท ก" maxlength="80">
+    <div class="msg err hide" id="formMsg" role="alert"></div>
+    <button class="big" id="saveBtn">+ บันทึกรายการ</button>
+    <button class="big gray hide" id="cancelEdit">ยกเลิกการแก้ไข</button>
+  </div>
+</div>
+
+<div class="toast hide" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button id="toastAct" class="hide"></button></div>
+
+<script>
+var RULES = {"taxYear":2569,"taxYearCE":2026,"checkedOn":"2026-12-13","note":"ปีภาษี 2569 = เงินได้ที่ได้รับ 1 ม.ค.-31 ธ.ค. 2569 ยื่นภายใน มี.ค. 2570 (ยื่นออนไลน์ถึงต้น เม.ย.). กรมสรรพากรยังไม่ออกคู่มือ/แบบฟอร์มปี 2569 ตัวเลขทั้งหมดจึงตามเกณฑ์ล่าสุดที่กรมประกาศ (หน้าลดหย่อน + คู่มือ ภ.ง.ด.90 ปี 2567 + แบบแนบลดหย่อนปี 2568) ตรวจซ้ำเมื่อกรมออกแบบปี 2569","sources":{"rd_allowances":{"title":"กรมสรรพากร: ผู้มีเงินได้มีสิทธิหักลดหย่อนอะไรได้บ้าง? (รายการลดหย่อนและเพดาน) — เอกสารลงวันที่ ม.ค. 2568 (ไม่ใช่เอกสารปี 2569)","url":"https://www.rd.go.th/557.html","kind":"primary"},"rd_guide67":{"title":"กรมสรรพากร: Guide to Personal Income Tax Return 2024 (ภ.ง.ด.90) - อัตราภาษี, ค่าใช้จ่าย 50%/100,000, กองทุนสำรองเลี้ยงชีพ, Thai ESG (กฎกระทรวง 395), เงินบริจาค, ภาษี 0.5%, ตัวอย่างคำนวณ","url":"https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf","kind":"primary"},"rd_allow68":{"title":"กรมสรรพากร: แบบแนบลดหย่อน ภ.ง.ด.90/91 ปีภาษี 2568 (รายการล่าสุดที่กรมเผยแพร่ ไม่มี SSF แล้ว บุตรคนที่ 2 เกิดตั้งแต่ 2018)","url":"https://www.rd.go.th/fileadmin/download/english_form/2025/Allowance2568_eng_310368_02.pdf","kind":"primary"},"sso":{"title":"สำนักงานประกันสังคม: ค่าจ้างที่ใช้คำนวณเงินสมทบ 1,650-17,500 บาท ตั้งแต่ 1 ม.ค. 2569 ลูกจ้างจ่าย 5%","url":"https://www.sso.go.th/wpr/main/general/%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%E0%B8%AA%E0%B8%A1%E0%B8%97%E0%B8%9A%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%8A%E0%B8%B3%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99_singleview_detail_1_193_0/438_438/?site=&amp=&page=preview&amp=&id=438","kind":"primary"}},"brackets":[{"upTo":150000,"rate":0},{"upTo":300000,"rate":0.05},{"upTo":500000,"rate":0.1},{"upTo":750000,"rate":0.15},{"upTo":1000000,"rate":0.2},{"upTo":2000000,"rate":0.25},{"upTo":5000000,"rate":0.3},{"upTo":null,"rate":0.35}],"expense":{"rate":0.5,"cap":100000,"appliesTo":"40(1)+40(2) รวมกัน","source":"rd_guide67"},"allowances":{"personal":{"amount":60000,"source":"rd_allowances"},"spouseNoIncome":{"amount":60000,"source":"rd_allowances"},"child":{"amount":30000,"secondChildOnwardBornFromBE":2561,"secondChildOnwardAmount":60000,"source":"rd_allowances"},"parent":{"amount":30000,"maxPeople":4,"source":"rd_allowances"},"disabled":{"amount":60000,"source":"rd_allowances"},"pregnancy":{"cap":60000,"source":"rd_allowances"},"lifeInsurance":{"cap":100000,"source":"rd_allowances"},"healthInsurance":{"cap":25000,"combinedWithLifeCap":100000,"source":"rd_allowances"},"spouseLifeInsurance":{"cap":10000,"source":"rd_allowances"},"parentsHealthInsurance":{"cap":15000,"source":"rd_allowances"},"pvdAllowanceCap":{"amount":10000,"note":"เงินสะสมกองทุนสำรองเลี้ยงชีพ 10,000 บาทแรกลงช่องลดหย่อน ส่วนที่เกินนำไปหักจากเงินได้ 40(1) ก่อนหักค่าใช้จ่าย","source":"rd_guide67"},"pensionInsurance":{"rate":0.15,"cap":200000,"source":"rd_allowances"},"rmf":{"rate":0.3,"cap":500000,"source":"rd_allowances"},"retirementGroupCap":{"amount":500000,"includes":["pvd","gpf","teacherFund","rmf","pensionInsurance"],"source":"rd_allowances"},"gpf":{"cap":500000,"source":"rd_allowances"},"teacherFund":{"cap":500000,"source":"rd_allowances"},"nsf":{"cap":30000,"source":"rd_allowances"},"thaiEsg":{"rate":0.3,"cap":300000,"purchaseYears":"ซื้อ 1 ม.ค. 2567 - 31 ธ.ค. 2569 ถือครอง 5 ปีติดต่อกัน (ซื้อตั้งแต่ 1 ม.ค. 2570: เพดาน 100,000 ถือ 8 ปี) แยกจากเพดานเกษียณ 500,000","source":"rd_guide67"},"homeLoanInterest":{"cap":100000,"source":"rd_allowances"},"socialSecurity":{"cap":9000,"source":"rd_allowances","flag":"UNCONFIRMED_2569"},"socialEnterprise":{"cap":100000,"source":"rd_allowances"},"politicalDonation":{"cap":10000,"source":"rd_allowances"}},"donations":{"doubleRateCapOfNet":0.1,"singleRateCapOfNet":0.1,"note":"บริจาคที่นับ 2 เท่า (การศึกษา/กีฬา/โรงพยาบาลรัฐ ผ่าน e-Donation) รวมไม่เกิน 10% ของเงินได้หลังหักค่าใช้จ่ายและค่าลดหย่อน; บริจาคทั่วไปนับ 1 เท่า ไม่เกิน 10% ของยอดที่เหลือหลังหักข้อแรก","source":"rd_guide67"},"minimumTax":{"rate":0.005,"applyWhenNon401Gross":120000,"ignoreIfBelow":5000,"source":"rd_guide67"},"unconfirmed":["เพดานลดหย่อนเงินสมทบประกันสังคม: หน้าลดหย่อนของกรม (rd.go.th/557 เอกสารลงวันที่ ม.ค. 2568) ระบุ 9,000 บาท แต่ปี 2569 เพดานค่าจ้างประกันสังคมเป็น 17,500 (จ่ายได้สูงสุด 875/เดือน = 10,500/ปี) ยังไม่พบประกาศของกรมว่าเพิ่มเพดานลดหย่อน แอปใช้ 9,000 ตามหน้าลดหย่อนของกรม ผู้ที่จ่ายเต็ม 10,500 อาจลดหย่อนได้ถึง 10,500 ผลต่างภาษีประมาณ 75–525 บาท (ส่วนต่าง 1,500 x อัตราภาษี 5–35%) ตรวจกับกรมก่อนยื่น","มาตรการเฉพาะปี: ไม่พบประกาศมาตรการ Easy E-Receipt สำหรับปีภาษี 2569 (ปี 2568 เคยมี Easy E-Receipt 2.0 ท่องเที่ยว และซื้องานศิลปะ) ส่วน ครม. 17 พ.ย. 2569 เห็นชอบลดหย่อนค่าซ่อมบ้าน (ไม่เกิน 100,000) และซ่อมรถ (ไม่เกิน 30,000) กรณีอุทกภัย ให้ใช้ในปีภาษี 2569 — พบในข่าวเท่านั้น ยังไม่ยืนยันกับกรม แอปไม่รวม ตรวจกับกรมก่อนยื่น","SSF: แบบแนบลดหย่อนปี 2568 ของกรมไม่มีรายการ SSF แล้ว และแหล่งรองระบุว่าสิทธิซื้อสิ้นสุดปี 2567 จึงไม่รวม (ตรวจกับกรมก่อนยื่น)","ThaiESGX: มีรายการในแบบแนบลดหย่อนปี 2568 ของกรม เพดานปี 2569 ยังไม่ยืนยัน แอปไม่คำนวณ (กองทุนอื่นที่ออกใหม่ก็ไม่รวม)","จำนวนบุตรสูงสุดที่ลดหย่อนได้สำหรับบุตรที่เกิดก่อนปี 2561: หน้าลดหย่อนของกรมไม่ระบุเพดานจำนวนคน แอปไม่จำกัดจำนวน (ตรวจกับกรม)","เงินสะสมกองทุนสำรองเลี้ยงชีพ: แอปนับตามยอดที่กรอก (ไม่เกินเพดานกลุ่มเกษียณ 500,000) ไม่ได้ตรวจเพดานอัตราสะสมตามข้อบังคับกองทุน ให้ดูยอดจาก 50 ทวิ/ใบรับรองกองทุน","ตารางอัตราภาษี: ใช้ตารางล่าสุดจากคู่มือ ภ.ง.ด.90 ปี 2567 ยังไม่มีประกาศเปลี่ยนสำหรับปี 2569","การลดหย่อนเงินบริจาควัดตั้งแต่ปี 2569 ต้องผ่าน e-Donation (แหล่งรอง): แอปให้กรอกยอดเงินบริจาคตามที่มีสิทธิจริงเท่านั้น","เงื่อนไขอายุ/รายได้บิดามารดา อายุบุตร และการสมรสจดทะเบียน: ผู้ใช้ต้องตรวจเอง แอปไม่ตรวจให้"],"notCovered":["ยกเว้นเงินได้ 190,000 บาทสำหรับผู้อายุ 65 ปีขึ้นไป และผู้พิการที่มีบัตรประจำตัว: แอปไม่คำนวณ ผู้ใช้กลุ่มนี้จะได้ภาษีสูงเกินจริง (ที่มา: คู่มือ ภ.ง.ด.90 ของกรม)","เงินได้ 40(3)-(8) (เช่น ฟรีแลนซ์/ค่าลิขสิทธิ์/ค่าเช่า/ธุรกิจ) ที่มีค่าใช้จ่ายเหมาแตกต่างกัน","ภาษีขั้นต่ำ 0.5% สำหรับเงินได้ 40(3)-(8) (คำนวณเฉพาะ 40(2) ที่เกิน 120,000)","การยื่นรวมกับคู่สมรสที่มีเงินได้ทั้งคู่","เงินได้ที่เสียภาษีแยก (ค่าชดเชยเลิกจ้าง/เงินกองทุนเมื่อออก/ขายอสังหาฯ ฯลฯ) และเงินได้จากต่างประเทศ","เครดิตภาษีเงินปันผล, การขายกองทุน RMF/ThaiESG ที่ผิดเงื่อนไข (ต้องคืนสิทธิ)","ภาษีนิติบุคคล/ภาษีมูลค่าเพิ่ม"]};
+/* Thai personal income tax estimator (salary 40(1)/(2)). ONE source of truth: rules come from rules-2569.json.
+   UMD: window.TaxCalc in the browser, module.exports in node. No network, no DOM. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.TaxCalc = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  const num = (v) => { const n = Number(String(v == null ? '' : v).replace(/,/g, '')); return Number.isFinite(n) && n > 0 ? n : 0; };
+  const cnt = (v) => Math.max(0, Math.floor(num(v)));
+  const min = Math.min, max = Math.max;
+
+  function bracketTax(net, brackets) {
+    let tax = 0, prev = 0; const rows = [];
+    for (const b of brackets) {
+      const top = b.upTo == null ? Infinity : b.upTo;
+      const inBand = max(0, min(net, top) - prev);
+      const t = inBand * b.rate;
+      rows.push({ from: prev, to: b.upTo, rate: b.rate, amount: inBand, tax: t });
+      tax += t; prev = top; if (net <= top) break;
+    }
+    return { tax, rows };
+  }
+  function marginalRate(net, brackets) {
+    for (const b of brackets) { if (b.upTo == null || net <= b.upTo) return b.rate; }
+    return brackets[brackets.length - 1].rate;
+  }
+
+  function childAllowance(birthYears, a) {
+    const years = birthYears.map(cnt).filter((y) => y > 0).sort((x, y) => x - y); // older first
+    let total = 0, n60 = 0, n30 = 0;
+    years.forEach((y, i) => {
+      if (i >= 1 && y >= a.secondChildOnwardBornFromBE) { total += a.secondChildOnwardAmount; n60++; }
+      else { total += a.amount; n30++; }
+    });
+    return { total, n30, n60, count: years.length };
+  }
+
+  function calculate(input, rules) {
+    const R = rules.allowances;
+    const i = input || {};
+    const salary = num(i.salary), other402 = num(i.other402), withheld = num(i.withheld);
+    const grossAssessable = salary + other402; // base for the % caps (assessable income)
+
+    // --- retirement group (500,000 combined). Priority order: PVD, GPF, teacher fund, pension insurance, RMF.
+    const groupCap = R.retirementGroupCap.amount;
+    let used = 0;
+    const take = (want) => { const got = max(0, min(want, groupCap - used)); used += got; return got; };
+    const pvdWant = min(num(i.pvd), groupCap);
+    const pvdCounted = take(pvdWant);
+    const gpfCounted = take(min(num(i.gpf), R.gpf.cap));
+    const teacherCounted = take(min(num(i.teacherFund), R.teacherFund.cap));
+    const pensionLimit = min(R.pensionInsurance.cap, grossAssessable * R.pensionInsurance.rate);
+    const pensionCounted = take(min(num(i.pensionInsurance), pensionLimit));
+    const rmfLimit = min(R.rmf.cap, grossAssessable * R.rmf.rate);
+    const rmfCounted = take(min(num(i.rmf), rmfLimit));
+    const retirementUsed = used;
+
+    // --- deductions taken from 40(1) income BEFORE the 50% expense (RD guide: PVD above 10,000, GPF, teacher fund)
+    const pvdInAllowance = min(pvdCounted, R.pvdAllowanceCap.amount);
+    const pvdFrom401 = pvdCounted - pvdInAllowance;
+    const preExpense401 = min(salary, pvdFrom401 + gpfCounted + teacherCounted);
+    const income401After = salary - preExpense401;
+    const incomeBeforeExpense = income401After + other402;
+    const expense = min(incomeBeforeExpense * rules.expense.rate, rules.expense.cap);
+    const incomeAfterExpense = max(0, incomeBeforeExpense - expense);
+
+    // --- allowances
+    const lines = [];
+    const add = (key, label, amount, note) => { lines.push({ key, label, amount, note: note || '' }); return amount; };
+    add('personal', 'ส่วนตัว', R.personal.amount);
+    if (i.spouseNoIncome) add('spouse', 'คู่สมรสไม่มีเงินได้', R.spouseNoIncome.amount);
+    const ch = childAllowance(Array.isArray(i.childBirthYears) ? i.childBirthYears : [], R.child);
+    if (ch.count) add('child', 'บุตร', ch.total, ch.n30 + ' คน x 30,000 + ' + ch.n60 + ' คน x 60,000');
+    const parents = min(cnt(i.parents), R.parent.maxPeople);
+    if (parents) add('parents', 'อุปการะบิดามารดา', parents * R.parent.amount);
+    const disabled = cnt(i.disabled);
+    if (disabled) add('disabled', 'อุปการะคนพิการ/ทุพพลภาพ', disabled * R.disabled.amount);
+    const preg = min(num(i.pregnancy), R.pregnancy.cap);
+    if (preg) add('pregnancy', 'ฝากครรภ์/คลอดบุตร', preg);
+    const health = min(num(i.healthInsurance), R.healthInsurance.cap);
+    const life = min(num(i.lifeInsurance), R.lifeInsurance.cap, R.healthInsurance.combinedWithLifeCap - health);
+    if (life) add('life', 'เบี้ยประกันชีวิต', life);
+    if (health) add('health', 'เบี้ยประกันสุขภาพ', health);
+    const spouseLife = i.spouseNoIncome ? min(num(i.spouseLifeInsurance), R.spouseLifeInsurance.cap) : 0;
+    if (spouseLife) add('spouseLife', 'ประกันชีวิตคู่สมรส', spouseLife);
+    const parentsHealth = min(num(i.parentsHealth), R.parentsHealthInsurance.cap);
+    if (parentsHealth) add('parentsHealth', 'ประกันสุขภาพบิดามารดา', parentsHealth);
+    if (pvdInAllowance) add('pvd', 'กองทุนสำรองเลี้ยงชีพ (ส่วนไม่เกิน 10,000)', pvdInAllowance);
+    if (pensionCounted) add('pension', 'ประกันชีวิตแบบบำนาญ', pensionCounted);
+    if (rmfCounted) add('rmf', 'กองทุน RMF', rmfCounted);
+    const nsf = min(num(i.nsf), R.nsf.cap);
+    if (nsf) add('nsf', 'กองทุนการออมแห่งชาติ (กอช.)', nsf);
+    const esgLimit = min(R.thaiEsg.cap, grossAssessable * R.thaiEsg.rate);
+    const esg = min(num(i.thaiEsg), esgLimit);
+    if (esg) add('thaiEsg', 'กองทุน Thai ESG', esg);
+    const home = min(num(i.homeLoanInterest), R.homeLoanInterest.cap);
+    if (home) add('home', 'ดอกเบี้ยบ้าน', home);
+    const sso = min(num(i.socialSecurity), R.socialSecurity.cap);
+    if (sso) add('sso', 'ประกันสังคม', sso, 'เพดาน ' + R.socialSecurity.cap + ' ตามหน้าลดหย่อนกรมสรรพากร (ยังไม่ยืนยันปี 2569 อาจถึง 10,500 ผลต่างภาษีราว 75–525 บาท)');
+    const socEnt = min(num(i.socialEnterprise), R.socialEnterprise.cap);
+    if (socEnt) add('socEnt', 'ลงทุนวิสาหกิจเพื่อสังคม', socEnt);
+    const party = min(num(i.politicalDonation), R.politicalDonation.cap);
+    if (party) add('party', 'บริจาคพรรคการเมือง', party);
+
+    const allowanceTotal = lines.reduce((s, l) => s + l.amount, 0);
+    const afterAllowances = max(0, incomeAfterExpense - allowanceTotal); // RD item 3
+
+    // --- donations: 2x (capped 10% of item 3), then 1x (capped 10% of remainder)
+    const d2raw = num(i.donation2x);
+    const d2ded = min(d2raw * 2, afterAllowances * rules.donations.doubleRateCapOfNet);
+    const afterD2 = afterAllowances - d2ded;
+    const d1raw = num(i.donation1x);
+    const d1ded = min(d1raw, afterD2 * rules.donations.singleRateCapOfNet);
+    const netIncome = max(0, afterD2 - d1ded);
+
+    // --- tax
+    const bt = bracketTax(netIncome, rules.brackets);
+    const gross402 = other402; // non-40(1) assessable income handled here
+    const minTaxRaw = gross402 >= rules.minimumTax.applyWhenNon401Gross ? gross402 * rules.minimumTax.rate : 0;
+    const minTaxApplies = minTaxRaw >= rules.minimumTax.ignoreIfBelow && minTaxRaw > bt.tax;
+    const taxTotal = Math.round((minTaxApplies ? minTaxRaw : bt.tax) * 100) / 100;
+    const balance = Math.round((taxTotal - withheld) * 100) / 100; // >0 pay more, <0 refund
+
+    // --- headroom (informational: how much more can still count under each cap)
+    const headroom = [
+      { key: 'retirement', label: 'กลุ่มเกษียณรวม (PVD/กบข./ครูเอกชน/RMF/ประกันบำนาญ)', cap: groupCap, used: retirementUsed, left: max(0, groupCap - retirementUsed) },
+      { key: 'rmf', label: 'RMF (30% ของเงินได้ ไม่เกิน 500,000 และไม่เกินเพดานกลุ่ม)', cap: rmfLimit, used: rmfCounted, left: max(0, min(rmfLimit - rmfCounted, groupCap - retirementUsed)) },
+      { key: 'pension', label: 'ประกันบำนาญ (15% ของเงินได้ ไม่เกิน 200,000)', cap: pensionLimit, used: pensionCounted, left: max(0, min(pensionLimit - pensionCounted, groupCap - retirementUsed)) },
+      { key: 'thaiEsg', label: 'Thai ESG (30% ของเงินได้ ไม่เกิน 300,000 แยกจากกลุ่มเกษียณ)', cap: esgLimit, used: esg, left: max(0, esgLimit - esg) },
+      { key: 'lifeHealth', label: 'ประกันชีวิต + สุขภาพตนเอง (รวมไม่เกิน 100,000)', cap: R.healthInsurance.combinedWithLifeCap, used: life + health, left: max(0, R.healthInsurance.combinedWithLifeCap - life - health) },
+      { key: 'health', label: 'ประกันสุขภาพตนเอง (ไม่เกิน 25,000 อยู่ในกรอบข้างบน)', cap: R.healthInsurance.cap, used: health, left: max(0, min(R.healthInsurance.cap - health, R.healthInsurance.combinedWithLifeCap - life - health)) },
+      { key: 'parentsHealth', label: 'ประกันสุขภาพบิดามารดา (ไม่เกิน 15,000)', cap: R.parentsHealthInsurance.cap, used: parentsHealth, left: max(0, R.parentsHealthInsurance.cap - parentsHealth) },
+      { key: 'nsf', label: 'กอช. (ไม่เกิน 30,000)', cap: R.nsf.cap, used: nsf, left: max(0, R.nsf.cap - nsf) },
+      { key: 'home', label: 'ดอกเบี้ยบ้าน (ไม่เกิน 100,000)', cap: R.homeLoanInterest.cap, used: home, left: max(0, R.homeLoanInterest.cap - home) },
+      { key: 'donation', label: 'บริจาค 1 เท่า (ไม่เกิน 10% ของยอดหลังหักบริจาค 2 เท่า)', cap: afterD2 * rules.donations.singleRateCapOfNet, used: d1ded, left: max(0, afterD2 * rules.donations.singleRateCapOfNet - d1ded) }
+    ];
+
+    // --- flags the UI should show
+    const notes = [];
+    if (num(i.pvd) > pvdCounted) notes.push('เงินสะสมกองทุนสำรองเลี้ยงชีพเกินเพดานกลุ่มเกษียณ 500,000 นับให้แค่ ' + pvdCounted);
+    if (num(i.rmf) > rmfCounted) notes.push('RMF นับให้ ' + rmfCounted + ' จากที่กรอก ' + num(i.rmf) + ' (ติดเพดาน 30%/500,000 หรือเพดานกลุ่มเกษียณ)');
+    if (num(i.pensionInsurance) > pensionCounted) notes.push('ประกันบำนาญนับให้ ' + pensionCounted + ' จากที่กรอก ' + num(i.pensionInsurance));
+    if (num(i.thaiEsg) > esg) notes.push('Thai ESG นับให้ ' + esg + ' จากที่กรอก ' + num(i.thaiEsg));
+    if (num(i.lifeInsurance) > life) notes.push('ประกันชีวิตนับให้ ' + life + ' จากที่กรอก ' + num(i.lifeInsurance) + ' (เพดาน 100,000 รวมประกันสุขภาพ)');
+    if (num(i.healthInsurance) > health) notes.push('ประกันสุขภาพนับให้ ' + health + ' (เพดาน 25,000)');
+    if (num(i.socialSecurity) > sso) notes.push('ประกันสังคมนับให้ ' + sso + ' ตามเพดาน ' + R.socialSecurity.cap + ' ของหน้าลดหย่อนกรมสรรพากร (ปี 2569 อาจลดหย่อนได้ถึง 10,500 ผลต่างภาษีราว 75–525 บาท ตรวจกับกรม)');
+    if (d2raw * 2 > d2ded) notes.push('บริจาค 2 เท่าติดเพดาน 10% ของเงินได้หลังหักลดหย่อน');
+    if (d1raw > d1ded) notes.push('บริจาคทั่วไปติดเพดาน 10%');
+    if (minTaxApplies) notes.push('ใช้ภาษีขั้นต่ำ 0.5% ของเงินได้ 40(2) เพราะมากกว่าภาษีแบบขั้นบันได');
+
+    return {
+      inputs: { salary, other402, withheld },
+      steps: {
+        income: salary + other402,
+        preExpenseDeductions: preExpense401,
+        incomeBeforeExpense,
+        expense,
+        incomeAfterExpense,
+        allowanceLines: lines,
+        allowanceTotal,
+        afterAllowances,
+        donation2xDeduction: d2ded,
+        donation1xDeduction: d1ded,
+        netIncome,
+        bracketRows: bt.rows,
+        taxByBrackets: Math.round(bt.tax * 100) / 100,
+        minTaxRaw, minTaxApplies,
+        taxTotal,
+        withheld,
+        balance
+      },
+      marginalRate: marginalRate(netIncome, rules.brackets),
+      headroom,
+      notes
+    };
+  }
+
+  return { calculate, bracketTax, childAllowance };
+});
+
+/* Tax notebook ledger logic. Pure functions, no DOM, no network. Uses TaxCalc.calculate (../tax-calc/calc.js) for every tax number.
+   UMD: window.Ledger in browser, module.exports in node. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Ledger = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var num = function (v) { var n = Number(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) && n > 0 ? n : 0; };
+  // kind: income | ded. calcKey = field name of TaxCalc input. room = headroom key (null = no cap info)
+  var CATS = [
+    { key: 'salary', kind: 'income', label: 'เงินเดือน', calcKey: 'salary' },
+    { key: 'bonus', kind: 'income', label: 'โบนัส / เงินได้ประจำอื่น', calcKey: 'salary' },
+    { key: 'other', kind: 'income', label: 'รายได้อื่น (เงินได้ 40(2) เช่นค่าจ้างทำงานให้)', calcKey: 'other402' },
+    { key: 'lifeInsurance', kind: 'ded', label: 'เบี้ยประกันชีวิต', calcKey: 'lifeInsurance', room: 'lifeHealth' },
+    { key: 'healthInsurance', kind: 'ded', label: 'เบี้ยประกันสุขภาพตนเอง', calcKey: 'healthInsurance', room: 'health' },
+    { key: 'parentsHealth', kind: 'ded', label: 'ประกันสุขภาพบิดามารดา', calcKey: 'parentsHealth', room: 'parentsHealth' },
+    { key: 'pensionInsurance', kind: 'ded', label: 'ประกันชีวิตแบบบำนาญ', calcKey: 'pensionInsurance', room: 'pension' },
+    { key: 'rmf', kind: 'ded', label: 'กองทุน RMF', calcKey: 'rmf', room: 'rmf' },
+    { key: 'thaiEsg', kind: 'ded', label: 'กองทุน Thai ESG', calcKey: 'thaiEsg', room: 'thaiEsg' },
+    { key: 'pvd', kind: 'ded', label: 'กองทุนสำรองเลี้ยงชีพ (เงินสะสม)', calcKey: 'pvd', room: 'retirement' },
+    { key: 'gpf', kind: 'ded', label: 'กบข.', calcKey: 'gpf', room: 'retirement' },
+    { key: 'teacherFund', kind: 'ded', label: 'กองทุนครูเอกชน', calcKey: 'teacherFund', room: 'retirement' },
+    { key: 'nsf', kind: 'ded', label: 'กองทุนการออมแห่งชาติ (กอช.)', calcKey: 'nsf', room: 'nsf' },
+    { key: 'homeLoanInterest', kind: 'ded', label: 'ดอกเบี้ยบ้าน', calcKey: 'homeLoanInterest', room: 'home' },
+    { key: 'socialSecurity', kind: 'ded', label: 'ประกันสังคม', calcKey: 'socialSecurity', room: 'sso' },
+    { key: 'donation1x', kind: 'ded', label: 'เงินบริจาคทั่วไป (นับ 1 เท่า)', calcKey: 'donation1x', room: 'donation' },
+    { key: 'donation2x', kind: 'ded', label: 'บริจาค e-Donation (นับ 2 เท่า)', calcKey: 'donation2x', room: null }
+  ];
+  var byKey = {}; CATS.forEach(function (c) { byKey[c.key] = c; });
+
+  function months(e, upto) {
+    var s = Math.max(1, Math.floor(num(e.month)) || 1);
+    var en = Math.min(12, Math.max(s, Math.floor(num(e.endMonth)) || s));
+    var u = Math.min(12, Math.max(0, Math.floor(upto == null ? 12 : upto)));
+    return Math.max(0, Math.min(en, u) - s + 1);
+  }
+  function entryTotal(e, upto) { return num(e.amount) * months(e, upto); }
+  function entryWithheld(e, upto) { return num(e.withheld) * months(e, upto); }
+
+  function parseYears(v) {
+    if (Array.isArray(v)) return v.map(num).filter(Boolean);
+    return String(v == null ? '' : v).split(/[,\s]+/).map(num).filter(Boolean);
+  }
+
+  function buildInput(state, upto) {
+    var inp = { salary: 0, other402: 0, withheld: 0 };
+    (state.entries || []).forEach(function (e) {
+      var c = byKey[e.cat]; if (!c) return;
+      var t = entryTotal(e, upto);
+      inp[c.calcKey] = (inp[c.calcKey] || 0) + t;
+      if (c.kind === 'income') inp.withheld += entryWithheld(e, upto);
+    });
+    var p = state.profile || {};
+    inp.spouseNoIncome = !!p.spouseNoIncome;
+    inp.parents = num(p.parents);
+    inp.childBirthYears = parseYears(p.childBirthYears);
+    return inp;
+  }
+
+  function summarize(state, upto, rules, TaxCalc) {
+    var input = buildInput(state, upto);
+    var result = TaxCalc.calculate(input, rules);
+    return { input: input, result: result };
+  }
+
+  // rows for the "room left" table: cap, used, left per category group
+  function roomRows(result, input, rules) {
+    var rows = result.headroom.map(function (h) { return { key: h.key, label: h.label, cap: h.cap, used: h.used, left: h.left }; });
+    var ssCap = rules.allowances.socialSecurity.cap;
+    var ssUsed = Math.min(num(input.socialSecurity), ssCap);
+    rows.push({ key: 'sso', label: 'ประกันสังคม (ไม่เกิน ' + ssCap.toLocaleString('en-US') + ' ตามหน้าลดหย่อนกรม ปี 2569 ยังไม่ยืนยัน)', cap: ssCap, used: ssUsed, left: Math.max(0, ssCap - ssUsed) });
+    return rows;
+  }
+  function roomLeft(catKey, result, input, rules) {
+    var c = byKey[catKey]; if (!c || !c.room) return null;
+    var r = roomRows(result, input, rules).filter(function (x) { return x.key === c.room; })[0];
+    return r ? r.left : null;
+  }
+
+  // "if you add X to this category, how much does the estimated tax drop". Uses the same TaxCalc twice.
+  function whatIf(state, upto, catKey, add, rules, TaxCalc) {
+    var c = byKey[catKey]; if (!c || c.kind !== 'ded') return null;
+    var base = summarize(state, upto, rules, TaxCalc);
+    var x = num(add);
+    var mod = JSON.parse(JSON.stringify(base.input));
+    mod[c.calcKey] = (mod[c.calcKey] || 0) + x;
+    var after = TaxCalc.calculate(mod, rules);
+    var saving = Math.round((base.result.steps.taxTotal - after.steps.taxTotal) * 100) / 100;
+    var left = roomLeft(catKey, base.result, base.input, rules);
+    return {
+      add: x, taxBefore: base.result.steps.taxTotal, taxAfter: after.steps.taxTotal,
+      saving: Math.max(0, saving), roomLeft: left,
+      exceedsRoom: left != null && x > left + 0.005
+    };
+  }
+
+  return { CATS: CATS, byKey: byKey, num: num, months: months, entryTotal: entryTotal, buildInput: buildInput, summarize: summarize, roomRows: roomRows, roomLeft: roomLeft, whatIf: whatIf, parseYears: parseYears };
+});
+
+(function(){
+'use strict';
+var KEY='tax-notebook-v1', $=function(i){return document.getElementById(i)};
+var MN=['','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+var fmt=function(n){return Math.round(n).toLocaleString('en-US')};
+var ICON={salary:'💼',bonus:'🎁',other:'🧾',lifeInsurance:'🛡️',healthInsurance:'🩺',parentsHealth:'👪',pensionInsurance:'🌅',rmf:'📈',thaiEsg:'🌱',pvd:'🏦',gpf:'🏛️',teacherFund:'🍎',nsf:'🐷',homeLoanInterest:'🏠',socialSecurity:'🤝',donation1x:'💝',donation2x:'💝'};
+var HINT={
+ salary:'เงินเดือนต่อเดือนก่อนหักภาษี (ดูจากสลิป) ถ้าเงินเดือนเปลี่ยนกลางปี ให้จบรายการเก่าแล้วเพิ่มรายการใหม่',
+ bonus:'โบนัสหรือเงินได้ประจำอื่น ใส่ยอดที่ได้ แล้วเลือกเดือนที่ได้รับ',
+ other:'เช่น ค่าจ้างทำงานให้ (เงินได้ 40(2)) จ่ายครั้งเดียวให้เลือกเดือนเดียว',
+ lifeInsurance:'เบี้ยประกันชีวิตที่จ่ายจริง ประกันชีวิตรวมกับสุขภาพตนเองนับไม่เกิน 100,000',
+ healthInsurance:'เบี้ยประกันสุขภาพของตัวเอง นับไม่เกิน 25,000',
+ parentsHealth:'เบี้ยประกันสุขภาพของพ่อแม่ นับไม่เกิน 15,000',
+ pensionInsurance:'เบี้ยประกันชีวิตแบบบำนาญ นับไม่เกิน 15% ของเงินได้ และไม่เกิน 200,000',
+ rmf:'ยอดซื้อ RMF ตามที่จ่ายจริง ตรวจเงื่อนไขการถือครองของกองทุนด้วย',
+ thaiEsg:'ยอดซื้อ Thai ESG ตามที่จ่ายจริง ตรวจเงื่อนไขการถือครองของกองทุนด้วย',
+ pvd:'เงินสะสมที่ถูกหักเข้ากองทุนสำรองเลี้ยงชีพต่อเดือน ดูจากสลิปเงินเดือน',
+ gpf:'เงินสะสมเข้า กบข. ต่อเดือน (สำหรับข้าราชการ)',
+ teacherFund:'เงินสะสมกองทุนสงเคราะห์ครูโรงเรียนเอกชน',
+ nsf:'เงินออมที่ส่งเข้า กอช. นับไม่เกิน 30,000',
+ homeLoanInterest:'ดอกเบี้ยเงินกู้ซื้อบ้านตามหนังสือรับรองของธนาคาร นับไม่เกิน 100,000',
+ socialSecurity:'เงินสมทบประกันสังคมที่ถูกหักต่อเดือน ดูจากสลิปเงินเดือน',
+ donation1x:'เงินบริจาคทั่วไป เก็บใบเสร็จไว้ตรวจสอบ',
+ donation2x:'บริจาคผ่านระบบ e-Donation (นับ 2 เท่า)'};
+var MONTHLY={salary:1,pvd:1,gpf:1,teacherFund:1,socialSecurity:1};
+var SHORT={retirement:'กลุ่มเกษียณรวม',rmf:'RMF',pension:'ประกันบำนาญ',thaiEsg:'Thai ESG',lifeHealth:'ประกันชีวิต + สุขภาพ',health:'ประกันสุขภาพตนเอง',parentsHealth:'ประกันสุขภาพพ่อแม่',nsf:'กอช.',home:'ดอกเบี้ยบ้าน',donation:'บริจาค (1 เท่า)',sso:'ประกันสังคม'};
+var RICON={retirement:'🏦',rmf:'📈',pension:'🌅',thaiEsg:'🌱',lifeHealth:'🛡️',health:'🩺',parentsHealth:'👪',nsf:'🐷',home:'🏠',donation:'💝',sso:'🤝'};
+
+function sampleState(){return {v:1,sample:true,profile:{spouseNoIncome:false,parents:0,childBirthYears:''},nextId:10,entries:[
+ {id:1,cat:'salary',amount:30000,withheld:150,month:1,endMonth:12,note:'เงินเดือน (ตัวอย่าง)'},
+ {id:2,cat:'lifeInsurance',amount:20000,withheld:0,month:3,endMonth:3,note:'ประกันชีวิต (ตัวอย่าง)'},
+ {id:3,cat:'rmf',amount:30000,withheld:0,month:6,endMonth:6,note:'RMF (ตัวอย่าง)'},
+ {id:4,cat:'socialSecurity',amount:750,withheld:0,month:1,endMonth:12,note:'ประกันสังคม (ตัวอย่าง)'}]}}
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(o&&o.entries)return o;}}catch(e){} return null}
+var state=load(), stash=null, mode='year', kind='income', editing=null, memOnly=false, cur='Sum', freq='monthly', freqTouched=false, toastT=null;
+if(!state){state=sampleState();}
+function save(){ if(state.sample) return; try{localStorage.setItem(KEY,JSON.stringify(state));memOnly=false}catch(e){memOnly=true;toast('บันทึกในเครื่องไม่ได้ (โหมดส่วนตัว?) ข้อมูลจะหายเมื่อปิดหน้านี้ ใช้ปุ่มสำรองข้อมูลในหน้าตั้งค่าเก็บไว้',null,null,9000)} }
+function msg(t,id){var m=$(id||'formMsg');m.textContent=t;m.classList.remove('hide');}
+function toast(t,actLabel,act,ms){
+  $('toastTxt').textContent=t; var b=$('toastAct');
+  if(actLabel){b.textContent=actLabel;b.classList.remove('hide');b.onclick=function(){hideToast();act&&act()}} else b.classList.add('hide');
+  $('toast').classList.remove('hide'); clearTimeout(toastT); toastT=setTimeout(hideToast,ms||3800);
+}
+function hideToast(){$('toast').classList.add('hide')}
+function upto(){var d=new Date();return d.getFullYear()===RULES.taxYearCE?d.getMonth()+1:12}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function fillSelects(){
+  var m=''; for(var i=1;i<=12;i++) m+='<option value="'+i+'">'+MN[i]+'</option>';
+  $('m1').innerHTML=m; $('m2').innerHTML=m; $('m1').value='1'; $('m2').value='12';
+  var w=''; Ledger.CATS.filter(function(c){return c.kind==='ded'}).forEach(function(c){w+='<option value="'+c.key+'">'+esc(c.label)+'</option>'});
+  $('wCat').innerHTML=w;
+  fillCats();
+}
+function fillCats(){
+  var s=''; Ledger.CATS.filter(function(c){return c.kind===kind}).forEach(function(c){s+='<option value="'+c.key+'">'+esc(c.label)+'</option>'});
+  $('cat').innerHTML=s;
+  $('kInc').className=kind==='income'?'on':''; $('kDed').className=kind==='ded'?'on':'';
+  $('wh').classList.toggle('hide',kind!=='income');
+  updateHint();
+}
+function updateHint(){ $('catHint').textContent=HINT[$('cat').value]||''; }
+function applyFreq(){
+  $('fOnce').className=freq==='once'?'on':''; $('fMonthly').className=freq==='monthly'?'on':'';
+  $('m2wrap').classList.toggle('hide',freq==='once');
+  $('lblM1').textContent=freq==='once'?'เดือนที่จ่าย/ได้รับ':'เริ่มเดือน';
+  $('lblAmt').textContent=freq==='once'?'จำนวนเงิน':'จำนวนเงินต่อเดือน';
+  $('lblWh').textContent=freq==='once'?'ภาษีที่ถูกหักไว้ (ถ้ามี)':'ภาษีที่ถูกหักไว้ต่อเดือน (ดูจากสลิปเงินเดือน)';
+  $('freqNote').classList.toggle('hide',freq==='once');
+  if(freq==='once') $('m2').value=$('m1').value;
+  updatePreview();
+}
+function updatePreview(){
+  var a=Ledger.num($('amount').value), p=$('preview');
+  if(!a){p.classList.add('hide');return}
+  var m1=+$('m1').value, m2=freq==='once'?m1:Math.max(m1,+$('m2').value), n=m2-m1+1;
+  var t='นับรวมทั้งปี ฿'+fmt(a*n)+(n>1?' ('+n+' เดือน)':'');
+  var w=Ledger.num($('withheld').value); if(kind==='income'&&w) t+=' · ถูกหักภาษีรวม ฿'+fmt(w*n);
+  p.textContent=t; p.classList.remove('hide');
+}
+function defaultsFor(catKey){
+  if(freqTouched) return;
+  freq=MONTHLY[catKey]?'monthly':'once';
+  if(freq==='monthly'){$('m1').value='1';$('m2').value='12'} else {$('m1').value=String(upto());$('m2').value=String(upto())}
+  applyFreq();
+}
+
+function entryRow(e){
+  var c=Ledger.byKey[e.cat], once=(+e.month)===(+e.endMonth)||!e.endMonth;
+  var per=fmt(Ledger.num(e.amount));
+  var when=once?MN[e.month]:(MN[e.month]+' - '+MN[e.endMonth]);
+  var tot=Ledger.entryTotal(e,12);
+  return '<div class="item"><div class="ic" aria-hidden="true">'+(ICON[e.cat]||'•')+'</div><div class="t"><b>'+esc(c.label)+'</b><span>฿'+per+(once?'':' ต่อเดือน')+' · '+when+(once?'':' · รวม ฿'+fmt(tot))+(e.withheld&&Ledger.num(e.withheld)?' · หักภาษี ฿'+fmt(Ledger.num(e.withheld))+'/เดือน':'')+(e.note?'<br>'+esc(e.note):'')+'</span></div><div class="acts"><button class="small" data-edit="'+e.id+'">แก้ไข</button><button class="small del" data-del="'+e.id+'">ลบ</button></div></div>';
+}
+function renderList(){
+  function rows(k){
+    var h='';
+    state.entries.filter(function(e){var c=Ledger.byKey[e.cat];return c&&c.kind===k}).forEach(function(e){h+=entryRow(e)});
+    if(h) return h;
+    return k==='income'
+      ?'<div class="empty"><span class="big-ic">💼</span>ยังไม่มีรายได้<ol class="steps"><li>กด <b>+ จดรายได้</b></li><li>เลือกหมวด <b>เงินเดือน</b> ใส่จำนวนต่อเดือน</li><li>เลือกเดือนเริ่ม-สิ้นสุด แล้วกดบันทึก</li></ol></div>'
+      :'<div class="empty"><span class="big-ic">🛡️</span>ยังไม่มีค่าลดหย่อน<br><small>เช่น เบี้ยประกัน กองทุน RMF ดอกเบี้ยบ้าน กด <b>+ จดค่าลดหย่อน</b></small></div>';
+  }
+  $('listInc').innerHTML=rows('income'); $('listDed').innerHTML=rows('ded');
+  var ti=0,td=0; state.entries.forEach(function(e){var c=Ledger.byKey[e.cat]; if(!c)return; var t=Ledger.entryTotal(e,12); if(c.kind==='income') ti+=t; else td+=t});
+  $('totInc').textContent='฿'+fmt(ti); $('totDed').textContent='฿'+fmt(td);
+}
+
+function monthlyIncome(){
+  var a=[]; for(var m=1;m<=12;m++){ var s=0;
+    state.entries.forEach(function(e){var c=Ledger.byKey[e.cat]; if(!c||c.kind!=='income')return; var s0=Math.floor(Ledger.num(e.month))||1, en=Math.floor(Ledger.num(e.endMonth))||s0; if(m>=s0&&m<=en) s+=Ledger.num(e.amount)});
+    a.push(s)}
+  return a;
+}
+function kfmt(n){ if(n>=1000) return String(Math.round(n/100)/10).replace(/\.0$/,'')+'k'; return String(Math.round(n)); }
+function renderChart(u){
+  var a=monthlyIncome(), max=0, tot=0; a.forEach(function(v){max=Math.max(max,v);tot+=v});
+  var box=$('chart');
+  if(!max){ box.innerHTML='<div class="empty">ยังไม่มีรายได้ที่จดไว้</div>'; $('chartNote').textContent=''; return }
+  var W=340,H=176,L=4,top=22,base=142,bw=(W-L*2)/12,inner=bw*.72,ch=base-top;
+  var d=new Date(), thisM=(d.getFullYear()===RULES.taxYearCE)?d.getMonth()+1:0;
+  var sv='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="กราฟแท่งรายได้ต่อเดือน ม.ค. ถึง ธ.ค. รวม '+fmt(tot)+' บาท"><title>รายได้ต่อเดือน</title>';
+  sv+='<line x1="'+L+'" y1="'+base+'" x2="'+(W-L)+'" y2="'+base+'" stroke="#9db6d1" stroke-width="1.5"/>';
+  for(var i=0;i<12;i++){
+    var v=a[i], h=v/max*ch, x=L+i*bw+(bw-inner)/2, fade=(mode==='now'&&i+1>u);
+    if(v>0){ sv+='<rect x="'+x.toFixed(1)+'" y="'+(base-h).toFixed(1)+'" width="'+inner.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="4" fill="#0b63c5" opacity="'+(fade?.3:1)+'"/>';
+      sv+='<text x="'+(x+inner/2).toFixed(1)+'" y="'+(base-h-5).toFixed(1)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10243a" opacity="'+(fade?.55:1)+'">'+kfmt(v)+'</text>'; }
+    sv+='<text x="'+(L+i*bw+bw/2).toFixed(1)+'" y="'+(base+17)+'" text-anchor="middle" font-size="11" '+((i+1===thisM)?'font-weight="800" fill="#0a4fa3"':'fill="#4a6078"')+'>'+MN[i+1]+'</text>';
+    if(i+1===thisM) sv+='<circle cx="'+(L+i*bw+bw/2).toFixed(1)+'" cy="'+(base+27)+'" r="2.6" fill="#0a4fa3"/>';
+  }
+  sv+='</svg>'; box.innerHTML=sv;
+  $('chartNote').textContent='รวมรายได้ที่จดไว้ทั้งปี ฿'+fmt(tot)+' · k = พันบาท'+(thisM?' · จุดใต้เดือน = เดือนปัจจุบัน':'')+(mode==='now'?' · แท่งจางคือเดือนที่ยังไม่ถึง (ไม่นับในโหมด "ถึงเดือนนี้")':'');
+}
+
+function ring(p,col){
+  var r=27,c=2*Math.PI*r,off=c*(1-Math.min(1,p/100));
+  return '<svg class="ring" viewBox="0 0 70 70" role="img" aria-label="ใช้สิทธิแล้ว '+Math.round(p)+' เปอร์เซ็นต์"><circle cx="35" cy="35" r="27" fill="none" stroke="#dbe7f5" stroke-width="8"/><circle cx="35" cy="35" r="27" fill="none" stroke="'+col+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 35 35)"/><text x="35" y="40.5" text-anchor="middle" font-size="'+(p>=99.5?13:15)+'" font-weight="800" fill="#10243a">'+Math.round(p)+'%</text></svg>';
+}
+function renderRooms(rr){
+  var used=[], free=[];
+  rr.forEach(function(r){ (r.used>0?used:free).push(r) });
+  var h='';
+  used.forEach(function(r){
+    var p=r.cap>0?Math.min(100,r.used/r.cap*100):0, full=p>=99.5, near=!full&&p>=80;
+    var col=full?'#0a4fa3':near?'#d97706':'#12a150';
+    h+='<div class="rc">'+ring(p,col)+'<div class="rt"><div class="nm">'+(RICON[r.key]||'')+' '+esc(SHORT[r.key]||r.label)+'</div><div class="us">ใช้แล้ว ฿'+fmt(r.used)+' จากเพดาน ฿'+fmt(r.cap)+'</div><div class="lf'+(full?' full':near?' near':'')+'"><b>เหลืออีก ฿'+fmt(r.left)+'</b>'+(full?' · เต็มสิทธิแล้ว ✓':near?' · ใกล้เต็มสิทธิ':'')+'</div></div></div>';
+  });
+  if(!used.length) h+='<div class="empty">ยังไม่ได้จดค่าลดหย่อนในหมวดที่มีเพดาน<br><small>กด + จดรายการ แล้วเลือก "ค่าลดหย่อน"</small></div>';
+  if(free.length){
+    h+='<details'+(used.length?'':' open')+'><summary>หมวดที่ยังไม่ได้ใช้สิทธิ ('+free.length+')</summary>';
+    free.forEach(function(r){h+='<div class="mini"><span>'+(RICON[r.key]||'')+' '+esc(SHORT[r.key]||r.label)+'</span><span>เหลืออีก ฿'+fmt(r.left)+'</span></div>'});
+    h+='</details>';
+  }
+  h+='<details><summary>อ่านเงื่อนไขของแต่ละหมวด</summary><div class="note">';
+  rr.forEach(function(r){h+='• '+esc(r.label)+'<br>'});
+  h+='</div></details>';
+  $('rooms').innerHTML=h;
+}
+
+function renderSum(){
+  var empty=!state.sample&&state.entries.length===0;
+  $('sumEmpty').classList.toggle('hide',!empty); $('sumBody').classList.toggle('hide',empty);
+  var u=mode==='year'?12:upto();
+  var s=Ledger.summarize(state,u,RULES,TaxCalc), st=s.result.steps;
+  $('mYear').className=mode==='year'?'on':''; $('mNow').className=mode==='now'?'on':'';
+  $('modeLbl').textContent=mode==='year'?'(ทั้งปี 2569 ตามรายการที่จดไว้)':'(นับถึงเดือน '+MN[u]+')';
+  $('sTax').textContent='฿'+fmt(st.taxTotal);
+  var bal=Math.round(st.balance), pill=$('sBal');
+  if(bal>0){pill.className='pill pay';pill.textContent='ต้องจ่ายเพิ่มประมาณ ฿'+fmt(bal)}
+  else if(bal<0){pill.className='pill ref';pill.textContent='ขอคืนประมาณ ฿'+fmt(-bal)}
+  else {pill.className='pill'; pill.textContent=(Math.round(st.taxTotal)===0&&Math.round(st.withheld)===0)?'ยังไม่มีภาษีที่ต้องจ่ายจากข้อมูลที่จดไว้':'ภาษีที่ถูกหักไว้พอดีกับที่ประมาณได้'}
+  $('stInc').textContent='฿'+fmt(st.income); $('stWh').textContent='฿'+fmt(st.withheld); $('stNet').textContent='฿'+fmt(st.netIncome);
+  var l='';
+  l+='<div class="row"><span>เงินได้รวม</span><b>฿'+fmt(st.income)+'</b></div>';
+  l+='<div class="row"><span>หักค่าใช้จ่าย + ลดหย่อน</span><b>฿'+fmt(st.expense+st.preExpenseDeductions+st.allowanceTotal+st.donation2xDeduction+st.donation1xDeduction)+'</b></div>';
+  l+='<div class="row"><span>เงินได้สุทธิ</span><b>฿'+fmt(st.netIncome)+'</b></div>';
+  l+='<div class="row"><span>ภาษีที่ประมาณได้</span><b>฿'+fmt(st.taxTotal)+'</b></div>';
+  l+='<div class="row"><span>ภาษีที่ถูกหักไว้แล้ว</span><b>฿'+fmt(st.withheld)+'</b></div>';
+  l+='<div class="row"><span>'+(st.balance>0?'ต้องจ่ายเพิ่มประมาณ':'ขอคืนประมาณ')+'</span><b>฿'+fmt(Math.abs(st.balance))+'</b></div>';
+  $('sLines').innerHTML=l;
+  $('sNotes').innerHTML=s.result.notes.map(function(n){return '• '+esc(n)}).join('<br>');
+  renderChart(u);
+  renderRooms(Ledger.roomRows(s.result,s.input,RULES));
+  renderWhatSetup(s,u);
+  renderWhat();
+}
+function whatMax(){ // slider max from the room left of the picked category
+  var u=mode==='year'?12:upto(), s=Ledger.summarize(state,u,RULES,TaxCalc), c=Ledger.byKey[$('wCat').value];
+  var left=c?Ledger.roomLeft(c.key,s.result,s.input,RULES):null;
+  return left;
+}
+function renderWhatSetup(){
+  var left=whatMax(), max=(left!=null&&left>0)?Math.ceil(left/1000)*1000:100000;
+  if(max<10000) max=10000;
+  var step=max>200000?5000:1000, r=$('wRange'); r.max=String(max); r.step=String(step);
+  var v=Ledger.num($('wAmt').value); r.value=String(Math.min(v,max));
+  var ch='<button data-add="10000">+10,000</button><button data-add="20000">+20,000</button><button data-add="50000">+50,000</button>';
+  if(left!=null&&left>0) ch+='<button data-add="'+Math.floor(left)+'">เต็มสิทธิ ฿'+fmt(left)+'</button>';
+  $('wChips').innerHTML=ch;
+}
+function renderWhat(){
+  var amt=Ledger.num($('wAmt').value), box=$('wRes');
+  if(!amt){box.classList.add('hide');return}
+  var u=mode==='year'?12:upto();
+  var w=Ledger.whatIf(state,u,$('wCat').value,amt,RULES,TaxCalc);
+  var t='<div class="wbig">ถ้าเพิ่ม ฿'+fmt(amt)+' ในหมวดนี้ ภาษีลดลงประมาณ <b>฿'+fmt(w.saving)+'</b></div><div>ภาษีที่ประมาณได้ จาก ฿'+fmt(w.taxBefore)+' เป็น ฿'+fmt(w.taxAfter)+'</div>';
+  if(w.roomLeft!=null) t+='<small>หมวดนี้เหลือสิทธิอีก ฿'+fmt(w.roomLeft)+'</small>';
+  if(w.exceedsRoom) t+='<div class="warn">จำนวนนี้เกินสิทธิที่เหลือ ส่วนที่เกินไม่ได้ลดภาษีเพิ่ม</div>';
+  else if(w.saving<=0) t+='<div class="note">ยังไม่ลดภาษี (อาจเพราะภาษีเป็น ฿0 อยู่แล้ว)</div>';
+  box.innerHTML=t; box.classList.remove('hide');
+}
+
+function renderAll(){
+  $('sampleBox').classList.toggle('hide',!state.sample);
+  $('startMine').textContent=stash?'กลับไปข้อมูลของฉัน':'เริ่มใช้งานของฉัน';
+  $('loading').classList.add('hide');
+  renderList(); renderSum();
+  $('spouse').checked=!!state.profile.spouseNoIncome; $('parents').value=state.profile.parents||''; $('kids').value=Array.isArray(state.profile.childBirthYears)?state.profile.childBirthYears.join(','):(state.profile.childBirthYears||'');
+  $('chk').textContent=RULES.checkedOn;
+}
+function tab(n){
+  cur=n;
+  ['Sum','Log','Set'].forEach(function(k){$('p'+k).classList.toggle('hide',k!==n);$('t'+k).className=k===n?'on':'';$('t'+k).setAttribute('aria-current',k===n?'page':'false')});
+  $('fab').classList.toggle('hide',n==='Set');
+  if(n==='Sum') renderSum(); window.scrollTo(0,0);
+}
+function blockedBySample(){
+  if(!state.sample) return false;
+  toast('นี่คือข้อมูลตัวอย่าง กดปุ่มสีเหลือง "เริ่มใช้งานของฉัน" ก่อนจึงจะจดข้อมูลของคุณได้','เริ่มเลย',startMine,6000);
+  window.scrollTo(0,0); return true;
+}
+function startMine(){
+  if(state.sample){ if(stash){state=stash;stash=null;} else {state={v:1,sample:false,profile:{spouseNoIncome:false,parents:0,childBirthYears:''},nextId:1,entries:[]}; save();} }
+  renderAll(); tab(state.entries.length?'Sum':'Log');
+  toast(state.entries.length?'กลับมาที่ข้อมูลของคุณแล้ว':'เริ่มจากว่างเปล่าแล้ว กด "+ จดรายได้" เพื่อเพิ่มรายการแรก');
+}
+
+/* ---- sheet (form) ---- */
+function openSheet(k,id){
+  if(blockedBySample()) return;
+  var e=null; if(id!=null){e=state.entries.filter(function(x){return String(x.id)===String(id)})[0]; if(!e) return}
+  editing=e?e.id:null; kind=e?Ledger.byKey[e.cat].kind:(k||'income'); fillCats();
+  $('formMsg').classList.add('hide'); $('formTitle').textContent=e?'แก้ไขรายการ':'จดรายการใหม่';
+  $('saveBtn').textContent=e?'บันทึกการแก้ไข':'+ บันทึกรายการ'; $('cancelEdit').classList.toggle('hide',!e); $('kindSeg').classList.toggle('hide',!!e);
+  if(e){ $('cat').value=e.cat; updateHint(); $('amount').value=e.amount; $('withheld').value=e.withheld||''; $('m1').value=e.month; $('m2').value=e.endMonth||e.month; $('note').value=e.note||''; freq=(+e.month===+(e.endMonth||e.month))?'once':'monthly'; freqTouched=true; applyFreq(); }
+  else { $('amount').value=''; $('withheld').value=''; $('note').value=''; freqTouched=false; defaultsFor($('cat').value); }
+  hideToast(); $('sheet').classList.remove('hide'); document.body.classList.add('lock'); updatePreview();
+  setTimeout(function(){try{$('amount').focus()}catch(x){}},60);
+}
+function closeSheet(){ $('sheet').classList.add('hide'); document.body.classList.remove('lock'); editing=null; }
+
+$('fab').onclick=function(){ openSheet('income') };
+$('addInc').onclick=function(){openSheet('income')}; $('addDed').onclick=function(){openSheet('ded')};
+$('emptyAdd').onclick=function(){openSheet('income')};
+$('closeSheet').onclick=closeSheet; $('sheetBg').onclick=closeSheet; $('cancelEdit').onclick=closeSheet;
+document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&!$('sheet').classList.contains('hide')) closeSheet() });
+$('kInc').onclick=function(){kind='income';fillCats();defaultsFor($('cat').value)};
+$('kDed').onclick=function(){kind='ded';fillCats();defaultsFor($('cat').value)};
+$('cat').onchange=function(){updateHint();defaultsFor($('cat').value)};
+$('fOnce').onclick=function(){freq='once';freqTouched=true;applyFreq()};
+$('fMonthly').onclick=function(){freq='monthly';freqTouched=true; if($('m1').value===$('m2').value){$('m1').value='1';$('m2').value='12'} applyFreq()};
+$('m1').onchange=function(){ if(freq==='once') $('m2').value=$('m1').value; else if(+$('m2').value<+$('m1').value) $('m2').value=$('m1').value; updatePreview() };
+$('m2').onchange=updatePreview; $('amount').oninput=updatePreview; $('withheld').oninput=updatePreview;
+$('saveBtn').onclick=function(){
+  if(blockedBySample()) return;
+  var a=Ledger.num($('amount').value);
+  if(!a){msg('ใส่จำนวนเงินก่อน (ตัวเลขมากกว่า 0)');$('amount').focus();return}
+  var m1=+$('m1').value, m2=freq==='once'?m1:Math.max(m1,+$('m2').value);
+  var e={id:editing||state.nextId++,cat:$('cat').value,amount:a,withheld:kind==='income'?Ledger.num($('withheld').value):0,month:m1,endMonth:m2,note:$('note').value.slice(0,80)};
+  var wasEdit=!!editing;
+  if(editing){state.entries=state.entries.map(function(x){return x.id===editing?e:x})} else state.entries.push(e);
+  save(); closeSheet(); renderAll();
+  if(!memOnly) toast((wasEdit?'แก้ไขแล้ว ✓':'บันทึกแล้ว ✓')+' สรุปอัปเดตให้แล้ว', cur!=='Sum'?'ดูสรุป':null, function(){tab('Sum')});
+};
+document.addEventListener('click',function(ev){
+  var t=ev.target; if(!t.getAttribute) return;
+  var d=t.getAttribute('data-del'), ed=t.getAttribute('data-edit'), ad=t.getAttribute('data-add');
+  if(d){ if(t.getAttribute('data-ask')!=='1'){t.setAttribute('data-ask','1');t.textContent='แตะอีกครั้งเพื่อลบ';setTimeout(function(){t.setAttribute('data-ask','');t.textContent='ลบ'},4000);return}
+    state.entries=state.entries.filter(function(x){return String(x.id)!==d}); save(); renderAll(); toast('ลบรายการแล้ว'); }
+  if(ed) openSheet(null,ed);
+  if(ad){ $('wAmt').value=ad; renderWhatSetup(); renderWhat(); }
+});
+$('startMine').onclick=startMine;
+$('tLog').onclick=function(){tab('Log')}; $('tSum').onclick=function(){tab('Sum')}; $('tSet').onclick=function(){tab('Set')};
+$('mYear').onclick=function(){mode='year';renderSum()}; $('mNow').onclick=function(){mode='now';renderSum()};
+$('wCat').onchange=function(){renderWhatSetup();renderWhat()};
+$('wAmt').oninput=function(){var r=$('wRange'); r.value=String(Math.min(Ledger.num($('wAmt').value),+r.max)); renderWhat()};
+$('wRange').oninput=function(){ var v=+$('wRange').value; $('wAmt').value=v?String(v):''; renderWhat() };
+$('saveProf').onclick=function(){
+  if(blockedBySample()) return;
+  state.profile={spouseNoIncome:$('spouse').checked,parents:Math.min(4,Math.floor(Ledger.num($('parents').value))),childBirthYears:Ledger.parseYears($('kids').value)};
+  save(); renderAll(); msg('บันทึกข้อมูลครอบครัวแล้ว ✓','setMsg'); toast('บันทึกข้อมูลครอบครัวแล้ว ✓');
+};
+function backupText(){return JSON.stringify({app:'tax-notebook',v:1,state:state})}
+$('exportBtn').onclick=function(){
+  try{var b=new Blob([backupText()],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tax-notebook-backup.json';document.body.appendChild(a);a.click();a.remove();msg('สั่งดาวน์โหลดแล้ว ถ้าไม่เห็นไฟล์ ให้ใช้ปุ่มคัดลอกเป็นข้อความแทน','setMsg')}catch(e){msg('ดาวน์โหลดไม่ได้ในที่นี้ ใช้ปุ่มคัดลอกเป็นข้อความแทน','setMsg')}
+};
+$('copyBtn').onclick=function(){
+  var t=backupText();
+  function fb(){$('restoreTxt').value=t;$('restoreTxt').select();msg('ใส่ข้อมูลในช่องด้านล่างแล้ว เลือกทั้งหมดแล้วคัดลอกไปเก็บเอง','setMsg')}
+  try{navigator.clipboard.writeText(t).then(function(){msg('คัดลอกแล้ว นำไปวางเก็บในโน้ตของคุณ','setMsg')},fb)}catch(e){fb()}
+};
+$('restoreBtn').onclick=function(){
+  if(blockedBySample()) return;
+  try{var o=JSON.parse($('restoreTxt').value);var s=o.state||o; if(!s||!Array.isArray(s.entries)) throw 0;
+    s.sample=false; s.profile=s.profile||{}; s.nextId=s.nextId||(s.entries.reduce(function(m,e){return Math.max(m,e.id||0)},0)+1);
+    state=s; save(); renderAll(); msg('กู้คืนแล้ว '+s.entries.length+' รายการ','setMsg');
+  }catch(e){msg('ข้อความสำรองไม่ถูกต้อง','setMsg')}
+};
+$('clearBtn').onclick=function(){
+  var t=$('clearBtn');
+  if(t.getAttribute('data-ask')!=='1'){t.setAttribute('data-ask','1');t.textContent='แตะอีกครั้งเพื่อยืนยันลบทั้งหมด';setTimeout(function(){t.setAttribute('data-ask','');t.textContent='ล้างข้อมูลทั้งหมด'},5000);return}
+  t.setAttribute('data-ask','');t.textContent='ล้างข้อมูลทั้งหมด';
+  try{localStorage.removeItem(KEY)}catch(e){}
+  stash=null; state={v:1,sample:false,profile:{spouseNoIncome:false,parents:0,childBirthYears:''},nextId:1,entries:[]}; save(); renderAll(); msg('ล้างข้อมูลแล้ว','setMsg'); toast('ล้างข้อมูลทั้งหมดแล้ว');
+};
+$('sampleBtn').onclick=function(){ if(!state.sample){stash=state;} state=sampleState(); renderAll(); tab('Sum'); };
+
+fillSelects(); applyFreq(); renderAll(); tab('Sum');
+})();
+</script>
+</body>
+</html>
