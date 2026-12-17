@@ -1,0 +1,1302 @@
+<!DOCTYPE html><html lang="th"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>แอปวางแผนออกทริป</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt สำหรับภาษาไทยที่อ่านง่ายและทันสมัย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f0f4f8;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        /* ซ่อน Scrollbar แต่ยังเลื่อนได้ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* แอนิเมชันหมุน */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-custom {
+            animation: spin 1s linear infinite;
+        }
+        /* ปรับแต่ง Input ให้กดง่ายบนมือถือ */
+        input, select, textarea {
+            font-size: 18px !important; /* ป้องกัน iOS ซูมอัตโนมัติ */
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.left-1\/2{left:50%}.top-0{top:0px}.top-5{top:1.25rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mr-1{margin-right:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-full{height:100%}.h-12{height:3rem}.h-9{height:2.25rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-16{width:4rem}.w-full{width:100%}.w-12{width:3rem}.w-9{width:2.25rem}.min-w-0{min-width:0px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.rounded-b-3xl{border-bottom-right-radius:1.5rem;border-bottom-left-radius:1.5rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-4{border-bottom-width:4px}.border-t-2{border-top-width:2px}.border-t{border-top-width:1px}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-fuchsia-500{--tw-border-opacity:1;border-color:rgb(217 70 239 / var(--tw-border-opacity, 1))}.border-red-400{--tw-border-opacity:1;border-color:rgb(248 113 113 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-violet-400{--tw-border-opacity:1;border-color:rgb(167 139 250 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.border-sky-600{--tw-border-opacity:1;border-color:rgb(2 132 199 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-t-sky-500{--tw-border-opacity:1;border-top-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-black\/15{background-color:rgb(0 0 0 / 0.15)}.bg-black\/20{background-color:rgb(0 0 0 / 0.2)}.bg-black\/25{background-color:rgb(0 0 0 / 0.25)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-black\/70{background-color:rgb(0 0 0 / 0.7)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-fuchsia-100{--tw-bg-opacity:1;background-color:rgb(250 232 255 / var(--tw-bg-opacity, 1))}.bg-fuchsia-600{--tw-bg-opacity:1;background-color:rgb(192 38 211 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-100\/80{background-color:rgb(224 242 254 / 0.8)}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/40{background-color:rgb(236 253 245 / 0.4)}.bg-emerald-50\/50{background-color:rgb(236 253 245 / 0.5)}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 211 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 165 233 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-violet-500{--tw-gradient-from:#8b5cf6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(139 92 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-blue-500{--tw-gradient-to:rgb(59 130 246 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #3b82f6 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-fuchsia-600{--tw-gradient-to:#c026d3 var(--tw-gradient-to-position)}.to-indigo-500{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.p-0{padding:0px}.p-0\.5{padding:0.125rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2\.5{padding:0.625rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-2{padding-bottom:0.5rem}.pb-28{padding-bottom:7rem}.pb-3{padding-bottom:0.75rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-snug{line-height:1.375}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-fuchsia-700{--tw-text-opacity:1;color:rgb(162 28 175 / var(--tw-text-opacity, 1))}.text-fuchsia-800{--tw-text-opacity:1;color:rgb(134 25 143 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.opacity-80{opacity:0.8}.opacity-85{opacity:0.85}.opacity-90{opacity:0.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_15px_rgba\(0\2c 0\2c 0\2c 0\.08\)\]{--tw-shadow:0 -4px 15px rgba(0,0,0,0.08);--tw-shadow-colored:0 -4px 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-emerald-400:hover{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-fuchsia-700:hover{--tw-bg-opacity:1;background-color:rgb(162 28 175 / var(--tw-bg-opacity, 1))}.hover\:bg-red-200:hover{--tw-bg-opacity:1;background-color:rgb(254 202 202 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/30:hover{background-color:rgb(255 255 255 / 0.3)}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-200:hover{--tw-bg-opacity:1;background-color:rgb(254 205 211 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:border-fuchsia-500:focus{--tw-border-opacity:1;border-color:rgb(217 70 239 / var(--tw-border-opacity, 1))}.focus\:border-sky-500:focus{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}}</style></head>
+<body class="bg-sky-50 text-slate-800 flex justify-center min-h-screen">
+
+    <!-- คอนเทนเนอร์หลัก จำลองหน้าจอมือถือแนวตั้งบนเดสก์ท็อป และเต็มจอบนมือถือ -->
+    <div id="app-container" class="w-full max-w-md bg-white min-h-screen shadow-2xl flex flex-col relative overflow-x-hidden pb-28">
+        
+        <!-- หน้าโหลดข้อมูล (Loading Overlay) -->
+        <div id="loading-screen" class="fixed inset-0 bg-white/95 z-50 flex flex-col items-center justify-center p-6 text-center hidden">
+            <div class="w-16 h-16 border-4 border-sky-200 border-t-sky-500 rounded-full animate-spin-custom mb-4"></div>
+            <p class="text-2xl font-bold text-sky-600">กำลังโหลดข้อมูล...</p>
+            <p class="text-base text-slate-500 mt-2">กรุณารอสักครู่</p>
+        </div>
+
+        <!-- แถบแจ้งเตือนโหมดตัวอย่าง (Sample Mode Banner) -->
+        <div id="sample-banner" class="bg-amber-300 border-b-4 border-amber-400 p-4 shadow-md sticky top-0 z-30">
+            <div class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-info text-amber-800 text-2xl mt-1"></i>
+                <div class="flex-1">
+                    <p class="font-bold text-amber-950 text-lg leading-snug">นี่คือข้อมูลตัวอย่าง ยังไม่ใช่ข้อมูลของคุณ</p>
+                    <p class="text-amber-900 text-sm mt-1">คุณสามารถลองกดเล่นได้เต็มที่ หรือกดปุ่มด้านล่างเพื่อเริ่มสร้างทริปของคุณเอง</p>
+                </div>
+            </div>
+            <button onclick="startMyOwnTrip()" class="mt-3 w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition text-white font-bold text-xl py-3.5 px-4 rounded-2xl shadow-lg flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rocket"></i> เริ่มใช้งานของฉัน
+            </button>
+        </div>
+
+        <!-- ส่วนหัวแอป (Header) -->
+        <header class="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 text-white p-5 rounded-b-3xl shadow-lg">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 flex-1 min-w-0" onclick="openEditTripTitleModal()">
+                    <h1 id="trip-title-display" class="text-2xl font-bold truncate cursor-pointer">ทริปเชียงใหม่ (ตัวอย่าง)</h1>
+                    <button class="bg-white/20 p-2 rounded-xl hover:bg-white/30 shrink-0" aria-label="แก้ไขชื่อทริป">
+                        <i class="fa-solid fa-pen text-base"></i>
+                    </button>
+                </div>
+                <button onclick="openSettingsModal()" class="bg-white/20 p-3 rounded-2xl hover:bg-white/30 active:scale-95 transition shrink-0" aria-label="ตั้งค่าและตัวเลือก">
+                    <i class="fa-solid fa-gear text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="flex gap-2">
+                <button onclick="copyPlanToClipboard()" class="flex-1 bg-amber-400 hover:bg-amber-500 active:scale-95 transition text-slate-900 font-bold text-lg py-3 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-copy text-xl"></i> คัดลอกแผนส่งต่อ
+                </button>
+            </div>
+        </header>
+
+        <!-- พื้นที่เนื้อหาหลัก (Main Content) -->
+        <main class="flex-1 p-4 space-y-5">
+
+            <!-- ================= แท็บ 1: กำหนดการ ================= -->
+            <section id="tab-itinerary" class="space-y-4">
+                <!-- แถบเลือกวัน -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2" id="days-selector-container"><button class="bg-sky-500 text-white font-bold text-lg px-5 py-3 rounded-2xl shadow-md shrink-0 border-2 border-sky-600 transition">วันที่ 1</button><button class="bg-white text-slate-600 hover:bg-sky-50 font-bold text-lg px-5 py-3 rounded-2xl border-2 border-slate-200 shrink-0 transition">วันที่ 2</button><button class="bg-white text-slate-600 hover:bg-sky-50 font-bold text-lg px-5 py-3 rounded-2xl border-2 border-slate-200 shrink-0 transition">วันที่ 3</button><button class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-lg px-4 py-3 rounded-2xl border-2 border-amber-300 shrink-0 flex items-center gap-1.5 transition active:scale-95"><i class="fa-solid fa-plus"></i> เพิ่มวัน</button></div>
+
+                <!-- หัวข้อวันที่เลือกและปุ่มเพิ่มกิจกรรม -->
+                <div class="flex items-center justify-between bg-sky-100/80 p-4 rounded-2xl border-2 border-sky-200">
+                    <div>
+                        <h2 id="current-day-title" class="text-2xl font-bold text-sky-900">วันที่ 1</h2>
+                        <p id="current-day-subtitle" class="text-base text-sky-700 font-medium">3 กิจกรรม</p>
+                    </div>
+                    <button onclick="openActivityModal()" class="bg-sky-500 hover:bg-sky-600 active:scale-95 transition text-white font-bold text-lg py-3.5 px-5 rounded-2xl shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-plus text-xl"></i> เพิ่มกิจกรรม
+                    </button>
+                </div>
+
+                <!-- รายการกิจกรรม -->
+                <div id="activities-list" class="space-y-3"><div class="bg-white border-2 border-emerald-300 bg-emerald-50/40 rounded-3xl p-4 shadow-sm transition">
+                    <div class="flex items-start gap-3">
+                        <!-- ปุ่มติ๊ก ไปแล้ว -->
+                        <button onclick="toggleActivityDone('s1')" class="mt-1 w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 transition bg-emerald-500 border-emerald-500 text-white" aria-label="ติ๊กไปแล้ว">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </button>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="bg-sky-100 text-sky-800 font-bold text-base px-3 py-0.5 rounded-xl">
+                                    <i class="fa-regular fa-clock mr-1"></i>09:00 น.
+                                </span>
+                                <span class="bg-emerald-100 text-emerald-800 font-bold text-sm px-2.5 py-0.5 rounded-lg">ไปแล้ว</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 leading-snug line-through text-slate-400">เดินทางถึงสนามบินและรับรถ</h3>
+                            
+                            
+                                <p class="text-base text-slate-600 mt-1 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-dot text-rose-500 shrink-0"></i>
+                                    <span class="truncate">สนามบิน (ตัวอย่าง)</span>
+                                </p>
+                            
+                            
+                            
+                                <p class="text-sm text-slate-500 bg-slate-100 p-2.5 rounded-xl mt-2">
+                                    <i class="fa-regular fa-note-sticky mr-1"></i> เช็กสภาพรถก่อนออกเดินทาง
+                                </p>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- ปุ่มแก้ไขและลบ -->
+                    <div class="flex justify-end gap-2 mt-3 pt-2 border-t border-slate-100">
+                        <button onclick="openActivityModal('s1')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-base px-4 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen"></i> แก้ไข
+                        </button>
+                        <button onclick="deleteActivity('s1')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-base px-4 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash"></i> ลบ
+                        </button>
+                    </div>
+                </div><div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm transition">
+                    <div class="flex items-start gap-3">
+                        <!-- ปุ่มติ๊ก ไปแล้ว -->
+                        <button onclick="toggleActivityDone('s2')" class="mt-1 w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 transition border-slate-300 bg-white text-transparent hover:border-emerald-400" aria-label="ติ๊กไปแล้ว">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </button>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="bg-sky-100 text-sky-800 font-bold text-base px-3 py-0.5 rounded-xl">
+                                    <i class="fa-regular fa-clock mr-1"></i>11:30 น.
+                                </span>
+                                
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 leading-snug ">แวะพักดื่มกาแฟและทานมื้อเที่ยง</h3>
+                            
+                            
+                                <p class="text-base text-slate-600 mt-1 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-dot text-rose-500 shrink-0"></i>
+                                    <span class="truncate">ร้านกาแฟ (ตัวอย่าง)</span>
+                                </p>
+                            
+                            
+                            
+                                <p class="text-sm text-slate-500 bg-slate-100 p-2.5 rounded-xl mt-2">
+                                    <i class="fa-regular fa-note-sticky mr-1"></i> บรรยากาศดี มีที่จอดรถ
+                                </p>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- ปุ่มแก้ไขและลบ -->
+                    <div class="flex justify-end gap-2 mt-3 pt-2 border-t border-slate-100">
+                        <button onclick="openActivityModal('s2')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-base px-4 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen"></i> แก้ไข
+                        </button>
+                        <button onclick="deleteActivity('s2')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-base px-4 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash"></i> ลบ
+                        </button>
+                    </div>
+                </div><div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm transition">
+                    <div class="flex items-start gap-3">
+                        <!-- ปุ่มติ๊ก ไปแล้ว -->
+                        <button onclick="toggleActivityDone('s3')" class="mt-1 w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 transition border-slate-300 bg-white text-transparent hover:border-emerald-400" aria-label="ติ๊กไปแล้ว">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </button>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="bg-sky-100 text-sky-800 font-bold text-base px-3 py-0.5 rounded-xl">
+                                    <i class="fa-regular fa-clock mr-1"></i>15:00 น.
+                                </span>
+                                
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 leading-snug ">เช็กอินเข้าที่พักและพักผ่อน</h3>
+                            
+                            
+                                <p class="text-base text-slate-600 mt-1 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-dot text-rose-500 shrink-0"></i>
+                                    <span class="truncate">โรงแรมที่พัก (ตัวอย่าง)</span>
+                                </p>
+                            
+                            
+                            
+                                <p class="text-sm text-slate-500 bg-slate-100 p-2.5 rounded-xl mt-2">
+                                    <i class="fa-regular fa-note-sticky mr-1"></i> เตรียมตัวเดินเล่นช่วงเย็น
+                                </p>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- ปุ่มแก้ไขและลบ -->
+                    <div class="flex justify-end gap-2 mt-3 pt-2 border-t border-slate-100">
+                        <button onclick="openActivityModal('s3')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-base px-4 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen"></i> แก้ไข
+                        </button>
+                        <button onclick="deleteActivity('s3')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-base px-4 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash"></i> ลบ
+                        </button>
+                    </div>
+                </div></div>
+            </section>
+
+            <!-- ================= แท็บ 2: ของเตรียม ================= -->
+            <section id="tab-packing" class="hidden space-y-4">
+                <!-- สรุปความคืบหน้าของเตรียม -->
+                <div class="bg-gradient-to-br from-emerald-400 to-teal-500 text-white p-5 rounded-3xl shadow-md">
+                    <div class="flex justify-between items-center mb-2">
+                        <h2 class="text-2xl font-bold">รายการของเตรียม</h2>
+                        <i class="fa-solid fa-suitcase-rolling text-3xl opacity-80"></i>
+                    </div>
+                    <p id="packing-summary-text" class="text-xl font-semibold bg-white/20 inline-block px-4 py-1.5 rounded-xl">จัดแล้ว 2 จาก 5</p>
+                    <div class="w-full bg-black/20 h-4 rounded-full mt-3 overflow-hidden">
+                        <div id="packing-progress-bar" class="bg-amber-300 h-full transition-all duration-300" style="width: 40%;"></div>
+                    </div>
+                </div>
+
+                <!-- ฟอร์มเพิ่มของเตรียมอย่างรวดเร็ว -->
+                <form onsubmit="handleAddPackingItem(event)" class="flex gap-2">
+                    <input type="text" id="new-packing-input" placeholder="พิมพ์ชื่อของที่ต้องเอาไป..." class="flex-1 bg-white border-2 border-emerald-300 focus:border-emerald-500 focus:outline-none rounded-2xl px-4 py-3.5 text-lg shadow-sm" required="" style="">
+                    <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 transition text-white font-bold text-xl px-6 py-3.5 rounded-2xl shadow-md shrink-0">
+                        <i class="fa-solid fa-plus"></i> เพิ่ม
+                    </button>
+                </form>
+
+                <!-- รายการเช็กลิสต์ -->
+                <div id="packing-list" class="space-y-3"><div class="flex items-center justify-between gap-3 bg-white border-2 border-emerald-300 bg-emerald-50/50 p-4 rounded-2xl shadow-sm transition">
+                    <button onclick="togglePackingItem('p1')" class="flex items-center gap-3.5 flex-1 text-left">
+                        <div class="w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 transition bg-emerald-500 border-emerald-500 text-white">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </div>
+                        <span class="text-xl font-semibold leading-snug line-through text-slate-400">เสื้อผ้าสำหรับ 3 วัน 2 คืน</span>
+                    </button>
+                    <button onclick="deletePackingItem('p1')" class="text-rose-500 hover:bg-rose-100 p-3 rounded-xl shrink-0 transition" aria-label="ลบรายการ">
+                        <i class="fa-solid fa-trash-can text-xl"></i>
+                    </button>
+                </div><div class="flex items-center justify-between gap-3 bg-white border-2 border-emerald-300 bg-emerald-50/50 p-4 rounded-2xl shadow-sm transition">
+                    <button onclick="togglePackingItem('p2')" class="flex items-center gap-3.5 flex-1 text-left">
+                        <div class="w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 transition bg-emerald-500 border-emerald-500 text-white">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </div>
+                        <span class="text-xl font-semibold leading-snug line-through text-slate-400">เสื้อกันหนาว / เสื้อคลุม</span>
+                    </button>
+                    <button onclick="deletePackingItem('p2')" class="text-rose-500 hover:bg-rose-100 p-3 rounded-xl shrink-0 transition" aria-label="ลบรายการ">
+                        <i class="fa-solid fa-trash-can text-xl"></i>
+                    </button>
+                </div><div class="flex items-center justify-between gap-3 bg-white border-2 border-slate-200 p-4 rounded-2xl shadow-sm transition">
+                    <button onclick="togglePackingItem('p3')" class="flex items-center gap-3.5 flex-1 text-left">
+                        <div class="w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 transition border-slate-300 bg-white text-transparent">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </div>
+                        <span class="text-xl font-semibold leading-snug text-slate-800">สายชาร์จโทรศัพท์และพาวเวอร์แบงก์</span>
+                    </button>
+                    <button onclick="deletePackingItem('p3')" class="text-rose-500 hover:bg-rose-100 p-3 rounded-xl shrink-0 transition" aria-label="ลบรายการ">
+                        <i class="fa-solid fa-trash-can text-xl"></i>
+                    </button>
+                </div><div class="flex items-center justify-between gap-3 bg-white border-2 border-slate-200 p-4 rounded-2xl shadow-sm transition">
+                    <button onclick="togglePackingItem('p4')" class="flex items-center gap-3.5 flex-1 text-left">
+                        <div class="w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 transition border-slate-300 bg-white text-transparent">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </div>
+                        <span class="text-xl font-semibold leading-snug text-slate-800">ยาประจำตัวและยาแก้เมารถ</span>
+                    </button>
+                    <button onclick="deletePackingItem('p4')" class="text-rose-500 hover:bg-rose-100 p-3 rounded-xl shrink-0 transition" aria-label="ลบรายการ">
+                        <i class="fa-solid fa-trash-can text-xl"></i>
+                    </button>
+                </div><div class="flex items-center justify-between gap-3 bg-white border-2 border-slate-200 p-4 rounded-2xl shadow-sm transition">
+                    <button onclick="togglePackingItem('p5')" class="flex items-center gap-3.5 flex-1 text-left">
+                        <div class="w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 transition border-slate-300 bg-white text-transparent">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </div>
+                        <span class="text-xl font-semibold leading-snug text-slate-800">บัตรประชาชนและใบขับขี่</span>
+                    </button>
+                    <button onclick="deletePackingItem('p5')" class="text-rose-500 hover:bg-rose-100 p-3 rounded-xl shrink-0 transition" aria-label="ลบรายการ">
+                        <i class="fa-solid fa-trash-can text-xl"></i>
+                    </button>
+                </div></div>
+            </section>
+
+            <!-- ================= แท็บ 3: งบประมาณ ================= -->
+            <section id="tab-budget" class="hidden space-y-4">
+                <!-- การ์ดสรุปงบประมาณ -->
+                <div id="budget-summary-card" class="bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white p-5 rounded-3xl shadow-lg transition-colors duration-300">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-lg font-medium opacity-90">งบประมาณตั้งไว้</span>
+                        <button onclick="openEditBudgetModal()" class="bg-white/20 hover:bg-white/30 px-3.5 py-2 rounded-xl text-base font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen"></i> แก้งบ
+                        </button>
+                    </div>
+                    <div class="text-4xl font-bold mb-4" id="total-budget-display">8,000 บาท</div>
+
+                    <div class="grid grid-cols-2 gap-3 bg-black/15 p-3.5 rounded-2xl mb-3">
+                        <div>
+                            <p class="text-sm opacity-85">ใช้ไปแล้ว</p>
+                            <p id="spent-budget-display" class="text-2xl font-bold">4,200 บาท</p>
+                        </div>
+                        <div class="text-right">
+                            <p id="remaining-label" class="text-sm opacity-85">คงเหลือ</p>
+                            <p id="remaining-budget-display" class="text-2xl font-bold">3,800 บาท</p>
+                        </div>
+                    </div>
+
+                    <!-- แถบความคืบหน้างบ -->
+                    <div class="w-full bg-black/25 h-5 rounded-full overflow-hidden p-0.5">
+                        <div id="budget-progress-bar" class="bg-amber-300 h-full rounded-full transition-all duration-300" style="width: 53%;"></div>
+                    </div>
+                    <p id="budget-warning-text" class="hidden text-center font-bold text-lg mt-2 bg-white text-red-600 py-1 px-3 rounded-xl animate-pulse">
+                        <i class="fa-solid fa-triangle-exclamation"></i> ใช้เงินเกินงบที่ตั้งไว้แล้ว!
+                    </p>
+                </div>
+
+                <!-- ปุ่มเพิ่มค่าใช้จ่าย -->
+                <button onclick="openExpenseModal()" class="w-full bg-fuchsia-600 hover:bg-fuchsia-700 active:scale-95 transition text-white font-bold text-xl py-4 px-5 rounded-2xl shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-2xl"></i> เพิ่มรายการค่าใช้จ่าย
+                </button>
+
+                <!-- รายการค่าใช้จ่าย -->
+                <div class="space-y-2">
+                    <h3 class="text-xl font-bold text-slate-700 px-1">รายการที่ใช้จ่าย</h3>
+                    <div id="expenses-list" class="space-y-3"><div class="bg-white border-2 border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-bed"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="text-lg font-bold text-slate-800 truncate">ค่าที่พัก 2 คืน (ตัวอย่าง)</h4>
+                            <span class="text-sm font-semibold px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-700">ที่พัก</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xl font-bold text-slate-900">2,400 ฿</span>
+                        <button onclick="deleteExpense('e1')" class="text-rose-500 hover:bg-rose-100 p-2.5 rounded-xl transition" aria-label="ลบค่าใช้จ่าย">
+                            <i class="fa-solid fa-trash-can text-lg"></i>
+                        </button>
+                    </div>
+                </div><div class="bg-white border-2 border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="text-lg font-bold text-slate-800 truncate">ค่าตั๋วเครื่องบินและรถเช่า (ตัวอย่าง)</h4>
+                            <span class="text-sm font-semibold px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-700">เดินทาง</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xl font-bold text-slate-900">1,800 ฿</span>
+                        <button onclick="deleteExpense('e2')" class="text-rose-500 hover:bg-rose-100 p-2.5 rounded-xl transition" aria-label="ลบค่าใช้จ่าย">
+                            <i class="fa-solid fa-trash-can text-lg"></i>
+                        </button>
+                    </div>
+                </div></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- แถบเมนูนำทางด้านล่าง (Bottom Navigation Bar) -->
+        <nav class="fixed bottom-0 w-full max-w-md bg-white border-t-2 border-slate-200 shadow-[0_-4px_15px_rgba(0,0,0,0.08)] flex justify-around items-center p-2 z-40 rounded-t-3xl">
+            <button onclick="switchTab('itinerary')" id="nav-itinerary" class="flex-1 flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-sky-100 text-sky-600 font-bold transition">
+                <i class="fa-solid fa-calendar-days text-2xl mb-1"></i>
+                <span class="text-base">กำหนดการ</span>
+            </button>
+            <button onclick="switchTab('packing')" id="nav-packing" class="flex-1 flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl text-slate-500 hover:bg-slate-100 font-bold transition">
+                <i class="fa-solid fa-list-check text-2xl mb-1"></i>
+                <span class="text-base">ของเตรียม</span>
+            </button>
+            <button onclick="switchTab('budget')" id="nav-budget" class="flex-1 flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl text-slate-500 hover:bg-slate-100 font-bold transition">
+                <i class="fa-solid fa-wallet text-2xl mb-1"></i>
+                <span class="text-base">งบ</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- ================= MODALS (หน้าต่างป๊อปอัป) ================= -->
+
+    <!-- 1. Modal เพิ่ม/แก้ไข กิจกรรม -->
+    <div id="activity-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 id="activity-modal-title" class="text-2xl font-bold text-sky-700">เพิ่มกิจกรรมใหม่</h3>
+                <button onclick="closeModal('activity-modal')" class="text-slate-400 hover:text-slate-600 p-2 text-2xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="activity-form" onsubmit="saveActivity(event)" class="space-y-4">
+                <input type="hidden" id="activity-id" style="">
+                <div>
+                    <label class="block text-lg font-bold text-slate-700 mb-1">เวลา *</label>
+                    <input type="time" id="activity-time" required="" class="w-full border-2 border-slate-300 focus:border-sky-500 rounded-2xl p-3.5 text-xl bg-slate-50" style="">
+                </div>
+                <div>
+                    <label class="block text-lg font-bold text-slate-700 mb-1">ชื่อกิจกรรม *</label>
+                    <input type="text" id="activity-name" placeholder="เช่น ทานอาหารเช้า, เดินเล่น" required="" class="w-full border-2 border-slate-300 focus:border-sky-500 rounded-2xl p-3.5 text-lg" style="">
+                </div>
+                <div>
+                    <label class="block text-lg font-bold text-slate-700 mb-1">สถานที่</label>
+                    <input type="text" id="activity-location" placeholder="เช่น ร้านกาแฟ, จุดชมวิว" class="w-full border-2 border-slate-300 focus:border-sky-500 rounded-2xl p-3.5 text-lg" style="">
+                </div>
+                <div>
+                    <label class="block text-lg font-bold text-slate-700 mb-1">หมายเหตุ (ถ้ามี)</label>
+                    <textarea id="activity-note" rows="2" placeholder="รายละเอียดเพิ่มเติม..." class="w-full border-2 border-slate-300 focus:border-sky-500 rounded-2xl p-3.5 text-lg" style=""></textarea>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeModal('activity-modal')" class="flex-1 bg-slate-200 text-slate-700 font-bold text-xl py-4 rounded-2xl">ยกเลิก</button>
+                    <button type="submit" class="flex-1 bg-sky-500 text-white font-bold text-xl py-4 rounded-2xl shadow-lg">บันทึก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Modal เพิ่มค่าใช้จ่าย -->
+    <div id="expense-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-2xl">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-2xl font-bold text-fuchsia-700">เพิ่มค่าใช้จ่าย</h3>
+                <button onclick="closeModal('expense-modal')" class="text-slate-400 hover:text-slate-600 p-2 text-2xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveExpense(event)" class="space-y-4">
+                <div>
+                    <label class="block text-lg font-bold text-slate-700 mb-1">รายการค่าใช้จ่าย *</label>
+                    <input type="text" id="expense-name" placeholder="เช่น ค่าอาหารกลางวัน, ค่ารถ" required="" class="w-full border-2 border-slate-300 focus:border-fuchsia-500 rounded-2xl p-3.5 text-lg" style="">
+                </div>
+                <div>
+                    <label class="block text-lg font-bold text-slate-700 mb-1">จำนวนเงิน (บาท) *</label>
+                    <input type="number" id="expense-amount" min="1" step="any" placeholder="0" required="" class="w-full border-2 border-slate-300 focus:border-fuchsia-500 rounded-2xl p-3.5 text-2xl font-bold" style="">
+                </div>
+                <div>
+                    <label class="block text-lg font-bold text-slate-700 mb-1">หมวดหมู่ *</label>
+                    <div class="grid grid-cols-2 gap-2" id="expense-category-buttons">
+                        <button type="button" onclick="selectExpenseCategory('เดินทาง')" data-cat="เดินทาง" class="cat-btn border-2 border-fuchsia-500 bg-fuchsia-100 text-fuchsia-800 font-bold py-3 px-2 rounded-2xl text-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-car"></i> เดินทาง
+                        </button>
+                        <button type="button" onclick="selectExpenseCategory('ที่พัก')" data-cat="ที่พัก" class="cat-btn border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold py-3 px-2 rounded-2xl text-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bed"></i> ที่พัก
+                        </button>
+                        <button type="button" onclick="selectExpenseCategory('อาหาร')" data-cat="อาหาร" class="cat-btn border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold py-3 px-2 rounded-2xl text-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-utensils"></i> อาหาร
+                        </button>
+                        <button type="button" onclick="selectExpenseCategory('อื่นๆ')" data-cat="อื่นๆ" class="cat-btn border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold py-3 px-2 rounded-2xl text-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bag-shopping"></i> อื่นๆ
+                        </button>
+                    </div>
+                    <input type="hidden" id="expense-category" value="เดินทาง" style="">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeModal('expense-modal')" class="flex-1 bg-slate-200 text-slate-700 font-bold text-xl py-4 rounded-2xl">ยกเลิก</button>
+                    <button type="submit" class="flex-1 bg-fuchsia-600 text-white font-bold text-xl py-4 rounded-2xl shadow-lg">บันทึก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Modal แก้ไขชื่อทริป -->
+    <div id="edit-title-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-4 shadow-2xl">
+            <h3 class="text-2xl font-bold text-slate-800">เปลี่ยนชื่อทริป</h3>
+            <form onsubmit="saveTripTitle(event)" class="space-y-4">
+                <input type="text" id="input-trip-title" required="" class="w-full border-2 border-sky-400 rounded-2xl p-4 text-xl font-bold" style="">
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeModal('edit-title-modal')" class="flex-1 bg-slate-200 text-slate-700 font-bold text-xl py-3.5 rounded-2xl">ยกเลิก</button>
+                    <button type="submit" class="flex-1 bg-sky-500 text-white font-bold text-xl py-3.5 rounded-2xl">ตกลง</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Modal แก้ไขงบประมาณรวม -->
+    <div id="edit-budget-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 space-y-4 shadow-2xl">
+            <h3 class="text-2xl font-bold text-slate-800">ตั้งงบประมาณรวม (บาท)</h3>
+            <form onsubmit="saveTotalBudget(event)" class="space-y-4">
+                <input type="number" id="input-total-budget" min="0" required="" class="w-full border-2 border-violet-400 rounded-2xl p-4 text-2xl font-bold" style="">
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeModal('edit-budget-modal')" class="flex-1 bg-slate-200 text-slate-700 font-bold text-xl py-3.5 rounded-2xl">ยกเลิก</button>
+                    <button type="submit" class="flex-1 bg-violet-600 text-white font-bold text-xl py-3.5 rounded-2xl">บันทึกงบ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Modal ตั้งค่าและจัดการข้อมูล -->
+    <div id="settings-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-2xl">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-2xl font-bold text-slate-800">จัดการข้อมูลทริป</h3>
+                <button onclick="closeModal('settings-modal')" class="text-slate-400 hover:text-slate-600 p-2 text-2xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-3">
+                <button onclick="viewSampleAgain()" class="w-full bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-900 font-bold text-xl py-4 px-4 rounded-2xl flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-eye"></i> ดูข้อมูลตัวอย่างอีกครั้ง
+                </button>
+                <button onclick="confirmClearAllData()" class="w-full bg-red-100 hover:bg-red-200 border-2 border-red-400 text-red-700 font-bold text-xl py-4 px-4 rounded-2xl flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-trash-can"></i> ล้างข้อมูลทั้งหมด
+                </button>
+            </div>
+            <button onclick="closeModal('settings-modal')" class="w-full bg-slate-200 text-slate-700 font-bold text-xl py-3.5 rounded-2xl mt-2">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <!-- 6. Modal ยืนยันการลบ (Custom Confirm) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 space-y-4 shadow-2xl text-center">
+            <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" class="text-2xl font-bold text-slate-800">ยืนยันการลบข้อมูล?</h3>
+            <p id="confirm-message" class="text-lg text-slate-600">ข้อมูลทั้งหมดจะถูกลบอย่างถาวรและไม่สามารถกู้คืนได้</p>
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeModal('confirm-modal')" class="flex-1 bg-slate-200 text-slate-700 font-bold text-xl py-3.5 rounded-2xl">ยกเลิก</button>
+                <button id="confirm-yes-btn" class="flex-1 bg-red-600 text-white font-bold text-xl py-3.5 rounded-2xl shadow-md">ยืนยันลบ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast แจ้งเตือนด้านบน -->
+    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3.5 rounded-2xl shadow-2xl font-bold text-lg z-50 hidden items-center gap-2 transition-all duration-300">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+        <span id="toast-text">บันทึกเรียบร้อย</span>
+    </div>
+
+    <!-- Firebase & App Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ข้อมูลตัวอย่างเริ่มต้น (Sample Data)
+        const SAMPLE_DATA = {
+            title: "ทริปเชียงใหม่ (ตัวอย่าง)",
+            totalBudget: 8000,
+            days: [
+                {
+                    dayNumber: 1,
+                    activities: [
+                        { id: "s1", time: "09:00", name: "เดินทางถึงสนามบินและรับรถ", location: "สนามบิน (ตัวอย่าง)", note: "เช็กสภาพรถก่อนออกเดินทาง", done: true },
+                        { id: "s2", time: "11:30", name: "แวะพักดื่มกาแฟและทานมื้อเที่ยง", location: "ร้านกาแฟ (ตัวอย่าง)", note: "บรรยากาศดี มีที่จอดรถ", done: false },
+                        { id: "s3", time: "15:00", name: "เช็กอินเข้าที่พักและพักผ่อน", location: "โรงแรมที่พัก (ตัวอย่าง)", note: "เตรียมตัวเดินเล่นช่วงเย็น", done: false }
+                    ]
+                },
+                {
+                    dayNumber: 2,
+                    activities: [
+                        { id: "s4", time: "08:30", name: "ขึ้นดอยชมวิวทะเลหมอก", location: "จุดชมวิวบนดอย (ตัวอย่าง)", note: "เตรียมเสื้อกันหนาวไปด้วย", done: false },
+                        { id: "s5", time: "14:00", name: "เดินเที่ยวชมงานฝีมือและของฝาก", location: "ย่านชุมชนศิลปะ (ตัวอย่าง)", note: "ซื้อของฝากกลับบ้าน", done: false }
+                    ]
+                },
+                {
+                    dayNumber: 3,
+                    activities: [
+                        { id: "s6", time: "10:00", name: "เช็กเอาต์และแวะซื้อของฝากก่อนกลับ", location: "ตลาดของฝาก (ตัวอย่าง)", note: "เผื่อเวลาเดินทางไปสนามบิน", done: false }
+                    ]
+                }
+            ],
+            packing: [
+                { id: "p1", name: "เสื้อผ้าสำหรับ 3 วัน 2 คืน", packed: true },
+                { id: "p2", name: "เสื้อกันหนาว / เสื้อคลุม", packed: true },
+                { id: "p3", name: "สายชาร์จโทรศัพท์และพาวเวอร์แบงก์", packed: false },
+                { id: "p4", name: "ยาประจำตัวและยาแก้เมารถ", packed: false },
+                { id: "p5", name: "บัตรประชาชนและใบขับขี่", packed: false }
+            ],
+            expenses: [
+                { id: "e1", name: "ค่าที่พัก 2 คืน (ตัวอย่าง)", amount: 2400, category: "ที่พัก" },
+                { id: "e2", name: "ค่าตั๋วเครื่องบินและรถเช่า (ตัวอย่าง)", amount: 1800, category: "เดินทาง" }
+            ]
+        };
+
+        // ข้อมูลเริ่มต้นเมื่อผู้ใช้กด "เริ่มใช้งานของฉัน" (ว่างเปล่า)
+        const EMPTY_DATA = {
+            title: "ทริปใหม่ของฉัน",
+            totalBudget: 5000,
+            days: [
+                { dayNumber: 1, activities: [] }
+            ],
+            packing: [],
+            expenses: []
+        };
+
+        // สถานะของแอป (App State)
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        
+        let isSampleMode = true; // เริ่มต้นตรวจสอบฐานข้อมูลก่อน ถ้าไม่มีจะแสดงตัวอย่าง
+        let currentTab = 'itinerary';
+        let selectedDayIndex = 0;
+        let tripData = JSON.parse(JSON.stringify(SAMPLE_DATA));
+
+        // ฟังก์ชันเริ่มต้นเชื่อมต่อ Firebase และโหลดข้อมูล
+        async function initApp() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    // ทำการยืนยันตัวตนก่อนเข้าถึงฐานข้อมูล (RULE 3)
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const userCred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUser = userCred.user;
+                    } else {
+                        const userCred = await signInAnonymously(auth);
+                        currentUser = userCred.user;
+                    }
+
+                    // โหลดข้อมูลส่วนตัวของผู้ใช้จากฐานข้อมูล (RULE 1: /artifacts/{appId}/users/{userId}/{collectionName})
+                    await loadUserTripData();
+                } else {
+                    // กรณีรันนอกสภาพแวดล้อมที่มี config ให้แสดงตัวอย่าง
+                    isSampleMode = true;
+                    tripData = JSON.parse(JSON.stringify(SAMPLE_DATA));
+                }
+            } catch (error) {
+                console.error("Error initializing app:", error);
+                isSampleMode = true;
+                tripData = JSON.parse(JSON.stringify(SAMPLE_DATA));
+            } finally {
+                // ซ่อนหน้าโหลดข้อมูลและแสดงผล
+                document.getElementById('loading-screen').classList.add('hidden');
+                renderAll();
+            }
+        }
+
+        // โหลดข้อมูลจาก Firestore
+        async function loadUserTripData() {
+            if (!db || !currentUser) return;
+            const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'trips', 'my_trip');
+            const docSnap = await getDoc(docRef);
+
+            if (docSnap.exists()) {
+                // ผู้ใช้เคยเริ่มใช้งานและมีข้อมูลส่วนตัวแล้ว
+                isSampleMode = false;
+                tripData = docSnap.data();
+                // ตรวจสอบโครงสร้างข้อมูลให้ครบถ้วนเสมอ
+                if (!tripData.days || tripData.days.length === 0) {
+                    tripData.days = [{ dayNumber: 1, activities: [] }];
+                }
+                if (!tripData.packing) tripData.packing = [];
+                if (!tripData.expenses) tripData.expenses = [];
+            } else {
+                // เปิดครั้งแรก ยังไม่มีข้อมูลในฐานข้อมูล -> แสดงข้อมูลตัวอย่าง (ยังไม่บันทึกลงฐานข้อมูล)
+                isSampleMode = true;
+                tripData = JSON.parse(JSON.stringify(SAMPLE_DATA));
+            }
+        }
+
+        // บันทึกข้อมูลลง Firestore (บันทึกลงฐานข้อมูลก่อน แล้วค่อยแจ้งเตือน)
+        async function persistData(successMessage = "บันทึกข้อมูลเรียบร้อย") {
+            // ถ้าอยู่ในโหมดตัวอย่าง ให้ทำงานแค่ในหน่วยความจำชั่วคราว ไม่บันทึกลงฐานข้อมูล
+            if (isSampleMode) {
+                renderAll();
+                showToast(successMessage + " (โหมดตัวอย่าง)");
+                return;
+            }
+
+            if (!db || !currentUser) {
+                renderAll();
+                return;
+            }
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'trips', 'my_trip');
+                await setDoc(docRef, tripData);
+                renderAll();
+                if (successMessage) {
+                    showToast(successMessage);
+                }
+            } catch (error) {
+                console.error("Save error:", error);
+                showToast("เกิดข้อผิดพลาดในการบันทึก กรุณาลองใหม่", true);
+            }
+        }
+
+        // ================= การเปลี่ยนโหมด ตัวอย่าง <-> ใช้งานจริง =================
+
+        window.startMyOwnTrip = async function() {
+            isSampleMode = false;
+            selectedDayIndex = 0;
+            tripData = JSON.parse(JSON.stringify(EMPTY_DATA));
+            await persistData("เริ่มสร้างทริปของคุณแล้ว!");
+        };
+
+        window.viewSampleAgain = async function() {
+            closeModal('settings-modal');
+            isSampleMode = true;
+            selectedDayIndex = 0;
+            tripData = JSON.parse(JSON.stringify(SAMPLE_DATA));
+            renderAll();
+            showToast("กำลังแสดงข้อมูลตัวอย่าง");
+        };
+
+        window.confirmClearAllData = function() {
+            closeModal('settings-modal');
+            const confirmModal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = "ล้างข้อมูลทั้งหมด?";
+            document.getElementById('confirm-message').textContent = "ข้อมูลกำหนดการ ของเตรียม และงบประมาณของคุณจะถูกลบทั้งหมด คุณแน่ใจหรือไม่?";
+            
+            const yesBtn = document.getElementById('confirm-yes-btn');
+            yesBtn.onclick = async () => {
+                closeModal('confirm-modal');
+                isSampleMode = false;
+                selectedDayIndex = 0;
+                tripData = JSON.parse(JSON.stringify(EMPTY_DATA));
+                await persistData("ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว");
+            };
+            confirmModal.classList.remove('hidden');
+        };
+
+        // ================= การแสดงผลหลัก (Render Functions) =================
+
+        function renderAll() {
+            // จัดการแถบสีเหลืองโหมดตัวอย่าง
+            const sampleBanner = document.getElementById('sample-banner');
+            if (isSampleMode) {
+                sampleBanner.classList.remove('hidden');
+            } else {
+                sampleBanner.classList.add('hidden');
+            }
+
+            // อัปเดตชื่อทริป
+            document.getElementById('trip-title-display').textContent = tripData.title;
+
+            // อัปเดตเนื้อหาแต่ละแท็บ
+            renderDaysSelector();
+            renderActivities();
+            renderPackingList();
+            renderBudget();
+        }
+
+        // แสดงผลแถบเลือกวัน
+        function renderDaysSelector() {
+            const container = document.getElementById('days-selector-container');
+            container.innerHTML = '';
+
+            tripData.days.forEach((day, idx) => {
+                const isSelected = idx === selectedDayIndex;
+                const btn = document.createElement('button');
+                btn.className = isSelected 
+                    ? "bg-sky-500 text-white font-bold text-lg px-5 py-3 rounded-2xl shadow-md shrink-0 border-2 border-sky-600 transition"
+                    : "bg-white text-slate-600 hover:bg-sky-50 font-bold text-lg px-5 py-3 rounded-2xl border-2 border-slate-200 shrink-0 transition";
+                btn.textContent = `วันที่ ${day.dayNumber}`;
+                btn.onclick = () => {
+                    selectedDayIndex = idx;
+                    renderDaysSelector();
+                    renderActivities();
+                };
+                container.appendChild(btn);
+            });
+
+            // ปุ่ม "+ เพิ่มวัน"
+            const addDayBtn = document.createElement('button');
+            addDayBtn.className = "bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-lg px-4 py-3 rounded-2xl border-2 border-amber-300 shrink-0 flex items-center gap-1.5 transition active:scale-95";
+            addDayBtn.innerHTML = `<i class="fa-solid fa-plus"></i> เพิ่มวัน`;
+            addDayBtn.onclick = addNewDay;
+            container.appendChild(addDayBtn);
+        }
+
+        // เพิ่มวันใหม่
+        async function addNewDay() {
+            const nextDayNum = tripData.days.length + 1;
+            tripData.days.push({
+                dayNumber: nextDayNum,
+                activities: []
+            });
+            selectedDayIndex = tripData.days.length - 1;
+            await persistData(`เพิ่มวันที่ ${nextDayNum} แล้ว`);
+        }
+
+        // แสดงผลรายการกิจกรรมของวันที่เลือก
+        function renderActivities() {
+            const currentDay = tripData.days[selectedDayIndex];
+            if (!currentDay) return;
+
+            // เรียงกิจกรรมตามเวลา
+            currentDay.activities.sort((a, b) => a.time.localeCompare(b.time));
+
+            document.getElementById('current-day-title').textContent = `วันที่ ${currentDay.dayNumber}`;
+            document.getElementById('current-day-subtitle').textContent = `${currentDay.activities.length} กิจกรรม`;
+
+            const listContainer = document.getElementById('activities-list');
+            listContainer.innerHTML = '';
+
+            if (currentDay.activities.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-white border-2 border-dashed border-sky-300 rounded-3xl p-8 text-center space-y-3">
+                        <div class="w-16 h-16 bg-sky-100 text-sky-500 rounded-full flex items-center justify-center mx-auto text-3xl">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <p class="text-xl font-bold text-slate-700">ยังไม่มีกิจกรรมในวันที่ ${currentDay.dayNumber}</p>
+                        <p class="text-base text-slate-500">กดปุ่ม <span class="text-sky-600 font-bold">"+ เพิ่มกิจกรรม"</span> ด้านบนขวา เพื่อวางแผนเที่ยวได้เลย!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            currentDay.activities.forEach(act => {
+                const card = document.createElement('div');
+                card.className = `bg-white border-2 ${act.done ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'} rounded-3xl p-4 shadow-sm transition`;
+                
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <!-- ปุ่มติ๊ก ไปแล้ว -->
+                        <button onclick="toggleActivityDone('${act.id}')" class="mt-1 w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${act.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white text-transparent hover:border-emerald-400'}" aria-label="ติ๊กไปแล้ว">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </button>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="bg-sky-100 text-sky-800 font-bold text-base px-3 py-0.5 rounded-xl">
+                                    <i class="fa-regular fa-clock mr-1"></i>${act.time} น.
+                                </span>
+                                ${act.done ? '<span class="bg-emerald-100 text-emerald-800 font-bold text-sm px-2.5 py-0.5 rounded-lg">ไปแล้ว</span>' : ''}
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 leading-snug ${act.done ? 'line-through text-slate-400' : ''}">${escapeHtml(act.name)}</h3>
+                            
+                            ${act.location ? `
+                                <p class="text-base text-slate-600 mt-1 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-dot text-rose-500 shrink-0"></i>
+                                    <span class="truncate">${escapeHtml(act.location)}</span>
+                                </p>
+                            ` : ''}
+                            
+                            ${act.note ? `
+                                <p class="text-sm text-slate-500 bg-slate-100 p-2.5 rounded-xl mt-2">
+                                    <i class="fa-regular fa-note-sticky mr-1"></i> ${escapeHtml(act.note)}
+                                </p>
+                            ` : ''}
+                        </div>
+                    </div>
+                    
+                    <!-- ปุ่มแก้ไขและลบ -->
+                    <div class="flex justify-end gap-2 mt-3 pt-2 border-t border-slate-100">
+                        <button onclick="openActivityModal('${act.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-base px-4 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen"></i> แก้ไข
+                        </button>
+                        <button onclick="deleteActivity('${act.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-base px-4 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash"></i> ลบ
+                        </button>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        // แสดงผลรายการของเตรียม
+        function renderPackingList() {
+            const total = tripData.packing.length;
+            const packedCount = tripData.packing.filter(item => item.packed).length;
+            const percent = total === 0 ? 0 : Math.round((packedCount / total) * 100);
+
+            document.getElementById('packing-summary-text').textContent = `จัดแล้ว ${packedCount} จาก ${total}`;
+            document.getElementById('packing-progress-bar').style.width = `${percent}%`;
+
+            const listContainer = document.getElementById('packing-list');
+            listContainer.innerHTML = '';
+
+            if (total === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-white border-2 border-dashed border-emerald-300 rounded-3xl p-8 text-center space-y-2">
+                        <i class="fa-solid fa-bag-shopping text-4xl text-emerald-400 mb-2"></i>
+                        <p class="text-xl font-bold text-slate-700">ยังไม่มีรายการของเตรียม</p>
+                        <p class="text-base text-slate-500">พิมพ์ชื่อสิ่งของในช่องด้านบน แล้วกดปุ่ม <span class="text-emerald-600 font-bold">"+ เพิ่ม"</span> ได้เลย</p>
+                    </div>
+                `;
+                return;
+            }
+
+            tripData.packing.forEach(item => {
+                const row = document.createElement('div');
+                row.className = `flex items-center justify-between gap-3 bg-white border-2 ${item.packed ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200'} p-4 rounded-2xl shadow-sm transition`;
+                
+                row.innerHTML = `
+                    <button onclick="togglePackingItem('${item.id}')" class="flex items-center gap-3.5 flex-1 text-left">
+                        <div class="w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${item.packed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white text-transparent'}">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </div>
+                        <span class="text-xl font-semibold leading-snug ${item.packed ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(item.name)}</span>
+                    </button>
+                    <button onclick="deletePackingItem('${item.id}')" class="text-rose-500 hover:bg-rose-100 p-3 rounded-xl shrink-0 transition" aria-label="ลบรายการ">
+                        <i class="fa-solid fa-trash-can text-xl"></i>
+                    </button>
+                `;
+                listContainer.appendChild(row);
+            });
+        }
+
+        // แสดงผลงบประมาณและรายการค่าใช้จ่าย
+        function renderBudget() {
+            const totalBudget = Number(tripData.totalBudget) || 0;
+            const totalSpent = tripData.expenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+            const remaining = totalBudget - totalSpent;
+            const isOverBudget = totalSpent > totalBudget;
+
+            document.getElementById('total-budget-display').textContent = `${totalBudget.toLocaleString()} บาท`;
+            document.getElementById('spent-budget-display').textContent = `${totalSpent.toLocaleString()} บาท`;
+            
+            const remainingEl = document.getElementById('remaining-budget-display');
+            const remainingLabel = document.getElementById('remaining-label');
+            const cardEl = document.getElementById('budget-summary-card');
+            const barEl = document.getElementById('budget-progress-bar');
+            const warningEl = document.getElementById('budget-warning-text');
+
+            if (isOverBudget) {
+                remainingLabel.textContent = "เกินงบไป";
+                remainingEl.textContent = `${Math.abs(remaining).toLocaleString()} บาท`;
+                cardEl.className = "bg-gradient-to-br from-red-600 to-rose-700 text-white p-5 rounded-3xl shadow-lg transition-colors duration-300";
+                barEl.style.width = "100%";
+                barEl.className = "bg-white h-full rounded-full transition-all duration-300";
+                warningEl.classList.remove('hidden');
+            } else {
+                remainingLabel.textContent = "คงเหลือ";
+                remainingEl.textContent = `${remaining.toLocaleString()} บาท`;
+                cardEl.className = "bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white p-5 rounded-3xl shadow-lg transition-colors duration-300";
+                const percent = totalBudget > 0 ? Math.min(100, Math.round((totalSpent / totalBudget) * 100)) : 0;
+                barEl.style.width = `${percent}%`;
+                barEl.className = "bg-amber-300 h-full rounded-full transition-all duration-300";
+                warningEl.classList.add('hidden');
+            }
+
+            // รายการค่าใช้จ่าย
+            const listContainer = document.getElementById('expenses-list');
+            listContainer.innerHTML = '';
+
+            if (tripData.expenses.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-white border-2 border-dashed border-fuchsia-300 rounded-3xl p-8 text-center space-y-2">
+                        <i class="fa-solid fa-receipt text-4xl text-fuchsia-400 mb-2"></i>
+                        <p class="text-xl font-bold text-slate-700">ยังไม่มีรายการค่าใช้จ่าย</p>
+                        <p class="text-base text-slate-500">กดปุ่ม <span class="text-fuchsia-600 font-bold">"+ เพิ่มรายการค่าใช้จ่าย"</span> ด้านบนเพื่อบันทึกรายจ่าย</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const catConfig = {
+                'เดินทาง': { icon: 'fa-car', color: 'bg-sky-100 text-sky-700' },
+                'ที่พัก': { icon: 'fa-bed', color: 'bg-indigo-100 text-indigo-700' },
+                'อาหาร': { icon: 'fa-utensils', color: 'bg-amber-100 text-amber-700' },
+                'อื่นๆ': { icon: 'fa-bag-shopping', color: 'bg-emerald-100 text-emerald-700' }
+            };
+
+            tripData.expenses.forEach(exp => {
+                const cfg = catConfig[exp.category] || catConfig['อื่นๆ'];
+                const itemEl = document.createElement('div');
+                itemEl.className = "bg-white border-2 border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm";
+                itemEl.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                        <div class="w-12 h-12 rounded-2xl ${cfg.color} flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid ${cfg.icon}"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="text-lg font-bold text-slate-800 truncate">${escapeHtml(exp.name)}</h4>
+                            <span class="text-sm font-semibold px-2.5 py-0.5 rounded-lg ${cfg.color}">${exp.category}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xl font-bold text-slate-900">${Number(exp.amount).toLocaleString()} ฿</span>
+                        <button onclick="deleteExpense('${exp.id}')" class="text-rose-500 hover:bg-rose-100 p-2.5 rounded-xl transition" aria-label="ลบค่าใช้จ่าย">
+                            <i class="fa-solid fa-trash-can text-lg"></i>
+                        </button>
+                    </div>
+                `;
+                listContainer.appendChild(itemEl);
+            });
+        }
+
+        // ================= การจัดการกิจกรรม (CRUD) =================
+
+        window.openActivityModal = function(activityId = null) {
+            const modal = document.getElementById('activity-modal');
+            const titleEl = document.getElementById('activity-modal-title');
+            const idInput = document.getElementById('activity-id');
+            const timeInput = document.getElementById('activity-time');
+            const nameInput = document.getElementById('activity-name');
+            const locInput = document.getElementById('activity-location');
+            const noteInput = document.getElementById('activity-note');
+
+            if (activityId) {
+                const currentDay = tripData.days[selectedDayIndex];
+                const act = currentDay.activities.find(a => a.id === activityId);
+                if (!act) return;
+                titleEl.textContent = "แก้ไขกิจกรรม";
+                idInput.value = act.id;
+                timeInput.value = act.time;
+                nameInput.value = act.name;
+                locInput.value = act.location || "";
+                noteInput.value = act.note || "";
+            } else {
+                titleEl.textContent = "เพิ่มกิจกรรมใหม่";
+                idInput.value = "";
+                timeInput.value = "09:00";
+                nameInput.value = "";
+                locInput.value = "";
+                noteInput.value = "";
+            }
+            modal.classList.remove('hidden');
+        };
+
+        window.saveActivity = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('activity-id').value;
+            const time = document.getElementById('activity-time').value;
+            const name = document.getElementById('activity-name').value.trim();
+            const location = document.getElementById('activity-location').value.trim();
+            const note = document.getElementById('activity-note').value.trim();
+
+            if (!time || !name) return;
+
+            const currentDay = tripData.days[selectedDayIndex];
+            if (id) {
+                const idx = currentDay.activities.findIndex(a => a.id === id);
+                if (idx !== -1) {
+                    currentDay.activities[idx] = { ...currentDay.activities[idx], time, name, location, note };
+                }
+            } else {
+                currentDay.activities.push({
+                    id: 'act_' + Date.now(),
+                    time,
+                    name,
+                    location,
+                    note,
+                    done: false
+                });
+            }
+
+            closeModal('activity-modal');
+            await persistData("บันทึกกิจกรรมเรียบร้อย");
+        };
+
+        window.toggleActivityDone = async function(id) {
+            const currentDay = tripData.days[selectedDayIndex];
+            const act = currentDay.activities.find(a => a.id === id);
+            if (act) {
+                act.done = !act.done;
+                await persistData(act.done ? "ติ๊ก 'ไปแล้ว' เรียบร้อย" : "ยกเลิกสถานะ 'ไปแล้ว'");
+            }
+        };
+
+        window.deleteActivity = async function(id) {
+            const currentDay = tripData.days[selectedDayIndex];
+            currentDay.activities = currentDay.activities.filter(a => a.id !== id);
+            await persistData("ลบกิจกรรมเรียบร้อย");
+        };
+
+        // ================= การจัดการของเตรียม (CRUD) =================
+
+        window.handleAddPackingItem = async function(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-packing-input');
+            const name = input.value.trim();
+            if (!name) return;
+
+            tripData.packing.push({
+                id: 'pack_' + Date.now(),
+                name,
+                packed: false
+            });
+            input.value = '';
+            await persistData("เพิ่มรายการของเตรียมแล้ว");
+        };
+
+        window.togglePackingItem = async function(id) {
+            const item = tripData.packing.find(p => p.id === id);
+            if (item) {
+                item.packed = !item.packed;
+                await persistData(item.packed ? "จัดของลงกระเป๋าแล้ว" : "เอาออกจากรายการที่จัดแล้ว");
+            }
+        };
+
+        window.deletePackingItem = async function(id) {
+            tripData.packing = tripData.packing.filter(p => p.id !== id);
+            await persistData("ลบรายการของเตรียมแล้ว");
+        };
+
+        // ================= การจัดการงบประมาณ (CRUD) =================
+
+        window.openEditBudgetModal = function() {
+            document.getElementById('input-total-budget').value = tripData.totalBudget;
+            document.getElementById('edit-budget-modal').classList.remove('hidden');
+        };
+
+        window.saveTotalBudget = async function(e) {
+            e.preventDefault();
+            const val = Number(document.getElementById('input-total-budget').value);
+            if (isNaN(val) || val < 0) return;
+            tripData.totalBudget = val;
+            closeModal('edit-budget-modal');
+            await persistData("อัปเดตงบประมาณรวมแล้ว");
+        };
+
+        window.openExpenseModal = function() {
+            document.getElementById('expense-name').value = '';
+            document.getElementById('expense-amount').value = '';
+            selectExpenseCategory('เดินทาง');
+            document.getElementById('expense-modal').classList.remove('hidden');
+        };
+
+        window.selectExpenseCategory = function(cat) {
+            document.getElementById('expense-category').value = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn border-2 border-fuchsia-500 bg-fuchsia-100 text-fuchsia-800 font-bold py-3 px-2 rounded-2xl text-lg flex items-center justify-center gap-2";
+                } else {
+                    btn.className = "cat-btn border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold py-3 px-2 rounded-2xl text-lg flex items-center justify-center gap-2";
+                }
+            });
+        };
+
+        window.saveExpense = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('expense-name').value.trim();
+            const amount = Number(document.getElementById('expense-amount').value);
+            const category = document.getElementById('expense-category').value;
+
+            if (!name || isNaN(amount) || amount <= 0) return;
+
+            tripData.expenses.push({
+                id: 'exp_' + Date.now(),
+                name,
+                amount,
+                category
+            });
+
+            closeModal('expense-modal');
+            await persistData("บันทึกค่าใช้จ่ายเรียบร้อย");
+        };
+
+        window.deleteExpense = async function(id) {
+            tripData.expenses = tripData.expenses.filter(e => e.id !== id);
+            await persistData("ลบรายการค่าใช้จ่ายแล้ว");
+        };
+
+        // ================= การแก้ไขชื่อทริป & คัดลอกแผน =================
+
+        window.openEditTripTitleModal = function() {
+            document.getElementById('input-trip-title').value = tripData.title;
+            document.getElementById('edit-title-modal').classList.remove('hidden');
+        };
+
+        window.saveTripTitle = async function(e) {
+            e.preventDefault();
+            const newTitle = document.getElementById('input-trip-title').value.trim();
+            if (!newTitle) return;
+            tripData.title = newTitle;
+            closeModal('edit-title-modal');
+            await persistData("เปลี่ยนชื่อทริปเรียบร้อย");
+        };
+
+        window.copyPlanToClipboard = function() {
+            let text = `✈️ แผนการเดินทาง: ${tripData.title}\n`;
+            text += `💰 งบประมาณตั้งไว้: ${Number(tripData.totalBudget).toLocaleString()} บาท\n`;
+            text += `========================\n`;
+
+            tripData.days.forEach(day => {
+                text += `\n📅 วันที่ ${day.dayNumber}:\n`;
+                if (day.activities.length === 0) {
+                    text += `  - ยังไม่มีกิจกรรม\n`;
+                } else {
+                    const sorted = [...day.activities].sort((a, b) => a.time.localeCompare(b.time));
+                    sorted.forEach(act => {
+                        const status = act.done ? "✅" : "⬜";
+                        text += `  ${status} ${act.time} น. - ${act.name}`;
+                        if (act.location) text += ` (${act.location})`;
+                        if (act.note) text += `\n     หมายเหตุ: ${act.note}`;
+                        text += `\n`;
+                    });
+                }
+            });
+
+            if (tripData.packing.length > 0) {
+                text += `\n🎒 ของเตรียม (${tripData.packing.filter(p => p.packed).length}/${tripData.packing.length}):\n`;
+                tripData.packing.forEach(p => {
+                    text += `  ${p.packed ? "☑️" : "⬜"} ${p.name}\n`;
+                });
+            }
+
+            const totalSpent = tripData.expenses.reduce((s, e) => s + Number(e.amount), 0);
+            text += `\n💵 สรุปค่าใช้จ่าย: ใช้ไป ${totalSpent.toLocaleString()} / ${Number(tripData.totalBudget).toLocaleString()} บาท`;
+
+            // ใช้ execCommand('copy') เพื่อความเข้ากันได้สูงสุดใน iframe
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("คัดลอกแผนการเดินทางแล้ว! นำไปวางส่งต่อได้เลย");
+            } catch (err) {
+                showToast("ไม่สามารถคัดลอกได้ กรุณาลองใหม่", true);
+            }
+            document.body.removeChild(textarea);
+        };
+
+        // ================= การนำทางและยูทิลิตี้ =================
+
+        window.switchTab = function(tabName) {
+            currentTab = tabName;
+            
+            // ซ่อนทุกแท็บ
+            document.getElementById('tab-itinerary').classList.add('hidden');
+            document.getElementById('tab-packing').classList.add('hidden');
+            document.getElementById('tab-budget').classList.add('hidden');
+
+            // รีเซ็ตสีปุ่มเมนู
+            const navIds = ['nav-itinerary', 'nav-packing', 'nav-budget'];
+            navIds.forEach(id => {
+                document.getElementById(id).className = "flex-1 flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl text-slate-500 hover:bg-slate-100 font-bold transition";
+            });
+
+            // แสดงแท็บที่เลือกและเปลี่ยนสีปุ่ม
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeColors = {
+                'itinerary': 'bg-sky-100 text-sky-600',
+                'packing': 'bg-emerald-100 text-emerald-600',
+                'budget': 'bg-fuchsia-100 text-fuchsia-600'
+            };
+            document.getElementById(`nav-${tabName}`).className = `flex-1 flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl ${activeColors[tabName]} font-bold transition`;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.openSettingsModal = function() {
+            document.getElementById('settings-modal').classList.remove('hidden');
+        };
+
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        };
+
+        let toastTimeout = null;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast-notification');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-text');
+
+            text.textContent = message;
+            icon.className = isError 
+                ? "fa-solid fa-circle-exclamation text-rose-400 text-xl" 
+                : "fa-solid fa-circle-check text-emerald-400 text-xl";
+
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // เริ่มทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+
+</body></html>
