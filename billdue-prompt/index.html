@@ -1,0 +1,1271 @@
+<!DOCTYPE html><html lang="th"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>จดบิลรายเดือนของฉัน</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Sans Thai เพื่อความคมชัดและอ่านง่ายบนมือถือ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Thai', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #f0f9ff;
+        }
+        /* แอนิเมชันไอคอนหมุนตอนโหลด */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spinner-emoji {
+            display: inline-block;
+            animation: spin-slow 1.2s linear infinite;
+        }
+        /* ซ่อน scrollbar แต่ยังเลื่อนได้ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.left-1\/2{left:50%}.top-0{top:0px}.top-5{top:1.25rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-0\.5{margin-top:0.125rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-\[90vw\]{max-width:90vw}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-1{gap:0.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-4{border-bottom-width:4px}.border-t-2{border-top-width:2px}.border-t-4{border-top-width:4px}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-emerald-300\/40{border-color:rgb(110 231 183 / 0.4)}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.border-rose-300\/40{border-color:rgb(253 164 175 / 0.4)}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-rose-400{--tw-border-opacity:1;border-color:rgb(251 113 133 / var(--tw-border-opacity, 1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/30{background-color:rgb(16 185 129 / 0.3)}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-500\/30{background-color:rgb(244 63 94 / 0.3)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-fuchsia-600{--tw-gradient-from:#c026d3 var(--tw-gradient-from-position);--tw-gradient-to:rgb(192 38 211 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-teal-600{--tw-gradient-from:#0d9488 var(--tw-gradient-from-position);--tw-gradient-to:rgb(13 148 136 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-pink-500{--tw-gradient-to:#ec4899 var(--tw-gradient-to-position)}.p-0{padding:0px}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pb-24{padding-bottom:6rem}.pb-4{padding-bottom:1rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-blue-50{--tw-text-opacity:1;color:rgb(239 246 255 / var(--tw-text-opacity, 1))}.text-emerald-50{--tw-text-opacity:1;color:rgb(236 253 245 / var(--tw-text-opacity, 1))}.text-fuchsia-700{--tw-text-opacity:1;color:rgb(162 28 175 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-pink-100{--tw-text-opacity:1;color:rgb(252 231 243 / var(--tw-text-opacity, 1))}.text-rose-50{--tw-text-opacity:1;color:rgb(255 241 242 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_20px_rgba\(0\2c 0\2c 0\2c 0\.08\)\]{--tw-shadow:0 -4px 20px rgba(0,0,0,0.08);--tw-shadow-colored:0 -4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-pink-50:hover{--tw-bg-opacity:1;background-color:rgb(253 242 248 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/30:hover{background-color:rgb(255 255 255 / 0.3)}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-200:hover{--tw-bg-opacity:1;background-color:rgb(254 205 211 / var(--tw-bg-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-200:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(199 210 254 / var(--tw-ring-opacity, 1))}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}}</style></head>
+<body class="text-slate-800 antialiased min-h-screen flex justify-center bg-sky-100">
+
+    <!-- กรอบแอปจำลองหน้าจอมือถือแนวตั้ง -->
+    <div id="app" class="w-full max-w-md bg-slate-50 min-h-screen flex flex-col relative shadow-2xl pb-24">
+
+        <!-- 1. หน้ากำลังโหลดข้อมูล -->
+        <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/95 backdrop-blur-sm hidden">
+            <div class="text-6xl mb-4 spinner-emoji">⏳</div>
+            <p class="text-2xl font-bold text-indigo-700">กำลังโหลดข้อมูล...</p>
+            <p class="text-base text-slate-500 mt-2">กรุณารอสักครู่</p>
+        </div>
+
+        <!-- 2. แถบแจ้งเตือนข้อมูลตัวอย่าง (Sample Mode Banner) -->
+        <div id="sample-banner" class="bg-amber-300 border-b-4 border-amber-500 p-4 sticky top-0 z-30 shadow-md">
+            <div class="flex items-start gap-3">
+                <span class="text-3xl leading-none">⚠️</span>
+                <div class="flex-1">
+                    <p class="text-lg font-extrabold text-amber-950 leading-snug">
+                        นี่คือข้อมูลตัวอย่าง ยังไม่ใช่ข้อมูลของคุณ
+                    </p>
+                    <button id="btn-start-mine" class="mt-3 w-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-lg py-3 px-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+                        <span>🚀</span> เริ่มใช้งานของฉัน
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. พื้นที่แสดงเนื้อหาหลัก (เปลี่ยนตามแท็บ) -->
+        <main class="flex-1 p-4 space-y-4 overflow-y-auto">
+
+            <!-- ================= แท็บ 1: เดือนนี้ ================= -->
+            <section id="tab-this-month" class="space-y-4">
+                <!-- ตัวเลือกเดือน / ปี พ.ศ. -->
+                <div class="bg-gradient-to-r from-indigo-600 to-blue-500 text-white rounded-3xl p-4 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <button id="btn-prev-month" class="w-12 h-12 rounded-2xl bg-white/20 hover:bg-white/30 active:scale-90 flex items-center justify-center text-2xl transition" aria-label="เดือนก่อนหน้า">
+                            ⬅️
+                        </button>
+                        <div class="text-center">
+                            <p class="text-sm font-medium text-blue-100">สรุปบิลประจำเดือน</p>
+                            <h1 id="current-month-label" class="text-2xl font-extrabold tracking-wide">ธันวาคม 2569</h1>
+                        </div>
+                        <button id="btn-next-month" class="w-12 h-12 rounded-2xl bg-white/20 hover:bg-white/30 active:scale-90 flex items-center justify-center text-2xl transition" aria-label="เดือนถัดไป">
+                            ➡️
+                        </button>
+                    </div>
+
+                    <!-- กล่องสรุปยอดรวมทั้งเดือน -->
+                    <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 space-y-2">
+                        <div class="flex justify-between items-baseline border-b border-white/20 pb-2">
+                            <span class="text-base font-medium text-blue-50">ยอดรวมทั้งเดือน</span>
+                            <span id="summary-total" class="text-2xl font-extrabold">9,489 บาท</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <div class="bg-emerald-500/30 rounded-xl p-2 text-center border border-emerald-300/40">
+                                <p class="text-xs font-medium text-emerald-50">✅ จ่ายแล้ว</p>
+                                <p id="summary-paid" class="text-lg font-bold text-white">0 บาท</p>
+                            </div>
+                            <div class="bg-rose-500/30 rounded-xl p-2 text-center border border-rose-300/40">
+                                <p class="text-xs font-medium text-rose-50">⏳ ยังไม่จ่าย</p>
+                                <p id="summary-unpaid" class="text-lg font-bold text-white">9,489 บาท</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- รายการการ์ดบิลประจำเดือน -->
+                <div id="month-bills-list" class="space-y-3 pb-4"><div class="bg-rose-100 border-2 border-rose-400 rounded-3xl p-4 shadow-sm transition space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-white/80 rounded-2xl w-12 h-12 flex items-center justify-center shadow-sm shrink-0">🏠</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold leading-tight break-words text-slate-900">ค่าเช่าห้อง (ตัวอย่าง)</h3>
+                                <p class="text-base text-slate-700 mt-1">
+                                    ครบกำหนดวันที่ <strong>5</strong> ธันวาคม
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-indigo-700">4,500</p>
+                            <p class="text-sm font-medium text-slate-600">บาท</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-block px-3 py-1 rounded-full text-sm font-bold bg-rose-600 text-white">
+                            เลยกำหนด 15 วัน
+                        </span>
+                        <span class="text-sm font-medium text-slate-600">ที่พัก</span>
+                    </div>
+
+                    <button class="btn-toggle-pay w-full bg-indigo-600 hover:bg-indigo-700 text-white active:scale-95 font-extrabold text-xl py-3.5 px-4 rounded-2xl shadow-md transition">
+                        💳 จ่ายแล้ว
+                    </button>
+                </div><div class="bg-rose-100 border-2 border-rose-400 rounded-3xl p-4 shadow-sm transition space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-white/80 rounded-2xl w-12 h-12 flex items-center justify-center shadow-sm shrink-0">📱</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold leading-tight break-words text-slate-900">ค่าโทรศัพท์ (ตัวอย่าง)</h3>
+                                <p class="text-base text-slate-700 mt-1">
+                                    ครบกำหนดวันที่ <strong>12</strong> ธันวาคม
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-indigo-700">399</p>
+                            <p class="text-sm font-medium text-slate-600">บาท</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-block px-3 py-1 rounded-full text-sm font-bold bg-rose-600 text-white">
+                            เลยกำหนด 8 วัน
+                        </span>
+                        <span class="text-sm font-medium text-slate-600">โทรศัพท์</span>
+                    </div>
+
+                    <button class="btn-toggle-pay w-full bg-indigo-600 hover:bg-indigo-700 text-white active:scale-95 font-extrabold text-xl py-3.5 px-4 rounded-2xl shadow-md transition">
+                        💳 จ่ายแล้ว
+                    </button>
+                </div><div class="bg-rose-100 border-2 border-rose-400 rounded-3xl p-4 shadow-sm transition space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-white/80 rounded-2xl w-12 h-12 flex items-center justify-center shadow-sm shrink-0">🌐</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold leading-tight break-words text-slate-900">ค่าอินเทอร์เน็ต (ตัวอย่าง)</h3>
+                                <p class="text-base text-slate-700 mt-1">
+                                    ครบกำหนดวันที่ <strong>15</strong> ธันวาคม
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-indigo-700">590</p>
+                            <p class="text-sm font-medium text-slate-600">บาท</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-block px-3 py-1 rounded-full text-sm font-bold bg-rose-600 text-white">
+                            เลยกำหนด 5 วัน
+                        </span>
+                        <span class="text-sm font-medium text-slate-600">อินเทอร์เน็ต</span>
+                    </div>
+
+                    <button class="btn-toggle-pay w-full bg-indigo-600 hover:bg-indigo-700 text-white active:scale-95 font-extrabold text-xl py-3.5 px-4 rounded-2xl shadow-md transition">
+                        💳 จ่ายแล้ว
+                    </button>
+                </div><div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm transition space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-white/80 rounded-2xl w-12 h-12 flex items-center justify-center shadow-sm shrink-0">💳</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold leading-tight break-words text-slate-900">บัตรเครดิต (ตัวอย่าง)</h3>
+                                <p class="text-base text-slate-700 mt-1">
+                                    ครบกำหนดวันที่ <strong>25</strong> ธันวาคม
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-indigo-700">2,800</p>
+                            <p class="text-sm font-medium text-slate-600">บาท</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-block px-3 py-1 rounded-full text-sm font-bold bg-slate-100 text-slate-700">
+                            เหลืออีก 5 วัน
+                        </span>
+                        <span class="text-sm font-medium text-slate-600">บัตรเครดิต</span>
+                    </div>
+
+                    <button class="btn-toggle-pay w-full bg-indigo-600 hover:bg-indigo-700 text-white active:scale-95 font-extrabold text-xl py-3.5 px-4 rounded-2xl shadow-md transition">
+                        💳 จ่ายแล้ว
+                    </button>
+                </div><div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm transition space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-white/80 rounded-2xl w-12 h-12 flex items-center justify-center shadow-sm shrink-0">🛡️</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold leading-tight break-words text-slate-900">ประกัน (ตัวอย่าง)</h3>
+                                <p class="text-base text-slate-700 mt-1">
+                                    ครบกำหนดวันที่ <strong>28</strong> ธันวาคม
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-indigo-700">1,200</p>
+                            <p class="text-sm font-medium text-slate-600">บาท</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-block px-3 py-1 rounded-full text-sm font-bold bg-slate-100 text-slate-700">
+                            เหลืออีก 8 วัน
+                        </span>
+                        <span class="text-sm font-medium text-slate-600">ประกัน</span>
+                    </div>
+
+                    <button class="btn-toggle-pay w-full bg-indigo-600 hover:bg-indigo-700 text-white active:scale-95 font-extrabold text-xl py-3.5 px-4 rounded-2xl shadow-md transition">
+                        💳 จ่ายแล้ว
+                    </button>
+                </div></div>
+            </section>
+
+            <!-- ================= แท็บ 2: บิลทั้งหมด ================= -->
+            <section id="tab-all-bills" class="hidden space-y-4">
+                <div class="bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white rounded-3xl p-5 shadow-lg">
+                    <h2 class="text-2xl font-extrabold flex items-center gap-2">
+                        <span>📋</span> บิลทั้งหมดที่ต้องจ่ายทุกเดือน
+                    </h2>
+                    <p class="text-pink-100 text-base mt-1">เพิ่ม แก้ไข หรือลบบิลประจำของคุณได้ที่นี่</p>
+                    <button id="btn-open-add-bill" class="mt-4 w-full bg-white text-fuchsia-700 hover:bg-pink-50 active:scale-95 font-extrabold text-xl py-4 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                        <span>➕</span> เพิ่มบิล
+                    </button>
+                </div>
+
+                <!-- รายการแม่แบบบิลทั้งหมด -->
+                <div id="all-bills-list" class="space-y-3 pb-4"><div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-slate-100 rounded-2xl w-12 h-12 flex items-center justify-center shrink-0">🏠</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold text-slate-900 break-words">ค่าเช่าห้อง (ตัวอย่าง)</h3>
+                                <p class="text-base text-slate-600 mt-0.5">ที่พัก • ทุกวันที่ <strong>5</strong></p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-fuchsia-700">4,500</p>
+                            <p class="text-sm text-slate-500">บาท/เดือน</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <button class="btn-edit-bill bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>✏️</span> แก้ไข
+                        </button>
+                        <button class="btn-delete-bill bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>🗑️</span> ลบ
+                        </button>
+                    </div>
+                </div><div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-slate-100 rounded-2xl w-12 h-12 flex items-center justify-center shrink-0">📱</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold text-slate-900 break-words">ค่าโทรศัพท์ (ตัวอย่าง)</h3>
+                                <p class="text-base text-slate-600 mt-0.5">โทรศัพท์ • ทุกวันที่ <strong>12</strong></p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-fuchsia-700">399</p>
+                            <p class="text-sm text-slate-500">บาท/เดือน</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <button class="btn-edit-bill bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>✏️</span> แก้ไข
+                        </button>
+                        <button class="btn-delete-bill bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>🗑️</span> ลบ
+                        </button>
+                    </div>
+                </div><div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-slate-100 rounded-2xl w-12 h-12 flex items-center justify-center shrink-0">🌐</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold text-slate-900 break-words">ค่าอินเทอร์เน็ต (ตัวอย่าง)</h3>
+                                <p class="text-base text-slate-600 mt-0.5">อินเทอร์เน็ต • ทุกวันที่ <strong>15</strong></p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-fuchsia-700">590</p>
+                            <p class="text-sm text-slate-500">บาท/เดือน</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <button class="btn-edit-bill bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>✏️</span> แก้ไข
+                        </button>
+                        <button class="btn-delete-bill bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>🗑️</span> ลบ
+                        </button>
+                    </div>
+                </div><div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-slate-100 rounded-2xl w-12 h-12 flex items-center justify-center shrink-0">💳</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold text-slate-900 break-words">บัตรเครดิต (ตัวอย่าง)</h3>
+                                <p class="text-base text-slate-600 mt-0.5">บัตรเครดิต • ทุกวันที่ <strong>25</strong></p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-fuchsia-700">2,800</p>
+                            <p class="text-sm text-slate-500">บาท/เดือน</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <button class="btn-edit-bill bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>✏️</span> แก้ไข
+                        </button>
+                        <button class="btn-delete-bill bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>🗑️</span> ลบ
+                        </button>
+                    </div>
+                </div><div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-slate-100 rounded-2xl w-12 h-12 flex items-center justify-center shrink-0">🛡️</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold text-slate-900 break-words">ประกัน (ตัวอย่าง)</h3>
+                                <p class="text-base text-slate-600 mt-0.5">ประกัน • ทุกวันที่ <strong>28</strong></p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-fuchsia-700">1,200</p>
+                            <p class="text-sm text-slate-500">บาท/เดือน</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <button class="btn-edit-bill bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>✏️</span> แก้ไข
+                        </button>
+                        <button class="btn-delete-bill bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>🗑️</span> ลบ
+                        </button>
+                    </div>
+                </div></div>
+            </section>
+
+            <!-- ================= แท็บ 3: ตั้งค่า ================= -->
+            <section id="tab-settings" class="hidden space-y-4">
+                <div class="bg-gradient-to-r from-teal-600 to-emerald-500 text-white rounded-3xl p-5 shadow-lg">
+                    <h2 class="text-2xl font-extrabold flex items-center gap-2">
+                        <span>⚙️</span> ตั้งค่าและข้อมูลแอป
+                    </h2>
+                    <p class="text-emerald-50 text-base mt-1">จัดการข้อมูลส่วนตัวของคุณ</p>
+                </div>
+
+                <!-- ข้อความแจ้งเตือนสำคัญ -->
+                <div class="bg-sky-50 border-2 border-sky-300 rounded-3xl p-5 space-y-3 shadow-sm">
+                    <div class="flex items-start gap-3">
+                        <span class="text-3xl">🔔</span>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-sky-900">การแจ้งเตือน</h3>
+                            <p class="text-lg font-bold text-sky-700 mt-1">
+                                "แอปนี้ไม่ส่งแจ้งเตือน ต้องเปิดดูเอง"
+                            </p>
+                        </div>
+                    </div>
+                    <hr class="border-sky-200">
+                    <div class="flex items-start gap-3">
+                        <span class="text-3xl">🔒</span>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-sky-900">ความเป็นส่วนตัว</h3>
+                            <p class="text-base text-slate-700 mt-1">
+                                ข้อมูลของคุณถูกบันทึกแยกเป็นส่วนตัวเฉพาะคุณ คนอื่นที่เปิดลิงก์เดียวกันจะมองไม่เห็น และแอปนี้ไม่เชื่อมธนาคารหรือบริการออนไลน์อื่น
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ปุ่มจัดการข้อมูล -->
+                <div class="space-y-3">
+                    <button id="btn-view-sample" class="w-full bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-extrabold text-xl py-4 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                        <span>👀</span> ดูข้อมูลตัวอย่างอีกครั้ง
+                    </button>
+
+                    <button id="btn-clear-all" class="w-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-extrabold text-xl py-4 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                        <span>🗑️</span> ล้างข้อมูลทั้งหมด
+                    </button>
+                </div>
+
+                <!-- ข้อมูลสถานะผู้ใช้ -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 text-center text-sm text-slate-500">
+                    <p id="mode-status-text" class="font-bold text-slate-700 text-base mb-1">สถานะ: กำลังดูข้อมูลตัวอย่าง</p>
+                    <p class="text-xs break-all" id="user-id-display">รหัสผู้ใช้ส่วนตัว: </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- 4. แถบเมนูด้านล่าง 3 แท็บ (Bottom Navigation) -->
+        <nav class="fixed bottom-0 w-full max-w-md bg-white border-t-2 border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] z-40 grid grid-cols-3 rounded-t-3xl overflow-hidden">
+            <button data-tab="this-month" class="nav-btn flex flex-col items-center justify-center py-3 px-2 transition bg-indigo-50 text-indigo-700 font-extrabold border-t-4 border-indigo-600">
+                <span class="text-2xl mb-0.5">📅</span>
+                <span class="text-base">เดือนนี้</span>
+            </button>
+            <button data-tab="all-bills" class="nav-btn flex flex-col items-center justify-center py-3 px-2 transition text-slate-500 font-bold border-t-4 border-transparent hover:bg-slate-50">
+                <span class="text-2xl mb-0.5">📋</span>
+                <span class="text-base">บิลทั้งหมด</span>
+            </button>
+            <button data-tab="settings" class="nav-btn flex flex-col items-center justify-center py-3 px-2 transition text-slate-500 font-bold border-t-4 border-transparent hover:bg-slate-50">
+                <span class="text-2xl mb-0.5">⚙️</span>
+                <span class="text-base">ตั้งค่า</span>
+            </button>
+        </nav>
+
+        <!-- 5. หน้าต่างเพิ่ม / แก้ไขบิล (Modal) -->
+        <div id="bill-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="bill-modal-title" class="text-2xl font-extrabold text-indigo-700 flex items-center gap-2">
+                        <span>➕</span> เพิ่มบิลใหม่
+                    </h3>
+                    <button id="btn-close-bill-modal" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-xl flex items-center justify-center">✖️</button>
+                </div>
+
+                <form id="bill-form" class="space-y-4">
+                    <input type="hidden" id="bill-id-input" style="">
+
+                    <div>
+                        <label for="bill-name" class="block text-lg font-bold text-slate-800 mb-1">ชื่อบิล</label>
+                        <input type="text" id="bill-name" required="" placeholder="เช่น ค่าเช่าห้อง, ค่าเน็ต" class="w-full text-xl p-3.5 rounded-2xl border-2 border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" style="">
+                    </div>
+
+                    <div>
+                        <label for="bill-category" class="block text-lg font-bold text-slate-800 mb-1">หมวดหมู่</label>
+                        <select id="bill-category" required="" class="w-full text-xl p-3.5 rounded-2xl border-2 border-slate-300 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
+                            <option value="ที่พัก">🏠 ที่พัก</option>
+                            <option value="โทรศัพท์">📱 โทรศัพท์</option>
+                            <option value="อินเทอร์เน็ต">🌐 อินเทอร์เน็ต</option>
+                            <option value="บัตรเครดิต">💳 บัตรเครดิต</option>
+                            <option value="ประกัน">🛡️ ประกัน</option>
+                            <option value="อื่นๆ">📦 อื่นๆ</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="bill-amount" class="block text-lg font-bold text-slate-800 mb-1">จำนวนเงิน (บาท)</label>
+                        <input type="number" id="bill-amount" required="" min="1" step="any" inputmode="decimal" placeholder="เช่น 590" class="w-full text-xl p-3.5 rounded-2xl border-2 border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" style="">
+                    </div>
+
+                    <div>
+                        <label for="bill-due-day" class="block text-lg font-bold text-slate-800 mb-1">วันครบกำหนดของทุกเดือน (1-31)</label>
+                        <input type="number" id="bill-due-day" required="" min="1" max="31" inputmode="numeric" placeholder="เช่น 25" class="w-full text-xl p-3.5 rounded-2xl border-2 border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" style="">
+                        <p class="text-sm text-slate-500 mt-1">* ถ้าเดือนนั้นไม่มีวันที่เลือก ระบบจะใช้วันสุดท้ายของเดือนนั้นอัตโนมัติ</p>
+                    </div>
+
+                    <div class="pt-2 flex gap-3">
+                        <button type="button" id="btn-cancel-bill-modal" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xl py-4 rounded-2xl transition">
+                            ยกเลิก
+                        </button>
+                        <button type="submit" id="btn-save-bill" class="flex-1 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold text-xl py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+                            <span>💾</span> บันทึก
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 6. หน้าต่างยืนยันการทำรายการ (Custom Confirm Modal ไม่ใช้ confirm() ของเบราว์เซอร์) -->
+        <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center space-y-4">
+                <div id="confirm-icon" class="text-5xl">⚠️</div>
+                <h3 id="confirm-title" class="text-2xl font-extrabold text-slate-900">ยืนยันการทำรายการ</h3>
+                <p id="confirm-message" class="text-lg text-slate-600 leading-relaxed"></p>
+                <div class="flex gap-3 pt-2">
+                    <button id="btn-confirm-cancel" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xl py-3.5 rounded-2xl transition">
+                        ยกเลิก
+                    </button>
+                    <button id="btn-confirm-ok" class="flex-1 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-extrabold text-xl py-3.5 rounded-2xl shadow-lg transition">
+                        ยืนยัน
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. แจ้งเตือนข้อความยืนยันแบบลอย (Toast Message) -->
+        <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white px-6 py-3.5 rounded-2xl shadow-2xl text-lg font-bold flex items-center gap-2 max-w-[90vw] text-center">
+            <span id="toast-icon">✅</span>
+            <span id="toast-text">บันทึกเรียบร้อย</span>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDK (Modular v11.6.1) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            collection,
+            getDocs,
+            deleteDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ================= ค่าคงที่และข้อมูลตัวอย่าง =================
+        const THAI_MONTHS = [
+            "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+            "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+        ];
+
+        const CATEGORY_EMOJIS = {
+            "ที่พัก": "🏠",
+            "โทรศัพท์": "📱",
+            "อินเทอร์เน็ต": "🌐",
+            "บัตรเครดิต": "💳",
+            "ประกัน": "🛡️",
+            "อื่นๆ": "📦"
+        };
+
+        // ข้อมูลตัวอย่าง (ไม่บันทึกลงฐานข้อมูล)
+        const SAMPLE_BILLS = [
+            { id: "sample-1", name: "ค่าเช่าห้อง (ตัวอย่าง)", category: "ที่พัก", amount: 4500, dueDay: 5 },
+            { id: "sample-2", name: "ค่าโทรศัพท์ (ตัวอย่าง)", category: "โทรศัพท์", amount: 399, dueDay: 12 },
+            { id: "sample-3", name: "ค่าอินเทอร์เน็ต (ตัวอย่าง)", category: "อินเทอร์เน็ต", amount: 590, dueDay: 15 },
+            { id: "sample-4", name: "บัตรเครดิต (ตัวอย่าง)", category: "บัตรเครดิต", amount: 2800, dueDay: 25 },
+            { id: "sample-5", name: "ประกัน (ตัวอย่าง)", category: "ประกัน", amount: 1200, dueDay: 28 }
+        ];
+
+        // ================= สถานะแอป (State) =================
+        // ใช้เวลาในเครื่อง (เวลาไทย) ไม่ใช้ UTC
+        const nowLocal = new Date();
+        let state = {
+            activeTab: "this-month",
+            viewYear: nowLocal.getFullYear(),
+            viewMonth: nowLocal.getMonth(), // 0 - 11
+            isSampleMode: false,
+            hasStartedPersonal: false,
+            bills: [],          // รายการแม่แบบบิลของจริงจาก Firestore
+            payments: {},       // แผนที่การจ่ายเงินรายเดือน: { "2026-12": { "billId": true } }
+            samplePayments: {}, // สถานะจ่ายเงินชั่วคราวสำหรับโหมดตัวอย่าง
+            userId: null
+        };
+
+        // ตัวแปร Firebase
+        let db = null;
+        let auth = null;
+        let appId = typeof __app_id !== "undefined" ? __app_id : "bill-tracker-default";
+        let currentUser = null;
+        let confirmCallback = null;
+
+        // ================= ฟังก์ชันช่วยจัดการวันที่และตัวเลข =================
+        function getTodayLocal() {
+            const d = new Date();
+            return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        }
+
+        function getMonthKey(year, monthIndex) {
+            const mm = String(monthIndex + 1).padStart(2, "0");
+            return `${year}-${mm}`;
+        }
+
+        // คำนวณวันครบกำหนดจริงของเดือนนั้น (ถ้าเกินจำนวนวันในเดือน ให้ใช้วันสุดท้าย)
+        function getActualDueDay(year, monthIndex, dueDay) {
+            const lastDayOfMonth = new Date(year, monthIndex + 1, 0).getDate();
+            return Math.min(Math.max(1, parseInt(dueDay, 10) || 1), lastDayOfMonth);
+        }
+
+        function formatMoney(amount) {
+            const num = Number(amount) || 0;
+            return num.toLocaleString("th-TH", { maximumFractionDigits: 2 });
+        }
+
+        function showToast(message, icon = "✅") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-text").textContent = message;
+            document.getElementById("toast-icon").textContent = icon;
+            toast.classList.remove("hidden");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 2600);
+        }
+
+        function showLoading(show) {
+            const el = document.getElementById("loading-screen");
+            if (show) {
+                el.classList.remove("hidden");
+            } else {
+                el.classList.add("hidden");
+            }
+        }
+
+        function openConfirmModal(title, message, icon, onOk) {
+            document.getElementById("confirm-title").textContent = title;
+            document.getElementById("confirm-message").textContent = message;
+            document.getElementById("confirm-icon").textContent = icon || "⚠️";
+            confirmCallback = onOk;
+            document.getElementById("confirm-modal").classList.remove("hidden");
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirm-modal").classList.add("hidden");
+            confirmCallback = null;
+        }
+
+        // ================= การเชื่อมต่อ Firebase =================
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config === "undefined") {
+                    // กรณีทดสอบนอกสภาพแวดล้อม Canvas
+                    console.warn("ไม่พบการตั้งค่าฐานข้อมูล เปิดใช้งานในโหมดตัวอย่าง");
+                    state.isSampleMode = true;
+                    state.hasStartedPersonal = false;
+                    showLoading(false);
+                    renderAll();
+                    return;
+                }
+
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // RULE 3: Auth ก่อน query เสมอ
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                state.userId = currentUser ? currentUser.uid : null;
+
+                await loadUserDataFromFirestore();
+            } catch (err) {
+                console.error("เกิดข้อผิดพลาดในการเชื่อมต่อ:", err);
+                showToast("โหลดข้อมูลไม่สำเร็จ กำลังแสดงข้อมูลตัวอย่าง", "⚠️");
+                state.isSampleMode = true;
+            } finally {
+                showLoading(false);
+                renderAll();
+            }
+        }
+
+        // Path Helpers (RULE 1: Strict private user paths)
+        function getSettingsDocRef() {
+            return doc(db, "artifacts", appId, "users", state.userId, "meta", "settings");
+        }
+        function getBillsColRef() {
+            return collection(db, "artifacts", appId, "users", state.userId, "bills");
+        }
+        function getPaymentsColRef() {
+            return collection(db, "artifacts", appId, "users", state.userId, "payments");
+        }
+
+        // โหลดข้อมูลส่วนตัวจากฐานข้อมูล (RULE 2: ไม่ใช้ complex query)
+        async function loadUserDataFromFirestore() {
+            if (!currentUser || !state.userId) return;
+
+            const settingsSnap = await getDoc(getSettingsDocRef());
+            const billsSnap = await getDocs(getBillsColRef());
+            const paymentsSnap = await getDocs(getPaymentsColRef());
+
+            const loadedBills = [];
+            billsSnap.forEach((docSnap) => {
+                loadedBills.push({ id: docSnap.id, ...docSnap.data() });
+            });
+
+            const loadedPayments = {};
+            paymentsSnap.forEach((docSnap) => {
+                loadedPayments[docSnap.id] = docSnap.data() || {};
+            });
+
+            state.bills = loadedBills;
+            state.payments = loadedPayments;
+
+            if (settingsSnap.exists() && settingsSnap.data().started === true) {
+                state.hasStartedPersonal = true;
+                state.isSampleMode = false;
+            } else if (loadedBills.length > 0) {
+                state.hasStartedPersonal = true;
+                state.isSampleMode = false;
+            } else {
+                // เปิดครั้งแรก: แสดงข้อมูลตัวอย่าง (ไม่บันทึกลงฐานข้อมูล)
+                state.hasStartedPersonal = false;
+                state.isSampleMode = true;
+            }
+        }
+
+        // ================= การบันทึกข้อมูลลงฐานข้อมูลก่อนแล้วค่อยยืนยัน =================
+        async function startPersonalMode() {
+            showLoading(true);
+            try {
+                if (db && currentUser) {
+                    await setDoc(getSettingsDocRef(), { started: true }, { merge: true });
+                }
+                state.hasStartedPersonal = true;
+                state.isSampleMode = false;
+                state.samplePayments = {};
+                renderAll();
+                showToast("เริ่มใช้งานบัญชีของคุณแล้ว!", "🎉");
+            } catch (err) {
+                console.error(err);
+                showToast("บันทึกไม่สำเร็จ กรุณาลองใหม่", "❌");
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        async function saveBillToDB(billData, existingId = null) {
+            if (!db || !currentUser) {
+                // กรณีไม่มี DB ให้แจ้งผู้ใช้
+                showToast("ไม่สามารถบันทึกลงฐานข้อมูลได้", "❌");
+                return false;
+            }
+            const id = existingId || ("bill-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6));
+            const docRef = doc(db, "artifacts", appId, "users", state.userId, "bills", id);
+            await setDoc(docRef, {
+                name: billData.name,
+                category: billData.category,
+                amount: Number(billData.amount),
+                dueDay: parseInt(billData.dueDay, 10)
+            });
+
+            if (existingId) {
+                const idx = state.bills.findIndex(b => b.id === existingId);
+                if (idx !== -1) state.bills[idx] = { id, ...billData };
+            } else {
+                state.bills.push({ id, ...billData });
+            }
+            return true;
+        }
+
+        async function deleteBillFromDB(billId) {
+            if (!db || !currentUser) return false;
+            const docRef = doc(db, "artifacts", appId, "users", state.userId, "bills", billId);
+            await deleteDoc(docRef);
+            state.bills = state.bills.filter(b => b.id !== billId);
+            return true;
+        }
+
+        async function togglePaymentStatus(billId) {
+            const monthKey = getMonthKey(state.viewYear, state.viewMonth);
+
+            // ถ้าอยู่ในโหมดตัวอย่าง ให้สลับในหน่วยความจำชั่วคราว (ไม่บันทึกลงฐานข้อมูล)
+            if (state.isSampleMode) {
+                if (!state.samplePayments[monthKey]) state.samplePayments[monthKey] = {};
+                const nextState = !state.samplePayments[monthKey][billId];
+                state.samplePayments[monthKey][billId] = nextState;
+                renderThisMonth();
+                showToast(nextState ? "จ่ายแล้ว (โหมดตัวอย่าง)" : "ยกเลิกสถานะจ่ายแล้ว (ตัวอย่าง)", nextState ? "✅" : "↩️");
+                return;
+            }
+
+            if (!db || !currentUser) {
+                showToast("ยังไม่ได้เชื่อมต่อฐานข้อมูล", "❌");
+                return;
+            }
+
+            const currentMonthPayments = { ...(state.payments[monthKey] || {}) };
+            const nextVal = !currentMonthPayments[billId];
+            currentMonthPayments[billId] = nextVal;
+
+            showLoading(true);
+            try {
+                const payDocRef = doc(db, "artifacts", appId, "users", state.userId, "payments", monthKey);
+                await setDoc(payDocRef, { [billId]: nextVal }, { merge: true });
+                state.payments[monthKey] = currentMonthPayments;
+                renderThisMonth();
+                showToast(nextVal ? "บันทึกว่าจ่ายแล้วเรียบร้อย!" : "ยกเลิกสถานะจ่ายแล้วเรียบร้อย", nextVal ? "✅" : "↩️");
+            } catch (err) {
+                console.error(err);
+                showToast("บันทึกไม่สำเร็จ กรุณาลองใหม่", "❌");
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        async function clearAllUserData() {
+            if (!db || !currentUser) {
+                state.bills = [];
+                state.payments = {};
+                state.isSampleMode = false;
+                state.hasStartedPersonal = true;
+                renderAll();
+                showToast("ล้างข้อมูลเรียบร้อยแล้ว", "🗑️");
+                return;
+            }
+
+            showLoading(true);
+            try {
+                const billsSnap = await getDocs(getBillsColRef());
+                for (const d of billsSnap.docs) {
+                    await deleteDoc(d.ref);
+                }
+                const paymentsSnap = await getDocs(getPaymentsColRef());
+                for (const d of paymentsSnap.docs) {
+                    await deleteDoc(d.ref);
+                }
+                await setDoc(getSettingsDocRef(), { started: true }, { merge: true });
+
+                state.bills = [];
+                state.payments = {};
+                state.isSampleMode = false;
+                state.hasStartedPersonal = true;
+                renderAll();
+                showToast("ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว", "🗑️");
+            } catch (err) {
+                console.error(err);
+                showToast("ล้างข้อมูลไม่สำเร็จ กรุณาลองใหม่", "❌");
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // ================= การแสดงผล (Rendering) =================
+        function getActiveBills() {
+            return state.isSampleMode ? SAMPLE_BILLS : state.bills;
+        }
+
+        function getActivePaymentsForMonth(monthKey) {
+            if (state.isSampleMode) return state.samplePayments[monthKey] || {};
+            return state.payments[monthKey] || {};
+        }
+
+        function renderAll() {
+            // แถบสีเหลืองแสดงข้อมูลตัวอย่าง
+            const banner = document.getElementById("sample-banner");
+            if (state.isSampleMode) {
+                banner.classList.remove("hidden");
+            } else {
+                banner.classList.add("hidden");
+            }
+
+            renderTabs();
+            renderThisMonth();
+            renderAllBills();
+            renderSettings();
+        }
+
+        function renderTabs() {
+            const sections = {
+                "this-month": document.getElementById("tab-this-month"),
+                "all-bills": document.getElementById("tab-all-bills"),
+                "settings": document.getElementById("tab-settings")
+            };
+            Object.entries(sections).forEach(([key, el]) => {
+                if (key === state.activeTab) el.classList.remove("hidden");
+                else el.classList.add("hidden");
+            });
+
+            document.querySelectorAll(".nav-btn").forEach((btn) => {
+                const tab = btn.dataset.tab;
+                if (tab === state.activeTab) {
+                    btn.className = "nav-btn flex flex-col items-center justify-center py-3 px-2 transition bg-indigo-50 text-indigo-700 font-extrabold border-t-4 border-indigo-600";
+                } else {
+                    btn.className = "nav-btn flex flex-col items-center justify-center py-3 px-2 transition text-slate-500 font-bold border-t-4 border-transparent hover:bg-slate-50";
+                }
+            });
+        }
+
+        function renderThisMonth() {
+            const thaiYear = state.viewYear + 543;
+            const monthName = THAI_MONTHS[state.viewMonth];
+            document.getElementById("current-month-label").textContent = `${monthName} ${thaiYear}`;
+
+            const monthKey = getMonthKey(state.viewYear, state.viewMonth);
+            const bills = getActiveBills();
+            const monthPayments = getActivePaymentsForMonth(monthKey);
+            const today = getTodayLocal();
+
+            // คำนวณวันครบกำหนดจริงและเรียงตามวันครบกำหนด
+            const items = bills.map((bill) => {
+                const actualDay = getActualDueDay(state.viewYear, state.viewMonth, bill.dueDay);
+                const dueDate = new Date(state.viewYear, state.viewMonth, actualDay);
+                const diffMs = dueDate.getTime() - today.getTime();
+                const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+                const isPaid = Boolean(monthPayments[bill.id]);
+                return { ...bill, actualDay, dueDate, diffDays, isPaid };
+            }).sort((a, b) => a.actualDay - b.actualDay);
+
+            // สรุปยอดรวม
+            let total = 0;
+            let paid = 0;
+            items.forEach((it) => {
+                const amt = Number(it.amount) || 0;
+                total += amt;
+                if (it.isPaid) paid += amt;
+            });
+            const unpaid = total - paid;
+
+            document.getElementById("summary-total").textContent = `${formatMoney(total)} บาท`;
+            document.getElementById("summary-paid").textContent = `${formatMoney(paid)} บาท`;
+            document.getElementById("summary-unpaid").textContent = `${formatMoney(unpaid)} บาท`;
+
+            const listEl = document.getElementById("month-bills-list");
+            listEl.innerHTML = "";
+
+            if (items.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-white border-2 border-dashed border-slate-300 rounded-3xl p-8 text-center space-y-3">
+                        <div class="text-5xl">📝</div>
+                        <h3 class="text-xl font-extrabold text-slate-800">ยังไม่มีรายการบิลของคุณ</h3>
+                        <p class="text-base text-slate-600 leading-relaxed">
+                            กดที่แท็บ <strong>"บิลทั้งหมด"</strong> ด้านล่าง แล้วกดปุ่ม <strong>"➕ เพิ่มบิล"</strong> เพื่อเพิ่มรายการแรกของคุณได้เลยครับ
+                        </p>
+                        <button id="btn-empty-go-add" class="mt-2 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-lg py-3 px-6 rounded-2xl shadow-md transition">
+                            ไปที่หน้า "บิลทั้งหมด"
+                        </button>
+                    </div>
+                `;
+                document.getElementById("btn-empty-go-add")?.addEventListener("click", () => {
+                    state.activeTab = "all-bills";
+                    renderTabs();
+                });
+                return;
+            }
+
+            items.forEach((item) => {
+                const emoji = CATEGORY_EMOJIS[item.category] || "📦";
+
+                // กำหนดสีการ์ดและข้อความสถานะวันครบกำหนด
+                let cardClasses = "bg-white border-2 border-slate-200";
+                let badgeClasses = "bg-slate-100 text-slate-700";
+                let dueText = "";
+
+                if (item.diffDays < 0) {
+                    dueText = `เลยกำหนด ${Math.abs(item.diffDays)} วัน`;
+                } else if (item.diffDays === 0) {
+                    dueText = "ครบกำหนดวันนี้";
+                } else {
+                    dueText = `เหลืออีก ${item.diffDays} วัน`;
+                }
+
+                if (item.isPaid) {
+                    cardClasses = "bg-emerald-100 border-2 border-emerald-400";
+                    badgeClasses = "bg-emerald-600 text-white";
+                } else if (item.diffDays < 0) {
+                    cardClasses = "bg-rose-100 border-2 border-rose-400";
+                    badgeClasses = "bg-rose-600 text-white";
+                } else if (item.diffDays <= 3) {
+                    cardClasses = "bg-orange-100 border-2 border-orange-400";
+                    badgeClasses = "bg-orange-500 text-white";
+                }
+
+                const titleClass = item.isPaid ? "line-through text-emerald-900 opacity-80" : "text-slate-900";
+                const amountClass = item.isPaid ? "line-through text-emerald-800 opacity-80" : "text-indigo-700";
+                const btnClasses = item.isPaid
+                    ? "bg-emerald-600 hover:bg-emerald-700 text-white"
+                    : "bg-indigo-600 hover:bg-indigo-700 text-white";
+                const btnLabel = item.isPaid ? "✅ จ่ายแล้ว (กดเพื่อยกเลิก)" : "💳 จ่ายแล้ว";
+
+                const card = document.createElement("div");
+                card.className = `${cardClasses} rounded-3xl p-4 shadow-sm transition space-y-3`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-white/80 rounded-2xl w-12 h-12 flex items-center justify-center shadow-sm shrink-0">${emoji}</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold leading-tight break-words ${titleClass}">${escapeHtml(item.name)}</h3>
+                                <p class="text-base text-slate-700 mt-1">
+                                    ครบกำหนดวันที่ <strong>${item.actualDay}</strong> ${monthName}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold ${amountClass}">${formatMoney(item.amount)}</p>
+                            <p class="text-sm font-medium text-slate-600">บาท</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-block px-3 py-1 rounded-full text-sm font-bold ${badgeClasses}">
+                            ${item.isPaid ? "✅ จ่ายแล้ว" : dueText}
+                        </span>
+                        <span class="text-sm font-medium text-slate-600">${escapeHtml(item.category)}</span>
+                    </div>
+
+                    <button class="btn-toggle-pay w-full ${btnClasses} active:scale-95 font-extrabold text-xl py-3.5 px-4 rounded-2xl shadow-md transition">
+                        ${btnLabel}
+                    </button>
+                `;
+
+                card.querySelector(".btn-toggle-pay").addEventListener("click", () => {
+                    togglePaymentStatus(item.id);
+                });
+
+                listEl.appendChild(card);
+            });
+        }
+
+        function renderAllBills() {
+            const listEl = document.getElementById("all-bills-list");
+            const bills = getActiveBills().slice().sort((a, b) => a.dueDay - b.dueDay);
+            listEl.innerHTML = "";
+
+            if (bills.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-white border-2 border-dashed border-fuchsia-300 rounded-3xl p-8 text-center space-y-3">
+                        <div class="text-5xl">✨</div>
+                        <h3 class="text-xl font-extrabold text-slate-800">ยังไม่มีรายการบิลประจำ</h3>
+                        <p class="text-base text-slate-600 leading-relaxed">
+                            กดปุ่ม <strong>"➕ เพิ่มบิล"</strong> สีขาวด้านบน เพื่อเริ่มเพิ่มบิลแรกที่ต้องจ่ายทุกเดือนได้เลยครับ
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            bills.forEach((bill) => {
+                const emoji = CATEGORY_EMOJIS[bill.category] || "📦";
+                const card = document.createElement("div");
+                card.className = "bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="text-3xl bg-slate-100 rounded-2xl w-12 h-12 flex items-center justify-center shrink-0">${emoji}</div>
+                            <div class="min-w-0">
+                                <h3 class="text-xl font-extrabold text-slate-900 break-words">${escapeHtml(bill.name)}</h3>
+                                <p class="text-base text-slate-600 mt-0.5">${escapeHtml(bill.category)} • ทุกวันที่ <strong>${bill.dueDay}</strong></p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="text-2xl font-extrabold text-fuchsia-700">${formatMoney(bill.amount)}</p>
+                            <p class="text-sm text-slate-500">บาท/เดือน</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <button class="btn-edit-bill bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>✏️</span> แก้ไข
+                        </button>
+                        <button class="btn-delete-bill bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-bold text-lg py-3 rounded-2xl transition flex items-center justify-center gap-1">
+                            <span>🗑️</span> ลบ
+                        </button>
+                    </div>
+                `;
+
+                card.querySelector(".btn-edit-bill").addEventListener("click", () => {
+                    if (state.isSampleMode) {
+                        showToast("กรุณากด 'เริ่มใช้งานของฉัน' ก่อนแก้ไขบิล", "⚠️");
+                        return;
+                    }
+                    openBillModal(bill);
+                });
+
+                card.querySelector(".btn-delete-bill").addEventListener("click", () => {
+                    if (state.isSampleMode) {
+                        showToast("กรุณากด 'เริ่มใช้งานของฉัน' ก่อนลบบิล", "⚠️");
+                        return;
+                    }
+                    openConfirmModal(
+                        "ยืนยันการลบบิล",
+                        `ต้องการลบบิล "${bill.name}" ออกจากรายการประจำใช่หรือไม่?`,
+                        "🗑️",
+                        async () => {
+                            showLoading(true);
+                            try {
+                                await deleteBillFromDB(bill.id);
+                                renderAll();
+                                showToast("ลบบิลเรียบร้อยแล้ว", "🗑️");
+                            } catch (err) {
+                                console.error(err);
+                                showToast("ลบบิลไม่สำเร็จ", "❌");
+                            } finally {
+                                showLoading(false);
+                            }
+                        }
+                    );
+                });
+
+                listEl.appendChild(card);
+            });
+        }
+
+        function renderSettings() {
+            const statusText = document.getElementById("mode-status-text");
+            if (state.isSampleMode) {
+                statusText.textContent = "สถานะ: กำลังดูข้อมูลตัวอย่าง";
+            } else {
+                statusText.textContent = `สถานะ: ข้อมูลส่วนตัวของฉัน (${state.bills.length} บิล)`;
+            }
+            const uidEl = document.getElementById("user-id-display");
+            if (state.userId) {
+                uidEl.textContent = `รหัสผู้ใช้ส่วนตัว: ${state.userId}`;
+            } else {
+                uidEl.textContent = "";
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // ================= การควบคุม Modal เพิ่ม/แก้ไขบิล =================
+        function openBillModal(bill = null) {
+            const modal = document.getElementById("bill-modal");
+            const title = document.getElementById("bill-modal-title");
+            const idInput = document.getElementById("bill-id-input");
+            const nameInput = document.getElementById("bill-name");
+            const catInput = document.getElementById("bill-category");
+            const amtInput = document.getElementById("bill-amount");
+            const dayInput = document.getElementById("bill-due-day");
+
+            if (bill) {
+                title.innerHTML = `<span>✏️</span> แก้ไขบิล`;
+                idInput.value = bill.id;
+                nameInput.value = bill.name;
+                catInput.value = bill.category;
+                amtInput.value = bill.amount;
+                dayInput.value = bill.dueDay;
+            } else {
+                title.innerHTML = `<span>➕</span> เพิ่มบิลใหม่`;
+                idInput.value = "";
+                nameInput.value = "";
+                catInput.value = "ที่พัก";
+                amtInput.value = "";
+                dayInput.value = "";
+            }
+
+            modal.classList.remove("hidden");
+        }
+
+        function closeBillModal() {
+            document.getElementById("bill-modal").classList.add("hidden");
+        }
+
+        // ================= Event Listeners =================
+        // สลับแท็บเมนูด้านล่าง
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                state.activeTab = btn.dataset.tab;
+                renderTabs();
+            });
+        });
+
+        // เลื่อนเดือนก่อนหน้า / ถัดไป
+        document.getElementById("btn-prev-month").addEventListener("click", () => {
+            state.viewMonth -= 1;
+            if (state.viewMonth < 0) {
+                state.viewMonth = 11;
+                state.viewYear -= 1;
+            }
+            renderThisMonth();
+        });
+
+        document.getElementById("btn-next-month").addEventListener("click", () => {
+            state.viewMonth += 1;
+            if (state.viewMonth > 11) {
+                state.viewMonth = 0;
+                state.viewYear += 1;
+            }
+            renderThisMonth();
+        });
+
+        // ปุ่มเริ่มใช้งานของฉัน (ล้างตัวอย่าง เริ่มจากว่างเปล่า)
+        document.getElementById("btn-start-mine").addEventListener("click", () => {
+            startPersonalMode();
+        });
+
+        // ปุ่มเปิด Modal เพิ่มบิล
+        document.getElementById("btn-open-add-bill").addEventListener("click", () => {
+            if (state.isSampleMode) {
+                showToast("กรุณากด 'เริ่มใช้งานของฉัน' ก่อนเพิ่มบิล", "⚠️");
+                return;
+            }
+            openBillModal(null);
+        });
+
+        document.getElementById("btn-close-bill-modal").addEventListener("click", closeBillModal);
+        document.getElementById("btn-cancel-bill-modal").addEventListener("click", closeBillModal);
+
+        // บันทึกฟอร์มเพิ่ม/แก้ไขบิล
+        document.getElementById("bill-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const existingId = document.getElementById("bill-id-input").value.trim() || null;
+            const billData = {
+                name: document.getElementById("bill-name").value.trim(),
+                category: document.getElementById("bill-category").value,
+                amount: Number(document.getElementById("bill-amount").value),
+                dueDay: parseInt(document.getElementById("bill-due-day").value, 10)
+            };
+
+            if (!billData.name || isNaN(billData.amount) || billData.amount <= 0 || isNaN(billData.dueDay) || billData.dueDay < 1 || billData.dueDay > 31) {
+                showToast("กรุณากรอกข้อมูลให้ครบและถูกต้อง", "⚠️");
+                return;
+            }
+
+            showLoading(true);
+            try {
+                const ok = await saveBillToDB(billData, existingId);
+                if (ok) {
+                    closeBillModal();
+                    renderAll();
+                    showToast(existingId ? "แก้ไขบิลเรียบร้อยแล้ว!" : "เพิ่มบิลใหม่เรียบร้อยแล้ว!", "💾");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("บันทึกไม่สำเร็จ กรุณาลองใหม่", "❌");
+            } finally {
+                showLoading(false);
+            }
+        });
+
+        // ปุ่มตั้งค่า: ดูข้อมูลตัวอย่างอีกครั้ง
+        document.getElementById("btn-view-sample").addEventListener("click", () => {
+            state.isSampleMode = true;
+            state.samplePayments = {};
+            state.activeTab = "this-month";
+            renderAll();
+            showToast("กำลังแสดงข้อมูลตัวอย่าง", "👀");
+        });
+
+        // ปุ่มตั้งค่า: ล้างข้อมูลทั้งหมด
+        document.getElementById("btn-clear-all").addEventListener("click", () => {
+            openConfirmModal(
+                "ล้างข้อมูลทั้งหมด?",
+                "บิลและประวัติการจ่ายเงินทั้งหมดของคุณจะถูกลบถาวร ไม่สามารถกู้คืนได้ ยืนยันหรือไม่?",
+                "🚨",
+                async () => {
+                    await clearAllUserData();
+                }
+            );
+        });
+
+        // ปุ่มยืนยัน / ยกเลิก ใน Confirm Modal
+        document.getElementById("btn-confirm-cancel").addEventListener("click", closeConfirmModal);
+        document.getElementById("btn-confirm-ok").addEventListener("click", async () => {
+            const cb = confirmCallback;
+            closeConfirmModal();
+            if (cb) await cb();
+        });
+
+        // เริ่มต้นแอป
+        window.addEventListener("load", () => {
+            initFirebase();
+        });
+    </script>
+
+</body></html>

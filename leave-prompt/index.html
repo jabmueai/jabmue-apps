@@ -1,0 +1,1353 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>แอปนับวันลาของฉัน</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #f0f4f8;
+    }
+    .safe-bottom {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+    }
+    .nav-safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    /* Custom scrollbar for smooth feel */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.left-1\/2{left:50%}.top-0{top:0px}.top-4{top:1rem}.z-30{z-index:30}.z-50{z-index:50}.z-\[60\]{z-index:60}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.-mt-1{margin-top:-0.25rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-\[72px\]{height:72px}.h-11{height:2.75rem}.h-12{height:3rem}.h-3\.5{height:0.875rem}.h-full{height:100%}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-24{width:6rem}.w-full{width:100%}.w-11{width:2.75rem}.w-12{width:3rem}.max-w-\[90vw\]{max-width:90vw}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-\[2\]{flex:2}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.animate-\[slideUp_0\.2s_ease-out\]{animation:slideUp 0.2s ease-out}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-b-3xl{border-bottom-right-radius:1.5rem;border-bottom-left-radius:1.5rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50\/50{background-color:rgb(255 251 235 / 0.5)}.bg-amber-950{--tw-bg-opacity:1;background-color:rgb(69 26 3 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/70{background-color:rgb(238 242 255 / 0.7)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-50\/50{background-color:rgb(255 241 242 / 0.5)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-sky-50\/50{background-color:rgb(240 249 255 / 0.5)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-slate-200\/80{background-color:rgb(226 232 240 / 0.8)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-500{--tw-gradient-from:#6366f1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(99 102 241 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-500{--tw-gradient-from:#f43f5e var(--tw-gradient-from-position);--tw-gradient-to:rgb(244 63 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 165 233 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-purple-500{--tw-gradient-to:rgb(168 85 247 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #a855f7 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-violet-600{--tw-gradient-to:rgb(124 58 237 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #7c3aed var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-fuchsia-600{--tw-gradient-to:#c026d3 var(--tw-gradient-to-position)}.to-pink-500{--tw-gradient-to:#ec4899 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.to-indigo-500{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.p-0{padding:0px}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-1{padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:0.5rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.text-amber-50{--tw-text-opacity:1;color:rgb(255 251 235 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-900\/90{color:rgb(120 53 15 / 0.9)}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-700\/80{color:rgb(67 56 202 / 0.8)}.text-indigo-800\/80{color:rgb(55 48 163 / 0.8)}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/90{color:rgb(255 255 255 / 0.9)}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-4px_20px_rgba\(0\2c 0\2c 0\2c 0\.06\)\]{--tw-shadow:0 -4px 20px rgba(0,0,0,0.06);--tw-shadow-colored:0 -4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-200{--tw-shadow-color:#a7f3d0;--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.selection\:bg-indigo-200 *::selection{--tw-bg-opacity:1;background-color:rgb(199 210 254 / var(--tw-bg-opacity, 1))}.selection\:bg-indigo-200::selection{--tw-bg-opacity:1;background-color:rgb(199 210 254 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-900:hover{--tw-bg-opacity:1;background-color:rgb(120 53 15 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:from-emerald-600:hover{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-teal-600:hover{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.focus\:border-amber-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:border-indigo-600:focus{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.focus\:border-rose-500:focus{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.focus\:border-sky-500:focus{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked ~ .peer-checked\:border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.peer:checked ~ .peer-checked\:border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.peer:checked ~ .peer-checked\:border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.peer:checked ~ .peer-checked\:border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.peer:checked ~ .peer-checked\:bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.peer:checked ~ .peer-checked\:text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.peer:checked ~ .peer-checked\:text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.peer:checked ~ .peer-checked\:text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}}</style></head>
+<body class="text-slate-800 antialiased selection:bg-indigo-200">
+
+  <!-- หน้าโหลดข้อมูล -->
+  <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white px-6 text-center hidden">
+    <div class="text-6xl animate-spin mb-5">⏳</div>
+    <h1 class="text-2xl font-bold mb-2">กำลังโหลดข้อมูล...</h1>
+    <p class="text-white/90 text-base">กรุณารอสักครู่ ระบบกำลังเตรียมข้อมูลวันลาส่วนตัวของคุณ</p>
+  </div>
+
+  <!-- กรอบแอปจำลองมือถือบนจอใหญ่ และเต็มจอบนมือถือ -->
+  <div id="app-shell" class="min-h-screen max-w-md mx-auto bg-slate-50 shadow-2xl relative flex flex-col">
+
+    <!-- แถบแจ้งเตือนข้อมูลตัวอย่าง -->
+    <div id="sample-banner" class="sticky top-0 z-30 bg-amber-400 text-amber-950 px-4 py-3 shadow-md border-b-2 border-amber-500">
+      <div class="flex items-start gap-2.5">
+        <span class="text-2xl leading-none mt-0.5">⚠️</span>
+        <div class="flex-1">
+          <p class="font-bold text-base leading-snug">นี่คือข้อมูลตัวอย่าง ยังไม่ใช่ข้อมูลของคุณ</p>
+          <p class="text-xs text-amber-900/90 mt-0.5">คุณสามารถทดลองกดดูเมนูต่างๆ ได้เลย หรือกดปุ่มด้านล่างเพื่อเริ่มบันทึกของจริง</p>
+        </div>
+      </div>
+      <button id="btn-start-real" class="mt-3 w-full bg-amber-950 hover:bg-amber-900 active:scale-[0.98] text-amber-50 font-bold text-base py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+        <span>🚀</span>
+        <span>เริ่มใช้งานของฉัน</span>
+      </button>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white px-5 pt-5 pb-6 rounded-b-3xl shadow-lg">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <p class="text-indigo-100 text-sm font-medium flex items-center gap-1.5">
+            <span>🗓️</span> วันลาประจำปี <span id="header-year-be" class="font-bold text-white">2569</span>
+          </p>
+          <h1 id="header-title" class="text-2xl font-extrabold tracking-tight mt-0.5">ภาพรวมวันลา</h1>
+        </div>
+        <div class="bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-2xl border border-white/30 text-right">
+          <p class="text-[11px] text-indigo-100">วันนี้</p>
+          <p id="header-today" class="text-sm font-bold leading-tight">20 ธ.ค. 2569</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- เนื้อหาหลัก -->
+    <main class="flex-1 px-4 pt-5 safe-bottom space-y-5">
+
+      <!-- ==================== แท็บ 1: ภาพรวม ==================== -->
+      <section id="tab-overview" class="space-y-4">
+        <!-- สรุปรวมทุกประเภท -->
+        <div id="overview-summary-strip" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between">
+          <div>
+            <p class="text-sm text-slate-500 font-medium">รวมวันลาที่ใช้ไปปี <span class="js-year-be">2569</span></p>
+            <p class="text-2xl font-extrabold text-indigo-700 mt-0.5">
+              <span id="total-used-all">5.5</span> <span class="text-base font-semibold text-slate-500">วัน</span>
+            </p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-slate-500 font-medium">สิทธิ์รวมทั้งหมด</p>
+            <p class="text-xl font-bold text-slate-700 mt-0.5">
+              <span id="total-quota-all">39</span> <span class="text-sm font-medium text-slate-500">วัน</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- การ์ดแยกตามประเภท (สร้างด้วย JS) -->
+        <div id="overview-cards" class="space-y-4"><div class="rounded-3xl p-5 shadow-sm border-2 transition bg-white border-slate-100">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-500 text-white flex items-center justify-center text-2xl shadow-sm">
+                🤒
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-800">ลาป่วย</h3>
+                <p class="text-sm font-semibold text-slate-500">
+                  ใช้ไป <span class="text-slate-800 font-bold">1.5</span> จาก <span class="text-slate-800 font-bold">30</span> วัน
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-baseline justify-between mb-2.5">
+            <span class="text-base font-bold text-slate-600">
+              เหลือ
+            </span>
+            <span class="text-3xl font-extrabold tracking-tight text-rose-700">
+              28.5 <span class="text-lg font-bold">วัน</span>
+            </span>
+          </div>
+
+          <div class="w-full h-3.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500 bg-rose-500" style="width: 5%"></div>
+          </div>
+        </div><div class="rounded-3xl p-5 shadow-sm border-2 transition bg-white border-slate-100">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center text-2xl shadow-sm">
+                📝
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-800">ลากิจ</h3>
+                <p class="text-sm font-semibold text-slate-500">
+                  ใช้ไป <span class="text-slate-800 font-bold">1</span> จาก <span class="text-slate-800 font-bold">3</span> วัน
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-baseline justify-between mb-2.5">
+            <span class="text-base font-bold text-slate-600">
+              เหลือ
+            </span>
+            <span class="text-3xl font-extrabold tracking-tight text-amber-700">
+              2 <span class="text-lg font-bold">วัน</span>
+            </span>
+          </div>
+
+          <div class="w-full h-3.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500 bg-amber-500" style="width: 33.33333333333333%"></div>
+          </div>
+        </div><div class="rounded-3xl p-5 shadow-sm border-2 transition bg-white border-slate-100">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-500 text-white flex items-center justify-center text-2xl shadow-sm">
+                🏖️
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-800">ลาพักร้อน</h3>
+                <p class="text-sm font-semibold text-slate-500">
+                  ใช้ไป <span class="text-slate-800 font-bold">3</span> จาก <span class="text-slate-800 font-bold">6</span> วัน
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-baseline justify-between mb-2.5">
+            <span class="text-base font-bold text-slate-600">
+              เหลือ
+            </span>
+            <span class="text-3xl font-extrabold tracking-tight text-sky-700">
+              3 <span class="text-lg font-bold">วัน</span>
+            </span>
+          </div>
+
+          <div class="w-full h-3.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500 bg-sky-500" style="width: 50%"></div>
+          </div>
+        </div></div>
+
+        <!-- ข้อความแนะนำเมื่อยังไม่มีข้อมูล -->
+        <div id="overview-empty-guide" class="hidden bg-indigo-50 border-2 border-dashed border-indigo-200 rounded-3xl p-5 text-center space-y-3">
+          <div class="text-4xl">✨</div>
+          <h3 class="text-lg font-bold text-indigo-900">เริ่มต้นบันทึกวันลาแรกของคุณ!</h3>
+          <p class="text-sm text-indigo-800/80 leading-relaxed">
+            กดปุ่ม <strong>"บันทึกลา"</strong> ที่แถบเมนูด้านล่าง หรือกดปุ่มด้านล่างนี้เพื่อเพิ่มรายการลาแรกของคุณได้เลย
+          </p>
+          <button onclick="openAddModal()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-base py-3.5 rounded-2xl shadow-md transition">
+            ➕ เพิ่มวันลาแรกของคุณ
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== แท็บ 2: บันทึกลา ==================== -->
+      <section id="tab-records" class="hidden space-y-4">
+        <button onclick="openAddModal()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-[0.98] text-white font-extrabold text-xl py-4 px-5 rounded-2xl shadow-lg shadow-emerald-200 transition flex items-center justify-center gap-2">
+          <span class="text-2xl">➕</span>
+          <span>บันทึกวันลา</span>
+        </button>
+
+        <!-- ตัวเลือกกรองประเภท -->
+        <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" id="filter-chips">
+          <button data-filter="all" class="filter-chip shrink-0 px-4 py-2 rounded-full text-sm font-bold transition bg-indigo-600 text-white shadow-sm">
+            📋 ทั้งหมด
+          </button>
+          <button data-filter="sick" class="filter-chip shrink-0 px-4 py-2 rounded-full text-sm font-bold transition bg-white text-slate-600 border border-slate-200">
+            🤒 ลาป่วย
+          </button>
+          <button data-filter="personal" class="filter-chip shrink-0 px-4 py-2 rounded-full text-sm font-bold transition bg-white text-slate-600 border border-slate-200">
+            📝 ลากิจ
+          </button>
+          <button data-filter="annual" class="filter-chip shrink-0 px-4 py-2 rounded-full text-sm font-bold transition bg-white text-slate-600 border border-slate-200">
+            🏖️ ลาพักร้อน
+          </button>
+        </div>
+
+        <!-- รายการวันลาจัดกลุ่มตามเดือน -->
+        <div id="records-list" class="space-y-5"><div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-lg font-extrabold text-slate-800">ธันวาคม 2569</h3>
+            <span class="bg-indigo-100 text-indigo-800 text-sm font-bold px-3 py-1 rounded-full">
+              รวม 1 วัน
+            </span>
+          </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl shrink-0">
+                  🤒
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-extrabold text-base text-slate-800">ลาป่วย</span>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">เต็มวัน</span>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-500 mt-0.5">📅 10 ธ.ค. 2569</p>
+                  <p class="text-sm text-slate-700 mt-1">💬 เป็นไข้หวัด พักผ่อนที่บ้าน (ตัวอย่าง)</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-2xl font-extrabold text-rose-700">1</span>
+                <p class="text-xs font-bold text-slate-400 -mt-1">วัน</p>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-slate-100">
+              <button data-edit="sample-1" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl transition">
+                ✏️ แก้ไข
+              </button>
+              <button data-delete="sample-1" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm py-2.5 rounded-xl transition">
+                🗑️ ลบ
+              </button>
+            </div>
+          </div></div><div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-lg font-extrabold text-slate-800">พฤศจิกายน 2569</h3>
+            <span class="bg-indigo-100 text-indigo-800 text-sm font-bold px-3 py-1 rounded-full">
+              รวม 1.5 วัน
+            </span>
+          </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl shrink-0">
+                  🤒
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-extrabold text-base text-slate-800">ลาป่วย</span>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">ครึ่งวัน</span>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-500 mt-0.5">📅 18 พ.ย. 2569</p>
+                  <p class="text-sm text-slate-700 mt-1">💬 ไปหาหมอช่วงเช้า (ตัวอย่าง)</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-2xl font-extrabold text-rose-700">0.5</span>
+                <p class="text-xs font-bold text-slate-400 -mt-1">วัน</p>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-slate-100">
+              <button data-edit="sample-2" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl transition">
+                ✏️ แก้ไข
+              </button>
+              <button data-delete="sample-2" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm py-2.5 rounded-xl transition">
+                🗑️ ลบ
+              </button>
+            </div>
+          </div><div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl shrink-0">
+                  📝
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-extrabold text-base text-slate-800">ลากิจ</span>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">เต็มวัน</span>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-500 mt-0.5">📅 5 พ.ย. 2569</p>
+                  <p class="text-sm text-slate-700 mt-1">💬 ไปทำธุระส่วนตัวที่อำเภอ (ตัวอย่าง)</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-2xl font-extrabold text-amber-700">1</span>
+                <p class="text-xs font-bold text-slate-400 -mt-1">วัน</p>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-slate-100">
+              <button data-edit="sample-3" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl transition">
+                ✏️ แก้ไข
+              </button>
+              <button data-delete="sample-3" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm py-2.5 rounded-xl transition">
+                🗑️ ลบ
+              </button>
+            </div>
+          </div></div><div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-lg font-extrabold text-slate-800">ตุลาคม 2569</h3>
+            <span class="bg-indigo-100 text-indigo-800 text-sm font-bold px-3 py-1 rounded-full">
+              รวม 3 วัน
+            </span>
+          </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl shrink-0">
+                  🏖️
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-extrabold text-base text-slate-800">ลาพักร้อน</span>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">เต็มวัน</span>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-500 mt-0.5">📅 20 ต.ค. 2569 - 22 ต.ค. 2569</p>
+                  <p class="text-sm text-slate-700 mt-1">💬 พักผ่อนต่างจังหวัด (ตัวอย่าง)</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-2xl font-extrabold text-sky-700">3</span>
+                <p class="text-xs font-bold text-slate-400 -mt-1">วัน</p>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-slate-100">
+              <button data-edit="sample-4" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl transition">
+                ✏️ แก้ไข
+              </button>
+              <button data-delete="sample-4" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm py-2.5 rounded-xl transition">
+                🗑️ ลบ
+              </button>
+            </div>
+          </div></div></div>
+      </section>
+
+      <!-- ==================== แท็บ 3: ตั้งค่า ==================== -->
+      <section id="tab-settings" class="hidden space-y-5">
+        <!-- เลือกปีที่ดู -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3">
+          <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span>📅</span> เลือกปีที่ต้องการดู (พ.ศ.)
+          </h2>
+          <select id="setting-year" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 rounded-2xl px-4 py-3.5 text-lg font-bold text-slate-800 outline-none transition">
+            <!-- สร้างตัวเลือกปีด้วย JS -->
+          <option value="2024">ปี พ.ศ. 2567</option><option value="2025">ปี พ.ศ. 2568</option><option value="2026">ปี พ.ศ. 2569</option><option value="2027">ปี พ.ศ. 2570</option><option value="2028">ปี พ.ศ. 2571</option></select>
+        </div>
+
+        <!-- ตั้งสิทธิ์วันลาต่อปี -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <span>🎯</span> ตั้งสิทธิ์วันลาต่อปี
+            </h2>
+            <p class="text-sm font-medium text-indigo-600 mt-1 bg-indigo-50 px-3 py-2 rounded-xl border border-indigo-100">
+              💡 ใส่ตามสิทธิ์จริงของที่ทำงานคุณ
+            </p>
+          </div>
+
+          <div class="space-y-3.5">
+            <label class="block">
+              <span class="text-base font-bold text-slate-700 flex items-center gap-2 mb-1.5">
+                <span>🤒</span> ลาป่วย (วัน/ปี)
+              </span>
+              <input id="quota-sick" type="number" min="0" step="0.5" class="w-full bg-rose-50/50 border-2 border-rose-200 focus:border-rose-500 rounded-2xl px-4 py-3 text-xl font-bold text-rose-900 outline-none transition" style="">
+            </label>
+
+            <label class="block">
+              <span class="text-base font-bold text-slate-700 flex items-center gap-2 mb-1.5">
+                <span>📝</span> ลากิจ (วัน/ปี)
+              </span>
+              <input id="quota-personal" type="number" min="0" step="0.5" class="w-full bg-amber-50/50 border-2 border-amber-200 focus:border-amber-500 rounded-2xl px-4 py-3 text-xl font-bold text-amber-900 outline-none transition" style="">
+            </label>
+
+            <label class="block">
+              <span class="text-base font-bold text-slate-700 flex items-center gap-2 mb-1.5">
+                <span>🏖️</span> ลาพักร้อน (วัน/ปี)
+              </span>
+              <input id="quota-annual" type="number" min="0" step="0.5" class="w-full bg-sky-50/50 border-2 border-sky-200 focus:border-sky-500 rounded-2xl px-4 py-3 text-xl font-bold text-sky-900 outline-none transition" style="">
+            </label>
+          </div>
+
+          <button id="btn-save-settings" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-lg py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+            <span>💾</span>
+            <span>บันทึกสิทธิ์วันลา</span>
+          </button>
+        </div>
+
+        <!-- จัดการข้อมูล -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3">
+          <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span>🛠️</span> จัดการข้อมูล
+          </h2>
+
+          <button id="btn-view-sample" class="w-full bg-amber-100 hover:bg-amber-200 active:scale-[0.98] text-amber-900 font-bold text-base py-3.5 rounded-2xl border border-amber-300 transition flex items-center justify-center gap-2">
+            <span>👀</span>
+            <span>ดูข้อมูลตัวอย่างอีกครั้ง</span>
+          </button>
+
+          <button id="btn-clear-all" class="w-full bg-rose-50 hover:bg-rose-100 active:scale-[0.98] text-rose-700 font-bold text-base py-3.5 rounded-2xl border-2 border-rose-200 transition flex items-center justify-center gap-2">
+            <span>🗑️</span>
+            <span>ล้างข้อมูลทั้งหมด</span>
+          </button>
+        </div>
+
+        <p class="text-center text-xs text-slate-400 px-2 pb-2">
+          🔒 ข้อมูลของคุณถูกบันทึกแยกเป็นส่วนตัวอัตโนมัติ คนอื่นที่เปิดลิงก์เดียวกันจะมองไม่เห็นข้อมูลของคุณ
+        </p>
+      </section>
+    </main>
+
+    <!-- แถบเมนูด้านล่าง 3 แท็บ -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] z-30 nav-safe-bottom">
+      <div class="grid grid-cols-3 h-[72px]">
+        <button data-tab="overview" class="nav-btn flex flex-col items-center justify-center gap-1 text-indigo-600 font-bold transition">
+          <span class="text-2xl leading-none">📊</span>
+          <span class="text-sm">ภาพรวม</span>
+        </button>
+        <button data-tab="records" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition">
+          <span class="text-2xl leading-none">📋</span>
+          <span class="text-sm">บันทึกลา</span>
+        </button>
+        <button data-tab="settings" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition">
+          <span class="text-2xl leading-none">⚙️</span>
+          <span class="text-sm">ตั้งค่า</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== Modal เพิ่ม / แก้ไข วันลา ==================== -->
+  <div id="leave-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto animate-[slideUp_0.2s_ease-out]">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modal-title" class="text-xl font-extrabold text-slate-800 flex items-center gap-2">
+          <span>➕</span> บันทึกวันลา
+        </h2>
+        <button onclick="closeLeaveModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-xl">
+          ✖️
+        </button>
+      </div>
+
+      <form id="leave-form" class="space-y-4">
+        <input type="hidden" id="form-id" style="">
+
+        <!-- ประเภทการลา -->
+        <div>
+          <p class="text-base font-bold text-slate-700 mb-2">ประเภทการลา</p>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="leaveType" value="sick" class="peer sr-only" checked="" style="">
+              <div class="text-center py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 peer-checked:border-rose-500 peer-checked:bg-rose-50 peer-checked:text-rose-800 transition">
+                <div class="text-2xl mb-1">🤒</div>
+                <div class="text-sm font-bold">ลาป่วย</div>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="leaveType" value="personal" class="peer sr-only" style="">
+              <div class="text-center py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 peer-checked:border-amber-500 peer-checked:bg-amber-50 peer-checked:text-amber-800 transition">
+                <div class="text-2xl mb-1">📝</div>
+                <div class="text-sm font-bold">ลากิจ</div>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="leaveType" value="annual" class="peer sr-only" style="">
+              <div class="text-center py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 peer-checked:border-sky-500 peer-checked:bg-sky-50 peer-checked:text-sky-800 transition">
+                <div class="text-2xl mb-1">🏖️</div>
+                <div class="text-sm font-bold">ลาพักร้อน</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- เต็มวัน / ครึ่งวัน -->
+        <div>
+          <p class="text-base font-bold text-slate-700 mb-2">รูปแบบการลา</p>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="durationType" value="full" class="peer sr-only" checked="" style="">
+              <div class="text-center py-3 px-3 rounded-2xl border-2 border-slate-200 bg-slate-50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-800 font-bold text-base transition">
+                ☀️ เต็มวัน
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="durationType" value="half" class="peer sr-only" style="">
+              <div class="text-center py-3 px-3 rounded-2xl border-2 border-slate-200 bg-slate-50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-800 font-bold text-base transition">
+                🌗 ครึ่งวัน (0.5)
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- วันที่เริ่ม - สิ้นสุด -->
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-sm font-bold text-slate-700 block mb-1">วันที่เริ่ม</span>
+            <input id="form-start" type="date" required="" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 rounded-2xl px-3 py-3 text-base font-semibold outline-none" style="">
+          </label>
+          <label class="block">
+            <span class="text-sm font-bold text-slate-700 block mb-1">วันที่สิ้นสุด</span>
+            <input id="form-end" type="date" required="" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 rounded-2xl px-3 py-3 text-base font-semibold outline-none" style="">
+          </label>
+        </div>
+
+        <!-- จำนวนวัน (คำนวณอัตโนมัติ ไม่นับเสาร์-อาทิตย์ แก้เองได้) -->
+        <div class="bg-indigo-50/70 border-2 border-indigo-100 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-base font-bold text-indigo-900">จำนวนวันลา (วัน)</p>
+              <p class="text-xs text-indigo-700/80">นับข้ามเสาร์-อาทิตย์ให้แล้ว แก้เองได้</p>
+            </div>
+            <input id="form-days" type="number" min="0" step="0.5" required="" class="w-24 text-center bg-white border-2 border-indigo-300 focus:border-indigo-600 rounded-xl px-2 py-2 text-2xl font-extrabold text-indigo-700 outline-none" style="">
+          </div>
+        </div>
+
+        <!-- หมายเหตุ -->
+        <label class="block">
+          <span class="text-base font-bold text-slate-700 block mb-1">หมายเหตุ (ไม่บังคับ)</span>
+          <input id="form-note" type="text" placeholder="เช่น หาหมอ, ทำธุระ, เที่ยวพักผ่อน" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 rounded-2xl px-4 py-3 text-base outline-none" style="">
+        </label>
+
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closeLeaveModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base py-3.5 rounded-2xl transition">
+            ยกเลิก
+          </button>
+          <button id="btn-submit-leave" type="submit" class="flex-[2] bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-extrabold text-lg py-3.5 rounded-2xl shadow-md transition">
+            💾 บันทึก
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== Modal ยืนยัน (แทน confirm()) ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center space-y-4">
+      <div id="confirm-emoji" class="text-5xl">⚠️</div>
+      <h3 id="confirm-title" class="text-xl font-extrabold text-slate-800">ยืนยันการดำเนินการ</h3>
+      <p id="confirm-message" class="text-base text-slate-600 leading-relaxed"></p>
+      <div class="flex gap-2.5 pt-2">
+        <button id="confirm-cancel" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base py-3 rounded-2xl transition">
+          ยกเลิก
+        </button>
+        <button id="confirm-ok" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-base py-3 rounded-2xl shadow-md transition">
+          ยืนยัน
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast แจ้งเตือน -->
+  <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] max-w-[90vw] bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-base flex items-center gap-2">
+    <span id="toast-icon">✅</span>
+    <span id="toast-text">บันทึกเรียบร้อย</span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      getDocs,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== ข้อมูลพื้นฐานและค่าคงที่ ====================
+    const THAI_MONTHS = [
+      "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+      "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+    ];
+    const THAI_MONTHS_SHORT = [
+      "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.",
+      "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."
+    ];
+
+    const LEAVE_TYPES = {
+      sick: {
+        label: "ลาป่วย",
+        emoji: "🤒",
+        defaultQuota: 30,
+        cardBg: "from-rose-500 to-pink-500",
+        softBg: "bg-rose-50",
+        border: "border-rose-200",
+        barColor: "bg-rose-500",
+        textColor: "text-rose-700"
+      },
+      personal: {
+        label: "ลากิจ",
+        emoji: "📝",
+        defaultQuota: 3,
+        cardBg: "from-amber-500 to-orange-500",
+        softBg: "bg-amber-50",
+        border: "border-amber-200",
+        barColor: "bg-amber-500",
+        textColor: "text-amber-700"
+      },
+      annual: {
+        label: "ลาพักร้อน",
+        emoji: "🏖️",
+        defaultQuota: 6,
+        cardBg: "from-sky-500 to-indigo-500",
+        softBg: "bg-sky-50",
+        border: "border-sky-200",
+        barColor: "bg-sky-500",
+        textColor: "text-sky-700"
+      }
+    };
+
+    // ==================== ฟังก์ชันวันที่เวลาท้องถิ่น (เวลาไทย ไม่ใช้ UTC) ====================
+    function getLocalDateParts(date = new Date()) {
+      return {
+        year: date.getFullYear(),
+        month: date.getMonth(), // 0-11
+        day: date.getDate()
+      };
+    }
+
+    function toLocalDateStr(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseLocalDate(str) {
+      const [y, m, d] = str.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatThaiDateShort(str) {
+      if (!str) return "-";
+      const dt = parseLocalDate(str);
+      return `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear() + 543}`;
+    }
+
+    function formatNum(num) {
+      const n = Number(num) || 0;
+      return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(1)));
+    }
+
+    // นับวันทำงาน ไม่นับเสาร์ (6) อาทิตย์ (0)
+    function calculateWorkdays(startStr, endStr, durationType) {
+      if (!startStr || !endStr) return 0;
+      if (durationType === "half") return 0.5;
+      const start = parseLocalDate(startStr);
+      const end = parseLocalDate(endStr);
+      if (end < start) return 0;
+      let count = 0;
+      const cur = new Date(start.getTime());
+      while (cur <= end) {
+        const dayOfWeek = cur.getDay();
+        if (dayOfWeek !== 0 && dayOfWeek !== 6) {
+          count++;
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return count;
+    }
+
+    // สร้างข้อมูลตัวอย่าง (ตามปีปัจจุบัน)
+    function buildSampleRecords(year) {
+      return [
+        {
+          id: "sample-1",
+          type: "sick",
+          startDate: `${year}-12-10`,
+          endDate: `${year}-12-10`,
+          durationType: "full",
+          days: 1,
+          note: "เป็นไข้หวัด พักผ่อนที่บ้าน (ตัวอย่าง)"
+        },
+        {
+          id: "sample-2",
+          type: "sick",
+          startDate: `${year}-11-18`,
+          endDate: `${year}-11-18`,
+          durationType: "half",
+          days: 0.5,
+          note: "ไปหาหมอช่วงเช้า (ตัวอย่าง)"
+        },
+        {
+          id: "sample-3",
+          type: "personal",
+          startDate: `${year}-11-05`,
+          endDate: `${year}-11-05`,
+          durationType: "full",
+          days: 1,
+          note: "ไปทำธุระส่วนตัวที่อำเภอ (ตัวอย่าง)"
+        },
+        {
+          id: "sample-4",
+          type: "annual",
+          startDate: `${year}-10-20`,
+          endDate: `${year}-10-22`,
+          durationType: "full",
+          days: 3,
+          note: "พักผ่อนต่างจังหวัด (ตัวอย่าง)"
+        }
+      ];
+    }
+
+    // ==================== State ====================
+    const nowParts = getLocalDateParts();
+    const currentYear = nowParts.year;
+
+    const state = {
+      activeTab: "overview",
+      filterType: "all",
+      selectedYear: currentYear,
+      quotas: { sick: 30, personal: 3, annual: 6 },
+      records: [],
+      isSampleMode: true,
+      hasInitializedReal: false
+    };
+
+    // ==================== Firebase Setup ====================
+    let db = null;
+    let auth = null;
+    let userId = null;
+    let appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+
+    async function initCloudAndLoad() {
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) throw new Error("ไม่พบข้อมูลผู้ใช้");
+        userId = user.uid;
+
+        await loadUserData();
+      } catch (err) {
+        console.error("Cloud init error:", err);
+        showToast("เชื่อมต่อฐานข้อมูลไม่สำเร็จ แสดงข้อมูลตัวอย่างชั่วคราว", "⚠️");
+        enterSampleMode();
+      } finally {
+        document.getElementById("loading-screen").classList.add("hidden");
+        document.getElementById("app-shell").classList.remove("hidden");
+        renderAll();
+      }
+    }
+
+    function getUserDocRef(docName) {
+      return doc(db, "artifacts", appId, "users", userId, "leave_settings", docName);
+    }
+
+    function getRecordsColRef() {
+      return collection(db, "artifacts", appId, "users", userId, "leave_records");
+    }
+
+    async function loadUserData() {
+      if (!auth?.currentUser) return;
+      const settingsSnap = await getDoc(getUserDocRef("profile"));
+      const recordsSnap = await getDocs(getRecordsColRef());
+
+      const loadedRecords = [];
+      recordsSnap.forEach((d) => {
+        loadedRecords.push({ id: d.id, ...d.data() });
+      });
+
+      if (settingsSnap.exists()) {
+        const data = settingsSnap.data();
+        state.quotas = {
+          sick: Number(data.sick ?? 30),
+          personal: Number(data.personal ?? 3),
+          annual: Number(data.annual ?? 6)
+        };
+        state.hasInitializedReal = Boolean(data.hasInitializedReal);
+      }
+
+      if (loadedRecords.length > 0 || state.hasInitializedReal) {
+        state.isSampleMode = false;
+        state.records = loadedRecords;
+      } else {
+        enterSampleMode();
+      }
+    }
+
+    function enterSampleMode() {
+      state.isSampleMode = true;
+      state.records = buildSampleRecords(state.selectedYear);
+    }
+
+    async function saveProfileToCloud(extra = {}) {
+      if (!auth?.currentUser) return;
+      await setDoc(getUserDocRef("profile"), {
+        sick: state.quotas.sick,
+        personal: state.quotas.personal,
+        annual: state.quotas.annual,
+        hasInitializedReal: state.hasInitializedReal,
+        updatedAt: Date.now(),
+        ...extra
+      }, { merge: true });
+    }
+
+    // ==================== UI Helpers ====================
+    let toastTimer = null;
+    function showToast(text, icon = "✅") {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-icon").textContent = icon;
+      document.getElementById("toast-text").textContent = text;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function showConfirm({ emoji = "⚠️", title, message, okText = "ยืนยัน", okClass = "bg-rose-600 hover:bg-rose-700" }) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById("confirm-modal");
+        document.getElementById("confirm-emoji").textContent = emoji;
+        document.getElementById("confirm-title").textContent = title;
+        document.getElementById("confirm-message").textContent = message;
+        const okBtn = document.getElementById("confirm-ok");
+        const cancelBtn = document.getElementById("confirm-cancel");
+        okBtn.textContent = okText;
+        okBtn.className = `flex-1 ${okClass} text-white font-bold text-base py-3 rounded-2xl shadow-md transition`;
+
+        const cleanup = (result) => {
+          modal.classList.add("hidden");
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+          resolve(result);
+        };
+        okBtn.onclick = () => cleanup(true);
+        cancelBtn.onclick = () => cleanup(false);
+        modal.classList.remove("hidden");
+      });
+    }
+
+    // ==================== Render Functions ====================
+    function renderAll() {
+      const yearBE = state.selectedYear + 543;
+      document.getElementById("header-year-be").textContent = yearBE;
+      document.querySelectorAll(".js-year-be").forEach(el => el.textContent = yearBE);
+      document.getElementById("header-today").textContent =
+        `${nowParts.day} ${THAI_MONTHS_SHORT[nowParts.month]} ${currentYear + 543}`;
+
+      // แถบตัวอย่าง
+      const sampleBanner = document.getElementById("sample-banner");
+      if (state.isSampleMode) {
+        sampleBanner.classList.remove("hidden");
+      } else {
+        sampleBanner.classList.add("hidden");
+      }
+
+      // แท็บ
+      const tabTitles = {
+        overview: "ภาพรวมวันลา",
+        records: "บันทึกลา",
+        settings: "ตั้งค่า"
+      };
+      document.getElementById("header-title").textContent = tabTitles[state.activeTab];
+
+      ["overview", "records", "settings"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", state.activeTab !== t);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle("text-indigo-600", isActive);
+        btn.classList.toggle("font-bold", isActive);
+        btn.classList.toggle("text-slate-500", !isActive);
+        btn.classList.toggle("font-medium", !isActive);
+      });
+
+      renderOverview();
+      renderRecords();
+      renderSettings();
+    }
+
+    function getRecordsForSelectedYear() {
+      return state.records.filter((r) => {
+        if (!r.startDate) return false;
+        const y = parseLocalDate(r.startDate).getFullYear();
+        return y === state.selectedYear;
+      });
+    }
+
+    function renderOverview() {
+      const yearRecords = getRecordsForSelectedYear();
+      const usedByType = { sick: 0, personal: 0, annual: 0 };
+      yearRecords.forEach((r) => {
+        if (usedByType[r.type] !== undefined) {
+          usedByType[r.type] += Number(r.days) || 0;
+        }
+      });
+
+      const totalUsed = usedByType.sick + usedByType.personal + usedByType.annual;
+      const totalQuota = state.quotas.sick + state.quotas.personal + state.quotas.annual;
+      document.getElementById("total-used-all").textContent = formatNum(totalUsed);
+      document.getElementById("total-quota-all").textContent = formatNum(totalQuota);
+
+      const container = document.getElementById("overview-cards");
+      container.innerHTML = "";
+
+      Object.entries(LEAVE_TYPES).forEach(([key, meta]) => {
+        const used = usedByType[key];
+        const quota = Number(state.quotas[key]) || 0;
+        const remaining = quota - used;
+        const isOut = remaining <= 0;
+        const pct = quota > 0 ? Math.min(100, Math.max(0, (used / quota) * 100)) : (used > 0 ? 100 : 0);
+
+        const card = document.createElement("div");
+        card.className = `rounded-3xl p-5 shadow-sm border-2 transition ${
+          isOut ? "bg-red-50 border-red-300" : "bg-white border-slate-100"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${meta.cardBg} text-white flex items-center justify-center text-2xl shadow-sm">
+                ${meta.emoji}
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-800">${meta.label}</h3>
+                <p class="text-sm font-semibold text-slate-500">
+                  ใช้ไป <span class="text-slate-800 font-bold">${formatNum(used)}</span> จาก <span class="text-slate-800 font-bold">${formatNum(quota)}</span> วัน
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-baseline justify-between mb-2.5">
+            <span class="text-base font-bold ${isOut ? "text-red-700" : "text-slate-600"}">
+              ${isOut ? "⚠️ " : ""}เหลือ
+            </span>
+            <span class="text-3xl font-extrabold tracking-tight ${isOut ? "text-red-600" : meta.textColor}">
+              ${formatNum(remaining)} <span class="text-lg font-bold">วัน</span>
+            </span>
+          </div>
+
+          <div class="w-full h-3.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500 ${isOut ? "bg-red-600" : meta.barColor}" style="width: ${pct}%"></div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      const emptyGuide = document.getElementById("overview-empty-guide");
+      emptyGuide.classList.toggle("hidden", state.isSampleMode || state.records.length > 0);
+    }
+
+    function renderRecords() {
+      // อัปเดตสถานะปุ่ม filter
+      document.querySelectorAll(".filter-chip").forEach((chip) => {
+        const active = chip.dataset.filter === state.filterType;
+        chip.className = `filter-chip shrink-0 px-4 py-2 rounded-full text-sm font-bold transition ${
+          active ? "bg-indigo-600 text-white shadow-sm" : "bg-white text-slate-600 border border-slate-200"
+        }`;
+      });
+
+      const listEl = document.getElementById("records-list");
+      let items = getRecordsForSelectedYear();
+      if (state.filterType !== "all") {
+        items = items.filter((r) => r.type === state.filterType);
+      }
+
+      // เรียงจากวันที่ใหม่ไปเก่า
+      items.sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 text-center border-2 border-dashed border-slate-200 space-y-2">
+            <div class="text-5xl mb-2">📭</div>
+            <h3 class="text-lg font-bold text-slate-700">ยังไม่มีรายการวันลาในปี ${state.selectedYear + 543}</h3>
+            <p class="text-sm text-slate-500">กดปุ่มสีเขียว "+ บันทึกวันลา" ด้านบนเพื่อเพิ่มรายการแรกได้เลย</p>
+          </div>
+        `;
+        return;
+      }
+
+      // จัดกลุ่มตามเดือน
+      const groups = new Map();
+      items.forEach((r) => {
+        const dt = parseLocalDate(r.startDate);
+        const key = `${dt.getFullYear()}-${String(dt.getMonth()).padStart(2, "0")}`;
+        if (!groups.has(key)) {
+          groups.set(key, {
+            year: dt.getFullYear(),
+            month: dt.getMonth(),
+            items: [],
+            totalDays: 0
+          });
+        }
+        const g = groups.get(key);
+        g.items.push(r);
+        g.totalDays += Number(r.days) || 0;
+      });
+
+      // เรียงเดือนใหม่อยู่บน
+      const sortedGroups = Array.from(groups.entries()).sort((a, b) => b[0].localeCompare(a[0]));
+
+      listEl.innerHTML = "";
+      sortedGroups.forEach(([, group]) => {
+        const section = document.createElement("div");
+        section.className = "space-y-2.5";
+
+        const monthLabel = `${THAI_MONTHS[group.month]} ${group.year + 543}`;
+        section.innerHTML = `
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-lg font-extrabold text-slate-800">${monthLabel}</h3>
+            <span class="bg-indigo-100 text-indigo-800 text-sm font-bold px-3 py-1 rounded-full">
+              รวม ${formatNum(group.totalDays)} วัน
+            </span>
+          </div>
+        `;
+
+        group.items.forEach((r) => {
+          const meta = LEAVE_TYPES[r.type] || LEAVE_TYPES.sick;
+          const dateText = r.startDate === r.endDate
+            ? formatThaiDateShort(r.startDate)
+            : `${formatThaiDateShort(r.startDate)} - ${formatThaiDateShort(r.endDate)}`;
+          const durText = r.durationType === "half" ? "ครึ่งวัน" : "เต็มวัน";
+
+          const card = document.createElement("div");
+          card.className = "bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5";
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-2xl ${meta.softBg} border ${meta.border} flex items-center justify-center text-2xl shrink-0">
+                  ${meta.emoji}
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-extrabold text-base text-slate-800">${meta.label}</span>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${durText}</span>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-500 mt-0.5">📅 ${dateText}</p>
+                  ${r.note ? `<p class="text-sm text-slate-700 mt-1">💬 ${escapeHtml(r.note)}</p>` : ""}
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-2xl font-extrabold ${meta.textColor}">${formatNum(r.days)}</span>
+                <p class="text-xs font-bold text-slate-400 -mt-1">วัน</p>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-slate-100">
+              <button data-edit="${r.id}" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl transition">
+                ✏️ แก้ไข
+              </button>
+              <button data-delete="${r.id}" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm py-2.5 rounded-xl transition">
+                🗑️ ลบ
+              </button>
+            </div>
+          `;
+          section.appendChild(card);
+        });
+
+        listEl.appendChild(section);
+      });
+
+      listEl.querySelectorAll("[data-edit]").forEach((btn) => {
+        btn.onclick = () => openEditModal(btn.dataset.edit);
+      });
+      listEl.querySelectorAll("[data-delete]").forEach((btn) => {
+        btn.onclick = () => handleDeleteRecord(btn.dataset.delete);
+      });
+    }
+
+    function renderSettings() {
+      const yearSelect = document.getElementById("setting-year");
+      if (yearSelect.options.length === 0) {
+        for (let y = currentYear - 2; y <= currentYear + 2; y++) {
+          const opt = document.createElement("option");
+          opt.value = y;
+          opt.textContent = `ปี พ.ศ. ${y + 543}`;
+          yearSelect.appendChild(opt);
+        }
+      }
+      yearSelect.value = state.selectedYear;
+      document.getElementById("quota-sick").value = state.quotas.sick;
+      document.getElementById("quota-personal").value = state.quotas.personal;
+      document.getElementById("quota-annual").value = state.quotas.annual;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== Modal Add / Edit ====================
+    function syncDaysFromForm() {
+      const start = document.getElementById("form-start").value;
+      const endInput = document.getElementById("form-end");
+      const durationType = document.querySelector('input[name="durationType"]:checked').value;
+
+      if (durationType === "half") {
+        endInput.value = start;
+        endInput.disabled = true;
+        document.getElementById("form-days").value = 0.5;
+      } else {
+        endInput.disabled = false;
+        if (endInput.value < start) endInput.value = start;
+        const calc = calculateWorkdays(start, endInput.value, durationType);
+        document.getElementById("form-days").value = calc;
+      }
+    }
+
+    window.openAddModal = function () {
+      document.getElementById("modal-title").innerHTML = "<span>➕</span> บันทึกวันลา";
+      document.getElementById("form-id").value = "";
+      document.querySelector('input[name="leaveType"][value="sick"]').checked = true;
+      document.querySelector('input[name="durationType"][value="full"]').checked = true;
+      const todayStr = toLocalDateStr(new Date());
+      document.getElementById("form-start").value = todayStr;
+      document.getElementById("form-end").value = todayStr;
+      document.getElementById("form-end").disabled = false;
+      document.getElementById("form-note").value = "";
+      syncDaysFromForm();
+      document.getElementById("leave-modal").classList.remove("hidden");
+    };
+
+    function openEditModal(id) {
+      const rec = state.records.find((r) => r.id === id);
+      if (!rec) return;
+      document.getElementById("modal-title").innerHTML = "<span>✏️</span> แก้ไขวันลา";
+      document.getElementById("form-id").value = rec.id;
+      document.querySelector(`input[name="leaveType"][value="${rec.type}"]`).checked = true;
+      document.querySelector(`input[name="durationType"][value="${rec.durationType || "full"}"]`).checked = true;
+      document.getElementById("form-start").value = rec.startDate;
+      document.getElementById("form-end").value = rec.endDate;
+      document.getElementById("form-end").disabled = rec.durationType === "half";
+      document.getElementById("form-days").value = rec.days;
+      document.getElementById("form-note").value = rec.note || "";
+      document.getElementById("leave-modal").classList.remove("hidden");
+    }
+
+    window.closeLeaveModal = function () {
+      document.getElementById("leave-modal").classList.add("hidden");
+    };
+
+    // ==================== Actions ====================
+    async function handleStartRealUsage() {
+      const ok = await showConfirm({
+        emoji: "🚀",
+        title: "เริ่มใช้งานของคุณ?",
+        message: "ระบบจะล้างข้อมูลตัวอย่างออก เพื่อให้คุณเริ่มบันทึกวันลาของตัวเองจากหน้าว่างครับ",
+        okText: "เริ่มเลย!",
+        okClass: "bg-indigo-600 hover:bg-indigo-700"
+      });
+      if (!ok) return;
+
+      try {
+        state.isSampleMode = false;
+        state.hasInitializedReal = true;
+        state.records = [];
+        await saveProfileToCloud({ hasInitializedReal: true });
+        renderAll();
+        showToast("พร้อมแล้ว! เริ่มบันทึกวันลาของคุณได้เลย", "🎉");
+      } catch (err) {
+        console.error(err);
+        showToast("บันทึกไม่สำเร็จ กรุณาลองใหม่", "⚠️");
+      }
+    }
+
+    async function handleLeaveFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById("form-id").value;
+      const type = document.querySelector('input[name="leaveType"]:checked').value;
+      const durationType = document.querySelector('input[name="durationType"]:checked').value;
+      const startDate = document.getElementById("form-start").value;
+      const endDate = durationType === "half" ? startDate : document.getElementById("form-end").value;
+      const days = Number(document.getElementById("form-days").value);
+      const note = document.getElementById("form-note").value.trim();
+
+      if (endDate < startDate) {
+        showToast("วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม", "⚠️");
+        return;
+      }
+
+      const payload = { type, durationType, startDate, endDate, days, note, updatedAt: Date.now() };
+      const submitBtn = document.getElementById("btn-submit-leave");
+      submitBtn.disabled = true;
+
+      try {
+        // ถ้ายังอยู่ในโหมดตัวอย่าง ให้สลับเป็นข้อมูลจริงอัตโนมัติ (ไม่เซฟตัวอย่างลงฐานข้อมูล)
+        if (state.isSampleMode) {
+          state.isSampleMode = false;
+          state.hasInitializedReal = true;
+          state.records = [];
+          await saveProfileToCloud({ hasInitializedReal: true });
+        }
+
+        if (id && !id.startsWith("sample-")) {
+          await updateDoc(doc(db, "artifacts", appId, "users", userId, "leave_records", id), payload);
+          const idx = state.records.findIndex((r) => r.id === id);
+          if (idx !== -1) state.records[idx] = { id, ...payload };
+          closeLeaveModal();
+          renderAll();
+          showToast("แก้ไขวันลาเรียบร้อยแล้ว", "✅");
+        } else {
+          const docRef = await addDoc(getRecordsColRef(), payload);
+          state.records.push({ id: docRef.id, ...payload });
+          state.selectedYear = parseLocalDate(startDate).getFullYear();
+          closeLeaveModal();
+          renderAll();
+          showToast("บันทึกวันลาเรียบร้อยแล้ว", "✅");
+        }
+      } catch (err) {
+        console.error("Save error:", err);
+        showToast("บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง", "⚠️");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    async function handleDeleteRecord(id) {
+      const ok = await showConfirm({
+        emoji: "🗑️",
+        title: "ลบรายการนี้?",
+        message: "คุณต้องการลบรายการวันลานี้ใช่หรือไม่ ลบแล้วไม่สามารถกู้คืนได้นะครับ",
+        okText: "ลบเลย"
+      });
+      if (!ok) return;
+
+      try {
+        if (!state.isSampleMode && !id.startsWith("sample-")) {
+          await deleteDoc(doc(db, "artifacts", appId, "users", userId, "leave_records", id));
+        }
+        state.records = state.records.filter((r) => r.id !== id);
+        renderAll();
+        showToast("ลบรายการเรียบร้อยแล้ว", "🗑️");
+      } catch (err) {
+        console.error("Delete error:", err);
+        showToast("ลบไม่สำเร็จ กรุณาลองอีกครั้ง", "⚠️");
+      }
+    }
+
+    async function handleSaveSettings() {
+      const sick = Number(document.getElementById("quota-sick").value) || 0;
+      const personal = Number(document.getElementById("quota-personal").value) || 0;
+      const annual = Number(document.getElementById("quota-annual").value) || 0;
+
+      try {
+        state.quotas = { sick, personal, annual };
+        await saveProfileToCloud();
+        renderAll();
+        showToast("บันทึกสิทธิ์วันลาเรียบร้อยแล้ว", "✅");
+      } catch (err) {
+        console.error(err);
+        showToast("บันทึกสิทธิ์ไม่สำเร็จ กรุณาลองใหม่", "⚠️");
+      }
+    }
+
+    async function handleClearAllData() {
+      const ok = await showConfirm({
+        emoji: "🚨",
+        title: "ล้างข้อมูลทั้งหมด?",
+        message: "รายการวันลาทั้งหมดของคุณจะถูกลบถาวร และคืนค่าสิทธิ์วันลาเป็นค่าเริ่มต้น ยืนยันหรือไม่ครับ?",
+        okText: "ล้างทั้งหมด"
+      });
+      if (!ok) return;
+
+      try {
+        const snap = await getDocs(getRecordsColRef());
+        const deletes = [];
+        snap.forEach((d) => deletes.push(deleteDoc(d.ref)));
+        await Promise.all(deletes);
+
+        state.quotas = { sick: 30, personal: 3, annual: 6 };
+        state.records = [];
+        state.isSampleMode = false;
+        state.hasInitializedReal = true;
+        await saveProfileToCloud({ hasInitializedReal: true });
+        renderAll();
+        showToast("ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว", "🧹");
+      } catch (err) {
+        console.error(err);
+        showToast("ล้างข้อมูลไม่สำเร็จ กรุณาลองใหม่", "⚠️");
+      }
+    }
+
+    // ==================== Event Listeners ====================
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.filterType = chip.dataset.filter;
+        renderRecords();
+      });
+    });
+
+    document.getElementById("btn-start-real").addEventListener("click", handleStartRealUsage);
+    document.getElementById("leave-form").addEventListener("submit", handleLeaveFormSubmit);
+    document.getElementById("form-start").addEventListener("change", syncDaysFromForm);
+    document.getElementById("form-end").addEventListener("change", syncDaysFromForm);
+    document.querySelectorAll('input[name="durationType"]').forEach((r) => {
+      r.addEventListener("change", syncDaysFromForm);
+    });
+
+    document.getElementById("setting-year").addEventListener("change", (e) => {
+      state.selectedYear = Number(e.target.value);
+      if (state.isSampleMode) {
+        state.records = buildSampleRecords(state.selectedYear);
+      }
+      renderAll();
+    });
+
+    document.getElementById("btn-save-settings").addEventListener("click", handleSaveSettings);
+    document.getElementById("btn-clear-all").addEventListener("click", handleClearAllData);
+    document.getElementById("btn-view-sample").addEventListener("click", () => {
+      enterSampleMode();
+      state.activeTab = "overview";
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("กำลังแสดงข้อมูลตัวอย่าง", "👀");
+    });
+
+    // เริ่มทำงานเมื่อโหลดหน้าเว็บเสร็จ
+    window.addEventListener("load", () => {
+      initCloudAndLoad();
+    });
+  </script>
+
+</body></html>
